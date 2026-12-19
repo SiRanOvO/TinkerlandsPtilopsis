@@ -1,33 +1,36 @@
 # 《白面鸮·抚云间》开发交接
 
-**2026-12-19 已按用户要求暂停。** 本次收尾到本地单人试玩版 1.2.0。等用户明确要求继续后再开发或开新测试。没有安装到 Steam，没有改日常存档，也没有 Git 提交或对外发布。
+当前开发包为 [Ptilopsis_Among_the_Clouds_1.0.0.zip](Ptilopsis_Among_the_Clouds_1.0.0.zip)。**首次发布前版本号固定为 1.0.0**，用本地 Git、ZIP 的 SHA-256 和[验证记录](verification/amity/README.md)区分开发进度。保留根目录早期试玩包用于升级验证。一次只加载一个同伴包。未安装到日常 Steam 目录，未推送或发布。
 
-## 先认准这份包
+当前包 SHA-256 为 `bc6647683970f0bb94471c3583f90578a50050af3945ca73a54497bcd611964d`。
 
-- 工作目录为 `D:\WorkSpace\Mod Creation\TinkerlandsCompanion`。先读工作区和项目的 `AGENTS.md`、[玩家说明](README.md)、[本轮实测](verification/1.2.0/README.md)。
-- [Ptilopsis_Among_the_Clouds_1.2.0.zip](Ptilopsis_Among_the_Clouds_1.2.0.zip) 共 118442 字节。SHA-256 为 `5345111e1dcb0c606784579a2007bdac483adc65577b2f39d22d6381c037a101`。旧的 TrailCompanion 1.0.0、1.1.0 原包已保留，勿同时加载。不要用中间包的同一版本号替代哈希核对。
-- 本轮有效证据在 [verified](verification/1.2.0/verified)。[iterations](verification/1.2.0/iterations) 是本轮过程中保留的试验记录，其中旧名称、旧台词、第三项设置和部分旧截图均已过时。早期的目录名 final 也只代表当时的候选。
+## 工作入口
 
-## 已落实的选择
+- [项目规则](AGENTS.md) · [工作区规则](../AGENTS.md) · [玩家说明](README.md) · [隔离测试](../docs/isolated-testing.md)。在本目录使用 `python3 -B -X utf8 build.py --out-dir <独立候选目录>`。从候选包完成检查后再更新根目录同名包、核对哈希。素材、安装包和隔离证据留在本机。
+- 旧角色的物品键 `TrailCompanion@bell`、NPC 键 `TrailCompanion@partner`、脚本号 64530、函数前缀 `TrailCompanion` 和角色记录 `following` v1 沿用原值。原生送礼会更新 NPC 好感度和当日记录。专精跟随 `following.mastery` 保存，旧记录缺少该字段时为 0。已有记录缺少 `met` 视作已见面。
+- [角色注册](src/main.gml)保留跟随同伴的非居民身份。正式版 27515571 中原生 NPC 图鉴列表会跳过数据库末槽。按图书管理员的访客字段注册，末尾留空，召唤后登记发现。用原生图鉴按键、NPC 标签及头像实际点击验证，不能只给详情页赋值。
+- [好感与训练](src/bond.gml)按游戏的 AmityMax 判断。达到 60% 解锁脑啡肽和公共彩蛋，满值后三次训练。训练材料和数量只在该文件维护，技能页和对话浮窗均读同一份。训练前先核全套材料及保护标记，再按实际扣除数保存。共用背包操作来自 SiRanLib。普通赠送保留原生入口、当日限制及 QoL 送礼简化逻辑。
+- [治疗](src/care.gml)保留 3 声急救和 12、13、14、20 声脑啡肽。首音决定本轮强度和冷却，升级不重置。使用当帧经过时间并保留节拍余差。暂停期间停止演奏。范围、治疗预算及魔力频次见[玩家说明](README.md#治疗效果)。
 
-1. 中文名《白面鸮·抚云间》，文件名只用英文。说明和 ZIP 注释保留《明日方舟》白面鸮「抚云间」的灵感来源。只用用户给的两张小人截图改编角色。信物为工具书，原有配方和存档标识保持不变。脚本号 64530、前缀 `TrailCompanion`、物品 `TrailCompanion@bell` 和角色记录 `following` v1 不能随显示名修改。
-2. [中英台词](src/dialogue.json) 按每条英文、简中成对维护。[近身对话](src/dialogue.gml) 决定话题，[聊天栏](src/speech.gml) 管控频率、历史和语言切换。初遇使用[原作干员报到](https://prts.wiki/w/白面鸮/语音记录)，关闭聊天时转到首次当面对话。旧角色已见过同伴，不重新报到。后续结合岛屿、低语、嗜睡、记录与玩笑改写。已去掉“第三小节”及其前置对白。日常可以多说几句，战斗短而清楚。
-3. [专属判断与设置](src/settings.gml) 使用正式版原生 `net_local_user_id` 返回的完整 int64，转十进制字符串再比对摘要。只在术思染本人账号触发，不能按昵称或本机当前用户自动重新绑定。不打印原始编号。没有专属开关或可填账号的选项。只在主菜单 QoL API v1 注册音量与聊天两项。局内保留「并肩作战」「专心治疗」。
-4. [声音](assets/voice.py) 是三段原创合成短音和一段琴曲。[试听](verification/1.2.0/voice-preview.wav) 中的间隙仅为分隔。原作音频未打包。PRTS 中较接近需求的有普通话周年庆典开头、交谈 1 的睡音、晋升后交谈 2 的结尾，都夹有台词。若要适配原作录音，仍需用户提供相应音频。游戏只在需要时解压，须复制到固定缓冲区后播放。
-5. [脑啡肽](src/care.gml) 半血自动触发，10 格内需有视线。12 声约 6 秒，共恢复上限 30% 的生命。每第三声恢复 5% 魔能，首音间隔 30 秒。当前进程用高精度计时，读档按原有日历时间还原至秒。跟随静止时每 6 帧复查路径，攻击视线只复用端点不动且原格仍有墙的结果。法阵由 [Seal.cs](assets/Seal.cs) 在构建时生成。
+## 界面与素材
 
-## 若用户以后要求继续
+- [当面对话](src/dialogue.gml)按原版 NPC 底图和排列绘制新增选项。游戏的普通赠送按钮与输入保留。控制器直接重绑自定义点击方法的隔离试验失败，因此新增操作由模组处理按下和松开。[技能页](src/skills.gml)参照吟游诗人曲目页，只展示急救和当前等级的脑啡肽。退出技能页须等到手势结束再显示原对话。
+- 「专精训练」只在满好感且尚可升级时显示。没有常驻操作提示、专精已满字样或对话框内的绿色说明。技能说明用整轮恢复占各自上限的百分比。测试时检查中英文语义换行、技能大小和专精素材，并从实际入口核实点击区域。
+- [贴图构建](assets/TrailTextures.cs)只用玩家给的两张小人截图、立绘和四张专精图标。图鉴和对话框保留原生头像布局，框内直接过滤显示 164 × 164 的立绘细节。对应完整原图左上角坐标 (911, 253)。四张 `mastery-0.png` 至 `mastery-3.png` 为玩家上传的 50 × 45 透明图，按原始通道顺序打包。`portrait-reference.png` 与 `mastery-reference.png` 只用于核对。
+- [中英文对白](src/dialogue.json)来自本地 `assets/voice-lines-1.png` 至 `voice-lines-3.png`。中英文同一条分成两列，按完整语义换行。[聊天栏](src/speech.gml)和对话共用原句和四条公共彩蛋。高好感时按 10% 抽取。首次报到、送礼、战斗、治疗和指令不抽取。切换战术的回应只在当面对话显示。
+- [账号与设置](src/settings.gml)使用原生 int64 的完整十进制字符串判定原有专属称呼，不打印原始编号。只对作者账号的特定原句换称呼。四条改编彩蛋对所有账号开放。QoL 主菜单保留音量和聊天两项。[声音](assets/voice.py)为合成提示音和琴曲，未收录原作录音。
 
-优先对当前哈希补齐性能、旧版升级和完整兼容验证。当前包的实测结果和未覆盖范围在[验证说明](verification/1.2.0/README.md)。上一候选计时仅作定位参考，不能并到当前结果。发现明确本体问题按工作区规定停止绕过并报告。
+## 验证
 
-使用当前 Steam 正式版、D 盘隔离副本和后台桌面。日常组合只选真实已安装的六个 Mod，排除 Storage。命令在项目目录运行，示例中的 `$World`、`$Player` 分别是选定的世界目录、角色文件路径。测试程序按工作区规范复制到隔离目录，输出目录须新建。计时前先确认没有其他游戏实例。
+使用 D 盘正式版单人隔离副本及后台桌面。只传入复制源的路径，测试入口会复制到独立目录。不要让探针在日常目录运行。[各项证据及对应包](verification/amity/README.md)分开记录。不同项目同时做测试时，计时先等机器空闲。
 
-```powershell
-$Package = 'Ptilopsis_Among_the_Clouds_1.2.0.zip'
+~~~powershell
+$Package = 'Ptilopsis_Among_the_Clouds_1.0.0.zip'
 Get-FileHash -LiteralPath $Package
-python3 -B -X utf8 tests/benchmark.py --package $Package --world $World --player $Player --cycles 6 --output verification/performance/resumed
-python3 -B -X utf8 tests/upgrade.py --old TrailCompanion_1.1.0.zip --new $Package --world $World --player $Player --output verification/1.2.0/resumed-upgrade
-python3 -B -X utf8 tests/run.py locale verification/1.2.0/resumed-locale --package $Package --world $World --player $Player --installed
-```
+python3 -B -X utf8 tests/run.py skills verification/local-check/skills --package $Package --world $World --player $Player --installed
+python3 -B -X utf8 tests/run.py bond verification/local-check/bond --package $Package --world $World --player $Player --installed
+python3 -B -X utf8 tests/run.py tastes verification/local-check/tastes --package $Package --world $World --player $Player
+python3 -B -X utf8 tests/upgrade.py --old Ptilopsis_Among_the_Clouds_1.2.0.zip --new $Package --world $World --player $Player --output verification/local-check/upgrade
+~~~
 
-`--profile` 仅用于计时副本，`--alone` 去掉六个日常 Mod，不传 `--package` 是无同伴对照。需要构建时用 `python3 -B -X utf8 build.py --out-dir <新候选目录>`。不要覆盖当前已验收的试玩包。
+`$World` 为世界目录，`$Player` 为角色文件。每次指定新的输出目录。`skills` 测试入口、语义排版、返回手势和下一次点击。`bond` 经过原生礼盒、图鉴、训练及重启。`levels` 实际计时五档效果。`identity`、`identity_other` 和 `asides` 区分两种身份、好感阈值与聊天彩蛋。不同账号用单独测试副本模拟。角色原图、专精图标和原始对白仅作本机开发素材。
