@@ -1,3 +1,15 @@
+// Roll only for a new eligible line. Dialogue and chat share the last
+// aside so the two channels cannot echo the same one back to back.
+function TrailCompanion_Aside(_s) {
+    var _points=_s.amity(_s.index), _cap=variable_global_get("__CONF__").npc.AmityMax;
+    if (!TrailCompanion_HighAmity(_points,_cap) || irandom(9)!=0) return "";
+    var _pool=["asideBook","asideNap","asideChess","asideRecord"];
+    var _previous=array_get_index(_pool,_s.lastAside);
+    if (_previous>=0) array_delete(_pool,_previous,1);
+    _s.lastAside=_pool[irandom(array_length(_pool)-1)];
+    return _s.lastAside;
+}
+
 // Relocalize the rows we added, without re-posting or refreshing the fade.
 function TrailCompanion_RefreshChat(_s) {
     var _hud=instance_find(_s.hud,0);
@@ -34,6 +46,10 @@ function TrailCompanion_Say(_s,_cue,_interval,_ambient=false,_dx=0) {
     if (!instance_exists(_hud)) return;
     var _key=_cue;
     if (_s.personal && _cue=="idle" && is_undefined(_last)) _key="ownerIdle";
+    if (_cue=="join" || _cue=="ownerJoin" || _cue=="idle") {
+        var _aside=TrailCompanion_Aside(_s);
+        if (_aside!="") _key=_aside;
+    }
     var _choices=variable_struct_get(_s.lines,_key);
     var _i=is_undefined(_last) ? 0 : _last.next mod array_length(_choices);
     TrailCompanion_TrimChat(_hud.chat);

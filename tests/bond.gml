@@ -32,7 +32,8 @@ function TB_Input(_q){
     if (_q.reload) {
         TB_Click(_t,151,635,274);
         TB_Click(_t,183,635,274);
-        if (_t==215||_t==216) variable_global_set("__K_CANCEL_PRESSED",_t==215);
+        if (_t==215||_t==216||_t==244||_t==245)
+            variable_global_set("__K_CANCEL_PRESSED",_t==215||_t==244);
         return;
     }
     TB_Click(_t,232,674,276);
@@ -91,12 +92,19 @@ OnModUpdate(function(){
             if (!TB_Check(instance_exists(_dialog)&&string_pos("系统更新已完成",_dialog.text)>0&&TB_Stock([1,1,1,1,1,1,1,1]),"third rank takes a music box and one of each boss gem")) return;
             _q.shot="mastery-3";
         }
-        if (_t==208 && !TB_Check(!instance_exists(_gift)&&TB_Stock([1,1,1,1,1,1,1,1]),
-                "no accidental fourth gift or reopening of native gift window")) return;
-        if (_t==245) {
+        // The native-style right-aligned row now ends with Skills. A second
+        // click here opens the learned ranks instead of spending anything.
+        if (_t==208) {
+            if (!TB_Check(!instance_exists(_gift)&&instance_exists(_dialog)&&!_dialog.visible&&TB_Stock([1,1,1,1,1,1,1,1]),
+                "Skills replaces training without a fourth expense or gift window")) return;
+            _q.shot="skill-list-3";
+        }
+        if (_t==237 && !TB_Check(instance_exists(_dialog)&&_dialog.visible,"return from mastered list"))return;
+        if (_t==275) {
+            if(!TB_Check(!instance_exists(_dialog),"dialogue closed before checking healing")) return;
             _p.hp=20;_p.mp=3;_q.first=0;_q.notes=0;_q.last=20;
         }
-        if (_t>=245) {
+        if (_t>=275) {
             method(_p,asset_get_index("entity_regen_stop_all"))();
             if (_p.hp!=_q.last) {
                 if (!_q.notes) _q.first=get_timer();
@@ -104,7 +112,8 @@ OnModUpdate(function(){
             }
             if (_t==346) _q.shot="mastery-playing";
         }
-        if (_t==780) {
+        if (_t==810) {
+            if (!_q.notes){TB_Check(false,"no healing after closing the conversation");return;}
             var _duration=(_q.lastNote-_q.first)/1000000;
             show_debug_message("BOND M3 "+string([_p.hp,_p.mp,_q.notes,_duration]));
             if (!TB_Check(_q.notes==20&&_p.hp==40&&_p.mp==9&&_duration>=7.3&&_duration<8.4,"mastery III heals 20 HP and 6 MP over twenty notes"))return;

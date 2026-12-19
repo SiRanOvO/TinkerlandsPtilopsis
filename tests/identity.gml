@@ -26,6 +26,7 @@ OnModUpdate(function(){
     var _t=_q.tick, _bag=variable_global_get("__INVENTORY");
     _p.inputAllowed=true; _p.canBeDamaged=false;
     if (_t==55) {
+        IDT_Fn("npc_set_amity")(global.TrailCompanion.index,59);
         _p.x=1480; _p.y=1752; _p.phyX=_p.x; _p.phyY=_p.y;
         Container.Clear(_bag);
         IDT_Fn("container_item_add_position")(0,0,"TrailCompanion@bell",_bag,1);
@@ -55,6 +56,10 @@ OnModUpdate(function(){
     }
     if (_t<255) return;
     var _visit=(_t-255) div 58, _phase=(_t-255) mod 58;
+    if (_visit==31 && _phase==0) {
+        if(!IDT_Check(_q.regular==30,"no asides in 30 conversations at 59 amity"))return;
+        IDT_Fn("npc_set_amity")(global.TrailCompanion.index,60);
+    }
     if (_phase==0) {
         _p.x=_n.x; _p.y=_n.y+16; _p.phyX=_p.x; _p.phyY=_p.y;
         _n.interact(_p);
@@ -63,18 +68,18 @@ OnModUpdate(function(){
         var _d=instance_find(asset_get_index("objGUINPCController"),0);
         if (!instance_exists(_d)||_d.npc!=_n){IDT_Check(false,"missing dialogue "+string(_visit));return;}
         var _text=_d.text;
-        var _original=["深度睡眠","种族特性","赫默博士","罗德岛","重构",_q.match?"您好，术思染":"您好，博士"];
+        var _original=["深度睡眠","种族特性","赫默博士","罗德岛","重构",_q.match?"您好，术思染":"您好，博士","说话方式"];
         var _extras=["如何叫醒","接着说","三局棋","哪一行"], _extra=-1;
         for(var _i=0;_i<array_length(_extras);_i++)if(string_pos(_extras[_i],_text)>0)_extra=_i;
         if (_extra>=0) {
-            if (!_visit || _extra==_q.lastAside || string_pos("术思染",_text)>0) {
+            if (_visit<=30 || _extra==_q.lastAside || string_pos("术思染",_text)>0) {
                 IDT_Check(false,"repeated or personal aside "+_text);return;
             }
             _q.lastAside=_extra;
             _q.asides[_extra]++;
             if (_q.asides[_extra]==1) _q.shot="aside-"+string(_extra);
         } else {
-            var _expect=_visit==0 ? _original[5] : _original[_q.regular mod 6];
+            var _expect=_visit==0 ? _original[5] : _original[_q.regular mod (_visit<=30?6:7)];
             if (string_pos(_expect,_text)<=0||(!_q.match&&string_pos("术思染",_text)>0)) {
                 IDT_Check(false,"expected "+_expect+" on visit "+string(_visit+1)+" got "+_text);return;
             }
@@ -86,7 +91,7 @@ OnModUpdate(function(){
     if (_phase==42 || _phase==43) variable_global_set("__K_CANCEL_PRESSED",_phase==42);
     if (_visit==90 && _phase==49) {
         show_debug_message("TALK distribution "+string([_q.match,_q.regular,_q.asides]));
-        if (!IDT_Check(_q.regular>=6&&_q.regular<90,"90 ordinary conversations with shared asides and intact original order"))return;
+        if (!IDT_Check(_q.regular>=30&&_q.regular<90,"60 high-amity conversations with shared asides and intact original order"))return;
         show_debug_message("QOLPROBE_DONE");game_end();
     }
 });

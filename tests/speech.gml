@@ -20,6 +20,9 @@ function TS_Count(_part) {
     for (var _i=0;_i<array_length(_log);_i++) if (string_pos(_part,_log[_i])>0) _found++;
     return _found;
 }
+function TS_Aside() {
+    return TS_Chat("如何叫醒")+TS_Chat("接着说")+TS_Chat("三局棋")+TS_Chat("哪一行");
+}
 function TS_Record(_q) {
     var _hud=instance_find(asset_get_index("objGUIIngameController"),0);
     var _rows=_hud.chat.data;
@@ -94,7 +97,7 @@ OnModUpdate(function(){
     if (_t==1044) _q.shot="departure";
     if (_t==1090 && !TS_Check(TS_Count("系统进入睡眠模式")==1 && TS_Chat("白面鸮：")==3 && !instance_exists(global.TrailCompanion.actor),
         "dismissal message and no actor")) return;
-    if (_t==1175 && !TS_Check(TS_Count("术思染")==1 && TS_Count("数据维护员")==1,"return greeting varies")) return;
+    if (_t==1175 && !TS_Check((TS_Count("术思染")==1 || TS_Aside()==1) && TS_Count("数据维护员")==1,"return greeting varies")) return;
     if (_t==1285) {
         if (!TS_Check(!instance_exists(global.TrailCompanion.actor) && TS_Count("白面鸮：")==5,
             "a second quick dismissal does not flood the chat")) return;
@@ -124,11 +127,12 @@ OnModUpdate(function(){
         instance_destroy(_q.toad);
     }
     if (_t==5620) {
-        if (!TS_Check(TS_Chat("检测到术思染经过")==1 && TS_Chat("白面鸮：")==1,"stationary and undisturbed triggers a single idle remark")) return;
+        if (!TS_Check(TS_Chat("检测到术思染经过")+TS_Aside()==1 && TS_Chat("白面鸮：")==1,"stationary and undisturbed triggers a single idle remark")) return;
+        _q.before=array_length(_q.messages);
         _q.shot="idle";
     }
     if (_t==5700) {
-        if (!TS_Check(TS_Count("检测到术思染经过")==1,"no idle repeat while stationary")) return;
+        if (!TS_Check(array_length(_q.messages)==_q.before,"no idle repeat while stationary")) return;
         show_debug_message("QOLPROBE_DONE");game_end();
     }
 });

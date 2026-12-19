@@ -15,7 +15,7 @@ function GQA_Input(_t) {
     // Mouse positions measured from the 960 x 540 dialogue screenshot.
     if (_t==740 || _t==741) variable_global_set("__K_CANCEL_PRESSED",_t==740);
     if (_t<681 || _t>730) return;
-    var _x=(_t>=687 && _t<=698) ? 379 : 509;
+    var _x=(_t>=687 && _t<=698) ? 432 : 522;
     variable_global_set("__MOUSE_WINDOW_X__",_x);
     variable_global_set("__MOUSE_WINDOW_Y__",274);
     variable_global_set("__K_MENU_LEFT_CLICK_PRESSED",_t==683 || _t==704);

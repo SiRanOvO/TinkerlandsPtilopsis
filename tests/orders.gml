@@ -7,7 +7,7 @@ function OQ_Check(_ok,_label) {
 OnModLoad(function(){global.OQ={frame:0,tick:0,shot:""};});
 function OQ_Click(_t) {
     if (_t<405 || _t>442) return;
-    var _x=_t<=416 ? 509 : 379;
+    var _x=_t<=416 ? 522 : 432;
     variable_global_set("__MOUSE_WINDOW_X__",_x);
     variable_global_set("__MOUSE_WINDOW_Y__",274);
     variable_global_set("__K_MENU_LEFT_CLICK_PRESSED",_t==405 || _t==430);

@@ -6,7 +6,7 @@ function TCR_Require(_ok,_message) {
 }
 function TCR_Controls(_t) {
     if (_t==245 || _t==246 || _t==247 || _t==248) {
-        variable_global_set("__MOUSE_WINDOW_X__",509);
+        variable_global_set("__MOUSE_WINDOW_X__",522);
         variable_global_set("__MOUSE_WINDOW_Y__",274);
         variable_global_set("__K_MENU_LEFT_CLICK_PRESSED",_t==245);
         variable_global_set("__K_MENU_LEFT_CLICK",_t<248);

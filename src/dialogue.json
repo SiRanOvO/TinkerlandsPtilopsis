@@ -1,8 +1,8 @@
 {
   "talk": {
     "onboard": [
-      "I am Ptilopsis, former data\nanalyst at Rhine Lab. Please submit\nyour orders via the Command Line.",
-      "前莱茵生命数据维护员白面鸮，\n如果方便的话，请使用命令行\n完成您所需的操作。"
+      "I am Ptilopsis,\nformer data analyst at Rhine Lab.\nPlease submit your orders via the Command Line.",
+      "前莱茵生命数据维护员白面鸮，\n如果方便的话，请使用命令行完成您所需的操作。"
     ],
     "hello": [
       "Greetings Doctor.\nHow may I assist you?",
@@ -13,28 +13,28 @@
       "……深度睡眠……Zzzzz……\n修改高级配置与电源管理接口……\nZzzzz……"
     ],
     "sleep": [
-      "My racial traits, in conjunction\nwith my infection, may cause me to\nfall asleep in mid-conversation.",
-      "种族特性与病毒效果叠加，\n导致我在会话中会随时休眠，\n请不必在意。"
+      "My racial traits, in conjunction with my infection,\nmay cause me to fall asleep in mid-conversation.\nDo not be alarmed.",
+      "种族特性与病毒效果叠加，\n导致我在会话中会随时休眠，请不必在意。"
     ],
     "lab": [
       "I met Dr. Silence at Rhine Lab.\nI assisted her with data and risk\nanalysis on a secret project.",
-      "我与赫默博士是在莱茵生命认识的。\n在某内部项目中，我为她提供了\n大数据分析和风险评估。"
+      "我与赫默博士是在莱茵生命认识的。\n在某内部项目中，\n我为她提供了大数据分析和风险评估。"
     ],
     "joke": [
-      "Warning! Formatting Rhodes Island\ndatabase... Don't worry. It's just a\njoke. Please don't panic.",
-      "警告！开始将罗德岛的数据库\n还原至初始状态……没事的，\n这是一个玩笑，请不要惊慌。"
+      "Warning! Formatting Rhodes Island database...\nDon't worry. It's just a joke.\nPlease don't panic.",
+      "警告！开始将罗德岛的数据库还原至初始状态……\n没事的，这是一个玩笑，请不要惊慌。"
     ],
     "optimize": [
       "I recommend you refactor my data\nif optimization fails to increase\nmy performance.",
       "如果不能通过优化提高性能的话，\n我会建议您进行重构。"
     ],
     "speech": [
-      "The way I speak? It is a side\neffect of Originium poisoning.",
+      "The way I speak?\nIt is a side effect of Originium poisoning.\nBy no means do I enjoy articulating my thoughts this way.",
       "说话方式？这是源石病毒的影响，\n绝非我觉得有趣才这样做的。"
     ],
     "recovered": [
-      "Warning, system has recovered\nfrom a fatal error. Reconfiguring\nto last normal system boot point.",
-      "警告，系统已从严重错误中恢复，\n正在应用最近一次正确启动时的配置。\n请不要介意。"
+      "Warning, system has recovered from a fatal error.\nReconfiguring to last normal system boot point.\nDo not be alarmed.",
+      "警告，系统已从严重错误中恢复，\n正在应用最近一次正确启动时的配置。请不要介意。"
     ],
     "trust": [
       "Doctor, if I lose control, please\nguide me back onto the right path.",
@@ -53,8 +53,8 @@
       "Zzzzz……检测到博士经过，\n博士在笑什么？"
     ],
     "sea": [
-      "Direct memory access for\napplication map and enemy\ncoordinates authorized.",
-      "应用地图和敌人坐标的直接内存\n访问已设置。请稍等。"
+      "Direct memory access for application map\nand enemy coordinates authorized.\nPlease stand by.",
+      "应用地图和敌人坐标的直接内存访问已设置。\n请稍等。"
     ],
     "cave": [
       "Is this place like a disk array?",
@@ -73,7 +73,7 @@
       "您的逻辑推论完全正确，\n完美的计算。"
     ],
     "giftLike": [
-      "Detecting affection increase for\nthe Doctor within Ptilopsis.",
+      "Detecting affection increase for the Doctor\nwithin Ptilopsis. Would you like to skip\nto the next dialogue choice?",
       "检测到白面鸮对博士的好感度上升，\n要跳到下一个事件选项吗？"
     ],
     "giftNeutral": ["Loading complete.", "装载完毕。"],
@@ -82,7 +82,7 @@
       "仍有一些错误出现在您的计算中，\n请注意。"
     ],
     "giftFull": [
-      "Invalid operation.\nCause of failure: favor rating\nis already at—maximum.",
+      "Error. Invalid operation.\nCause of failure: favor rating\nis already at—maximum.",
       "了解，将提升对博士的好感度。\n错误，对博士的好感度提升失败。\n失败原因：好感度已提升至——满值。"
     ],
     "unlocked": [
@@ -98,8 +98,8 @@
       "正在读取软件包列表……\n申请完成。"
     ],
     "mastery3": [
-      "Warning. Reverting Rhodes Island\ndatabase to previous save state.\nJust joking. Please calm down.",
-      "警告，开始将罗德岛数据库\n还原至两年前……这是一个玩笑，\n请放心。系统更新已完成。"
+      "Warning. Reverting Rhodes Island database\nto previous save state. Just joking.\nPlease calm down. System update complete.",
+      "警告，开始将罗德岛数据库还原至两年前……\n这是一个玩笑，请放心。系统更新已完成。"
     ],
     "asideBook": [
       "This book explains Originium Arts.\nI added one entry myself.\nHow to Wake Ptilopsis.",
@@ -129,7 +129,20 @@
     "threshold": ["60% for Enkephalin", "好感60%解锁脑啡肽"],
     "gift": ["Gift", "赠送"],
     "seconds": [" s", " 秒"],
+    "skills": ["Skills", "技能"],
+    "back": ["Back", "返回"],
+    "current": ["Active", "当前"],
+    "learned": ["Learned", "已习得"],
+    "unlocks": ["Amity ", "好感 "],
+    "requires": ["Requires M", "需要专精"],
+    "open": ["Available", "可训练"],
+    "trigger": ["Automatic aid at 50% HP or less", "生命降至一半时自动治疗"],
+    "notes": [" notes at ", " 声，间隔 "],
+    "tiles": [" tiles", " 格"],
+    "mana": ["MP", "魔能"],
+    "health": ["HP", "生命"],
     "training": ["Training", "专精训练"],
+    "hoverCosts": ["Hover over a rank for materials", "悬停专精等级查看材料"],
     "required": ["Training materials", "训练材料"],
     "owned": ["Owned / Needed", "持有 / 所需"],
     "shortage": ["    Need ", "    缺 "],

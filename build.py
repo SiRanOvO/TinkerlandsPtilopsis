@@ -51,7 +51,8 @@ def build(destination):
     check_version(VERSION)
     names = ['widgets.gml', 'records.gml', 'panel.gml', 'items.gml', 'events.gml',
              'travel.gml', 'combat.gml', 'bond.gml', 'care.gml',
-             'appearance.gml', 'effects.gml', 'voice.gml', 'settings.gml', 'speech.gml', 'dialogue.gml', 'main.gml']
+             'appearance.gml', 'effects.gml', 'voice.gml', 'settings.gml', 'speech.gml', 'skills.gml',
+             'dialogue.gml', 'main.gml']
     content, registration = compile_content(ROOT, PREFIX, SCRIPT_ID)
     use_key = PREFIX + '_Ring'
     item_path = f'items/{PREFIX}@bell.json'
@@ -77,6 +78,11 @@ def build(destination):
             words['owner' + key.capitalize()] = words[key].replace('The Doctor', 'ShuSiRan').replace(
                 'the Doctor', 'ShuSiRan').replace(title, owner)
         chat = {cue: [words[key] for key in keys] for cue, keys in lines['chat'].items()}
+        chat.update({key: [text] for key, text in words.items() if key.startswith('aside')})
+        # The HUD wraps sooner than the full NPC text box. Keep the phrase
+        # "Command Line" and the entire Chinese instruction on one HUD line.
+        split = ('via the Command Line.', '请使用命令行')[column]
+        chat['onboard'] = [words['onboard'].replace(split, '\n' + split).replace(' \n', '\n')]
         for side, label in [('left', ('Left', '左侧')), ('right', ('Right', '右侧'))]:
             chat[side + 'Fire'] = [words['target'] + ' (' + label[column] + ')']
         localized = {'talk': words, 'chat': chat}

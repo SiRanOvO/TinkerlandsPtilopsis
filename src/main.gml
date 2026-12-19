@@ -10,12 +10,17 @@ OnModLoad(function() {
         treatments:TrailCompanion_Treatments(), mastery:0,
         amity:TrailCompanion_Native("npc_get_amity"), giftIcon:asset_get_index("sprGUIIngameIconGiftNPC"),
         quiet:false, readyAt:0, ritual:undefined, chime:0, pluck:0, pulses:0, triage:0,
-        dialogue:noone, dialogueLanguage:-1, visits:0, pressed:-1, hover:-1, npcUI:asset_get_index("objGUINPCController"),
+        dialogue:noone, printed:"", printScale:0, dialogueLanguage:-1, visits:0, pressed:-1, hover:-1, npcUI:asset_get_index("objGUINPCController"),
         azure:make_color_rgb(84,211,255), ice:make_color_rgb(233,255,255),
         gold:make_color_rgb(255,199,98), mint:make_color_rgb(89,255,193),
         ink:make_color_rgb(49,38,98), voiceColor:make_color_rgb(160,237,255),
         hud:asset_get_index("objGUIIngameController"),
         codex:asset_get_index("objGUICodexController"),
+        button:asset_get_index("sprGUIIngameNPCButtonGeneral"), check:asset_get_index("sprGUIIngameIconCheck"),
+        tunes:asset_get_index("sprGUIIngameIconBardMusic"), bookOpen:false, returningToTalk:false,
+        frame:asset_get_index("sprGUI9SliceWoodPaper"), card:asset_get_index("sprGUI9SliceSmallWood"),
+        titleBar:asset_get_index("sprGUIIngameContainer9Slice"), measure:TrailCompanion_Native("scribble"),
+        textScale:TrailCompanion_Native("draw_get_text_scale"),
         create:TrailCompanion_Native("create_npc"),
         dismiss:TrailCompanion_Native("npc_despawn"),
         online:TrailCompanion_Native("net_is_connected")
@@ -79,6 +84,8 @@ function TrailCompanion_Leave(_s) {
     _s.pluck=0;
     _s.pulses=0;
     _s.dialogue=noone;
+    _s.bookOpen=false;
+    _s.returningToTalk=false;
 }
 
 function TrailCompanion_Arrive(_s,_p) {

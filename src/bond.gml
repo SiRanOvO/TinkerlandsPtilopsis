@@ -39,10 +39,14 @@ function TrailCompanion_GiftReply(_s,_text) {
     return "";
 }
 
+function TrailCompanion_HighAmity(_points,_cap) {
+    return _points*5>=_cap*3;
+}
+
 function TrailCompanion_RefreshBond(_s) {
     var _points=_s.amity(_s.index), _cap=variable_global_get("__CONF__").npc.AmityMax;
     _s.full=_points>=_cap;
-    _s.level=_points*5>=_cap*3 ? 1+_s.mastery : 0;
+    _s.level=TrailCompanion_HighAmity(_points,_cap) ? 1+_s.mastery : 0;
     _s.skill=_s.treatments[_s.level];
 }
 
