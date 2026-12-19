@@ -1,0 +1,145 @@
+// Real QoL menu callback, layout and pointer handling. No account numbers in the output.
+function TV_Check(_ok,_message) {
+    show_debug_message((_ok ? "QOLPROBE_PASS " : "QOLPROBE_FAIL ")+_message);
+    if (!_ok) game_end();
+    return _ok;
+}
+function TV_Fn(_key) {return method(undefined,asset_get_index(_key));}
+function TV_Click(_m,_kind,_index,_fraction=-1) {
+    var _layout=QOL_Layout(_m);
+    for (var _i=0;_i<array_length(_layout.controls);_i++) {
+        var _r=_layout.controls[_i];
+        if (_r.kind!=_kind || _r.index!=_index) continue;
+        var _x=_kind=="row" ? _r.x+_r.w-8 : _r.x+_r.w/2;
+        if (_fraction>=0) {
+            var _track=QOL_IntegerSliderTrack(_layout,_r);
+            _x=_track.x+_track.w*_fraction;
+        }
+        var _input={x:_x,y:_r.y+_r.h/2,click:true,wheel:0,move:0,now:get_timer(),confirm:false,back:false,
+            pointerDown:true,pointerReleased:false,pointerFocused:true,busy:false};
+        QOL_Step(_m,_layout,_input);
+        _input.click=false;
+        _input.pointerDown=false;
+        _input.pointerReleased=true;
+        QOL_Step(_m,_layout,_input);
+        return;
+    }
+    TV_Check(false,"missing menu control "+_kind);
+}
+function TV_Playing(_label,_length) {
+    var _channel=global.TrailCompanion.channel;
+    if (!TV_Check(_channel!=-1 && audio_is_playing(_channel),_label+" live sound instance")) return false;
+    var _pos=audio_sound_get_track_position(_channel);
+    var _gain=audio_sound_get_gain(_channel);
+    show_debug_message("PLAYBACK "+_label+" "+string([_pos,_gain,audio_sound_length(_channel)]));
+    return TV_Check(_pos>0 && _pos<_length && abs(_gain-.72)<.01,_label+" cursor advancing at 72 percent");
+}
+OnModLoad(function(){
+    global.TV={frame:0,tick:0,shot:"",reload:file_exists("@QA_GAME@second-run")};
+});
+OnModUpdate(function(){
+    var _q=global.TV;
+    _q.frame++;
+    var _f=_q.frame;
+    if (_f<80) return;
+    var _s=global.TrailCompanion;
+    if (_f<240) {
+        var _m=QOL_Model();
+        if (_f==80) {
+            if (!TV_Check(audio_system_is_available(),"active audio engine in the muted copy")) return;
+            _m.controller.menus[0].components[0].callback();
+        }
+        if (_f==104) {
+            if (!TV_Check(_m.controller.currentMenuIndex==_m.menuIndex,"opened native Mod Settings entry")) return;
+            _q.tab=-1;
+            for (var _i=0;_i<array_length(_m.providers);_i++)
+                if (_m.providers[_i].id=="siran.ptilopsis") _q.tab=_i+1;
+            if (!TV_Check(_q.tab>0,"Ptilopsis tab alongside other installed providers")) return;
+            TV_Click(_m,"tab",_q.tab);
+        }
+        if (_f==113) {
+            if (!TV_Check(_m.selected==_q.tab && array_length(_m.values)==2,"volume and chat only, no private toggle")) return;
+            if (_q.reload) {
+                if (!TV_Check(_m.values[0]==72 && !_m.values[1],"all preferences restored after restart")) return;
+                _q.shot="settings-restored";
+            } else {
+                if (!TV_Check(_m.values[0]==45 && _m.values[1],"defaults 45 and chat on")) return;
+                _q.shot="settings";
+            }
+        }
+        if (!_q.reload) {
+            if (_f==125) TV_Click(_m,"row",0,.72);
+            if (_f==132 && !TV_Playing("slider preview",.415)) return;
+            if (_f==137) TV_Click(_m,"row",0,0);
+            if (_f==142 && !TV_Check(_m.values[0]==0 && _s.channel==-1,"setting zero cancels playback")) return;
+            if (_f==146) TV_Click(_m,"row",0,.72);
+            if (_f==152) TV_Click(_m,"row",1);
+            if (_f==169) {
+                if (!TV_Check(_m.values[0]==72 && !_m.values[1],"slider and chat switch applied")) return;
+                _q.shot="settings-changed";
+            }
+            if (_f==175) TV_Fn("change_language")(0);
+            if (_f==203) _q.shot="settings-en";
+        }
+        if (_f==212) TV_Click(_m,"back",0);
+        if (_f==228 && !TV_Check(_m.controller.currentMenuIndex==0,"settings return to title screen")) return;
+        return;
+    }
+    if (!_q.reload) {show_debug_message("QOLPROBE_DONE");game_end();return;}
+    if (_f==240) {
+        var _info=variable_global_get("__LOAD_INFORMATION");
+        _info.player="@QA_PLAYER@";_info.mainIslandName="@QA_WORLD_SLOT@";
+        TV_Fn("game_load_save")("@QA_WORLD@");
+    }
+    var _p=MY_PLAYER;
+    if (!instance_exists(_p) || !MINIMAP.initialized || _p.netRegion!=WORLD.currentRegion) return;
+    _q.tick++;
+    var _t=_q.tick;
+    _p.inputAllowed=true;
+    if (_t==60) {
+        var _bag=variable_global_get("__INVENTORY");
+        Container.Clear(_bag);
+        TV_Fn("container_item_add_position")(0,0,"TrailCompanion@bell",_bag,1);
+        _p.x=1480;_p.y=1752;_p.phyX=_p.x;_p.phyY=_p.y;
+    }
+    if (_t==130 || _t==131) {
+        variable_global_set("__MOUSE_WINDOW_X__",566);
+        variable_global_set("__MOUSE_WINDOW_Y__",270);
+        variable_global_set("__K_USE_ITEM_PRESSED",_t==130);
+        variable_global_set("__K_USE_ITEM",_t==130);
+        variable_global_set("__K_USE_ITEM_RELEASED",_t==131);
+    }
+    if (_t==198) {
+        if (!TV_Playing("personal zither",1)) return;
+        var _rows=instance_find(asset_get_index("objGUIIngameController"),0).chat.data;
+        for (var _i=0;_i<array_length(_rows);_i++) if (string_pos("白面鸮：",_rows[_i].text)==1) {
+            TV_Check(false,"suppressed chat was shown");return;
+        }
+        _q.shot="no-chat";
+    }
+    if (_t==250) {
+        var _n=_s.actor;
+        _p.x=_n.x;_p.y=_n.y+16;_p.phyX=_p.x;_p.phyY=_p.y;
+        _n.interact(_p);
+    }
+    if (_t==262) {
+        if (!TV_Playing("face-to-face",.415)) return;
+        var _d=instance_find(asset_get_index("objGUINPCController"),0);
+        if (!TV_Check(instance_exists(_d) && string_pos("莱茵生命",_d.text)>0 && string_pos("命令行",_d.text)>0,
+            "onboarding moves to face-to-face when chat is hidden")) return;
+    }
+    if (_t==284) _q.shot="conversation";
+    if (_t==300 || _t==301) variable_global_set("__K_CANCEL_PRESSED",_t==300);
+    if (_t==345) _s.actor.interact(_p);
+    if (_t==372) {
+        var _d=instance_find(asset_get_index("objGUINPCController"),0);
+        if (!TV_Check(instance_exists(_d) && string_pos("术思染",_d.text)>0 && string_pos("输入方式",_d.text)>0,
+            "owner reply follows the introduction with chat disabled")) return;
+        _q.shot="second-conversation";
+    }
+    if (_t==385) {show_debug_message("QOLPROBE_DONE");game_end();}
+});
+OnModDrawGUIEnd(function(){
+    var _q=global.TV;
+    if (_q.shot!="") {screen_save("@QA_GAME@"+_q.shot+".png");_q.shot="";}
+});

@@ -1,0 +1,177 @@
+{
+  "talk": {
+    "hello": [
+      "How may I help you today?\nYou just came to see me?\nThen let me ask. How are you?",
+      "您好，今天需要白面鸮帮什么忙？\n……只是来看看我？那就换我问您吧。\n今天过得好吗？"
+    ],
+    "page": [
+      "This book explains Originium Arts.\nI added one entry myself.\nHow to Wake Ptilopsis.",
+      "这本书讲的是如何识别源石技艺。\n有一条是白面鸮自己补上的。\n……《如何叫醒白面鸮》。"
+    ],
+    "nap": [
+      "I sometimes fall asleep in the\nmiddle of a conver... Zzz...\n...sation. Just like that.",
+      "白面鸮偶尔会在谈话中突然睡着。\n醒来以后，我会从中断的地方……\n……接着说。您看，就是这样。"
+    ],
+    "joke": [
+      "Warning. Erasing your chart...\nA joke. Please put it back.\nI need those bearings to get home.",
+      "警告，即将清空海图上的全部标记。\n……开个玩笑。请您把海图还给我。\n回去的时候，白面鸮也得靠它认路。"
+    ],
+    "onboard": [
+      "I am Ptilopsis, former data\nanalyst at Rhine Lab. Please submit\nyour orders via the Command Line.",
+      "前莱茵生命数据维护员白面鸮，\n如果方便的话，请使用命令行\n完成您所需的操作。"
+    ],
+    "command": [
+      "No command line on this island?\nI see. A verbal request will do.\nHow may I help you?",
+      "这座岛上没有命令行？……了解。\n那么，白面鸮会接受口头指令。\n请说吧。您需要我做些什么？"
+    ],
+    "ownerCommand": [
+      "ShuSiRan, no command line?\nThen I'd like a change of input.\nJust talk to me, like this.",
+      "术思染，您还在找命令行吗？\n……白面鸮申请更换输入方式。\n像现在这样，和我说说话就好。"
+    ],
+    "ownerRecord": [
+      "I can replay our conversation.\nEvery word is there. Only...\nWhere do I put your laugh?",
+      "刚才的谈话，白面鸮可以重新调阅。\n文字记录很完整。只是……\n您笑的那一声，该记在哪一行呢？"
+    ],
+    "ownerMood": [
+      "Ifrit says my brows lift a little\nwhen I'm happy. Are they up now?\n...Since the moment you arrived?",
+      "伊芙利特说，我高兴时眉毛会抬起来。\n术思染，麻烦您替我看一眼。\n……从见到您起，就一直是这样？"
+    ],
+    "ownerBook": [
+      "Stuck on this page, ShuSiRan?\nMay I explain it? ...Oh.\nI fell asleep on the next one.",
+      "术思染，书上这一页您读了很久。\n需要白面鸮解释一下吗？……啊。\n刚才睡着的时候，我压住了下一页。"
+    ],
+    "ownerSea": [
+      "If Originium stores the past,\nI wonder if the sea long ago\nsounded like this one.",
+      "如果源石真的能留存过去的信息，\n那么，很久很久以前的海浪声，\n和我们现在听见的，会一样吗？"
+    ],
+    "ownerCave": [
+      "Say my name again, ShuSiRan.\nWith your voice as a reference,\nI can tell whispers from echoes.",
+      "术思染，请再叫我一声。\n……嗯。哪一句是回声，哪一句是低语，\n有了您的声音作参照，就好分辨了。"
+    ],
+    "ownerShore": [
+      "You write the first line.\nI can plot the island. I can't\ncalculate your first thought here.",
+      "第一行，请您来写吧，术思染。\n岛的位置、大小，白面鸮都能补上。\n您上岸时的第一个念头，我算不出来。"
+    ],
+    "ownerTreat": [
+      "I bring Ifrit a snack with her\nmedicine. Too bitter for you too?\nUnderstood. Two snacks next time.",
+      "给伊芙利特送药时，我会带一份点心。\n……术思染，您也怕苦吗？\n了解。下次带两份。"
+    ],
+    "care": [
+      "Your hand, please. Your pulse...\nYes, I've finished counting.\nYou can hold on if it still hurts.",
+      "请把手给我。我要数一下您的脉搏。\n……是的，已经数完了。\n还疼的话，您可以再握一会儿。"
+    ],
+    "quiet": [
+      "I'll hold my fire. If you hear\nthe strings, leave your blade be.\nThis song is just for you.",
+      "已收到停火指令。\n要是听见琴声，请不必急着拔剑。\n这一次，是弹给您听的。"
+    ],
+    "cover": [
+      "Your wounds still come first.\nAs for whoever caused them...\nI can spare them some attention.",
+      "我还是会先照看您的伤口。\n至于让您受伤的那一位……\n白面鸮也会分一点注意力给它。"
+    ],
+    "sea": [
+      "Two fingers apart on this chart.\nTwo naps later, still at sea...\nCould we draw it a bit longer?",
+      "海图上，两座岛只隔了两指。\n可我都睡醒两次了，还在船上。\n……这一段，能画得长一点吗？"
+    ],
+    "cave": [
+      "I hear whispers in the dark.\nWhat were you saying? Go on.\nI always know your voice.",
+      "在很暗的地方，我偶尔会听见低语。\n您刚才说到哪儿了？请接着讲吧。\n您的声音，白面鸮不会认错。"
+    ],
+    "shore": [
+      "What shall we call this island?\nPtilopsis... Are you calling me,\nor have you settled on a name?",
+      "请问，这座岛该怎么命名？\n……白面鸮？请允许我确认一下。\n您是在叫我，还是已经想好名字了？"
+    ],
+    "battle": [
+      "A victory? Turn around, please.\nLet me check you for injuries.\nThat's the first thing I count.",
+      "您问这次打得怎么样？请先转过身，\n让我看看您有没有受伤。\n这是白面鸮评估作战结果的第一项。"
+    ],
+    "guard": [
+      "Engage",
+      "并肩作战"
+    ],
+    "heal": [
+      "Heal only",
+      "专心治疗"
+    ],
+    "ready": [
+      "Enkephalin ready at 50% HP",
+      "脑啡肽就绪   生命降至 50% 时触发"
+    ],
+    "wait": [
+      "Enkephalin ready in ",
+      "脑啡肽将在 "
+    ],
+    "seconds": [
+      " s",
+      " 秒后就绪"
+    ],
+    "playing": [
+      "Enkephalin   ",
+      "脑啡肽演奏中   "
+    ],
+    "chess": [
+      "Would you play three games of chess?\nI've had one lesson. Why three?\nNo one agreed to a fourth.",
+      "愿意陪白面鸮下三局棋吗？\n我只学了二十分钟。……为什么三局？\n因为还没有人肯和我下第四局。"
+    ]
+  },
+  "chat": {
+    "join": [
+      ["Hello. What can I do for you? Just a walk? One moment. I'll mark my page.","您好。今天需要白面鸮做什么？\n……陪您走走？好，请等我夹上书签。"],
+      ["One moment while I finish this line... Have I said that three times already?","请稍等，我读完这一行就来。\n……这句话，我已经说过三遍了？"]
+    ],
+    "ownerJoin": [
+      ["Hello, ShuSiRan. How am I? A little happier than before you opened the book.","术思染，您好。\n您问白面鸮今天心情如何？\n……比翻开这本书之前，好了一些。"],
+      ["ShuSiRan, one moment... Found it. Would you like to hear the rest of the story?","术思染，请稍候。正在读取……\n读取完毕。上次没说完的那句话，\n您想听白面鸮接着讲吗？"]
+    ],
+    "ownerHome": [
+      ["ShuSiRan, the log is complete. Two of us set out. Two came back. Good.","术思染，返航记录已完成。\n出发时两个人，回来时也是两个。\n……很好。"]
+    ],
+    "ownerIdle": [
+      ["ShuSiRan, mark my place? In the conversation. I'd like to hear the rest when I wake.","术思染，能替我留个书签吗？\n……不在书里。在我们说到的地方。\n等我醒了，还想听您讲下去。"]
+    ],
+    "leave": [
+      ["One moment. A bookmark, so we can pick up where we left off.","请等一等。书签夹在这里。\n这样，下次我们就能从这儿接着聊。"],
+      ["Close the book. You need rest too. Good night... You first, this time.","合上书吧。您也该休息了。\n……晚安。这次我会等您先睡着。"]
+    ],
+    "leftFire": [
+      ["I have the one on your left.","左边那只，交给白面鸮。"]
+    ],
+    "rightFire": [
+      ["I have the one on your right.","右边那只，交给白面鸮。"]
+    ],
+    "fire": [
+      ["Target in sight. I'll cover you.","目标已确认。我来掩护您。"],
+      ["Careful. I know more than lullabies.","当心。我可不只会弹安眠曲。"]
+    ],
+    "heal": [
+      ["Fine? Your pulse disagrees.","没事？您的脉搏持不同意见。"],
+      ["Breathe in... Now out, slowly.","跟着琴声。吸气……慢慢呼气。"]
+    ],
+    "hold": [
+      ["Just for you, then. Understood.","只弹给您听。……明白了。"]
+    ],
+    "guard": [
+      ["Your doctor has a good eye.","交给我吧。医生的眼力很好。"]
+    ],
+    "cave": [
+      ["Say my name again? Listen to that echo. Another Ptilopsis down there.","请再叫一次我的名字。\n……听，回声。洞的另一头，\n好像也有一个白面鸮。"],
+      ["Would you hold the torch a little higher? My shadow nearly came along as a third explorer.","麻烦您把火把举高一点。\n……原来是影子。白面鸮差点\n就把它算作第三位同行者了。"]
+    ],
+    "ship": [
+      ["Wake me when we dock. Or sooner, if the sun sets. I'd like to see it with you.","靠岸的时候，请您叫醒我。\n……补充一项。如果赶上日落，\n请先叫醒我。我想和您一起看。"],
+      ["I'm timing the roll of the ship. One, two... Zzz...","船晃得很有规律。\n白面鸮在计算两次摇晃的间隔。\n一次，两次……Zzz……"]
+    ],
+    "shore": [
+      ["Already? I recall the crossing quite clearly. We cast off. Then you woke me.","……已经靠岸了？\n这段航程我记得很清楚。\n记得出发，还有刚才您叫醒我的时候。"]
+    ],
+    "home": [
+      ["Put the chart away. I know this coast with my eyes shut. Yes... They were.","海图可以收起来了。\n这段海岸线，白面鸮闭着眼也认得。\n……是的。刚才确实闭着眼。"]
+    ],
+    "surface": [
+      ["The echo drowned out part of your story. Would you go back? To the start, even.","刚才有半句话被回声盖住了。\n可以从那里再讲一遍吗？\n……从头讲也可以。"]
+    ],
+    "idle": [
+      ["Entering sleep mode... Zzz... Please wake me when you're ready to leave.","正在进入休眠……Zzz……\n出发的时候，请记得叫醒白面鸮。"],
+      ["May I borrow your shoulder? Five minutes. You'll have to keep time, too.","白面鸮申请借用您的肩膀。\n五分钟就好。……计时的事，\n也只好麻烦您了。"]
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "items": {
+    "bell": {
+      "id": 64532,
+      "name": ["Ptilopsis's Token", "白面鸮的信物"],
+      "icon": "sprItemLightBook",
+      "stack": 1
+    }
+  },
+  "recipes": {
+    "make_bell": {
+      "output": "@bell",
+      "needs": {"copper_ingot": 2, "string": 1}
+    }
+  }
+}

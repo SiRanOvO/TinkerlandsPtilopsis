@@ -1,0 +1,131 @@
+// The NPC and the HUD share one introduction. Localize only on registration.
+function TrailCompanion_Lines(_zh) {
+    var _data=json_parse(_zh ? @LINES_ZH@ : @LINES_EN@);
+    _data.chat.prefix=_zh ? "白面鸮：" : "Ptilopsis: ";
+    _data.chat.onboard=[_data.talk.onboard];
+    return _data;
+}
+
+function TrailCompanion_TalkTo(_s) {
+    if (!instance_exists(_s.actor) || !_s.active) return noone;
+    var _d=instance_find(_s.npcUI,0);
+    if (!instance_exists(_d) || _d.npc!=_s.actor || _d.exitPressed || _d.afterFrame<2) return noone;
+    return _d;
+}
+
+function TrailCompanion_Topic(_s) {
+    var _p=MY_PLAYER;
+    // With chat turned off the first spoken introduction belongs here instead.
+    if (!_s.met) {
+        _s.replyPending=TrailCompanion_SaveOrders(_s,true,_s.quiet,_s.readyAt,true);
+        return "onboard";
+    }
+    if (_s.quiet && _s.visits==1) return "quiet";
+    if (_p.hp*2<=_p.hpMax || _s.pulses>0) return "care";
+    if (_p.netRegion==1) return _s.personal ? "ownerSea" : "sea";
+    if (_p.netRegion==2) return _s.personal ? "ownerCave" : "cave";
+    if (_s.personal && _s.nextCast>get_timer()) return "ownerTreat";
+    if (get_timer()/1000000-_s.lastBolt<6) return "battle";
+    if (WORLD.isRandomIsland) return _s.personal ? "ownerShore" : "shore";
+    if (_s.replyPending) {
+        _s.replyPending=false;
+        return _s.personal ? "ownerCommand" : "command";
+    }
+    var _topics=_s.personal ? ["ownerRecord","ownerMood","ownerBook","nap","joke","page","chess","hello"] :
+        ["hello","page","nap","joke","chess"];
+    var _key=_topics[_s.talks mod array_length(_topics)];
+    _s.talks++;
+    return _key;
+}
+
+// Native dialogue leaves space below the greeting for this NPC's orders.
+function TrailCompanion_OrdersRect(_index) {
+    var _z=GUI_SCALE;
+    return [round(display_get_gui_width()/2+(-60+102*_index)*_z),
+        round(display_get_gui_height()/2-9*_z),round(96*_z),round(20*_z)];
+}
+
+function TrailCompanion_OrdersInput(_s,_d) {
+    var _mx=variable_global_get("__MOUSE_WINDOW_X__"), _my=variable_global_get("__MOUSE_WINDOW_Y__");
+    _s.hover=-1;
+    for (var _i=0;_i<2;_i++) {
+        if (TrailCompanion_Hit(_mx,_my,TrailCompanion_OrdersRect(_i))) _s.hover=_i;
+    }
+    if (variable_global_get("__K_MENU_LEFT_CLICK_PRESSED")) _s.pressed=_s.hover;
+    if (variable_global_get("__K_MENU_LEFT_CLICK_RELEASED")) {
+        if (_s.pressed>=0 && _s.hover==_s.pressed && _s.quiet!=(_s.hover==1)) {
+            if (TrailCompanion_SaveOrders(_s,true,_s.hover==1,_s.readyAt)) {
+                _s.topic=_s.quiet ? "quiet" : "cover";
+                _d.text=variable_struct_get(_s.words,_s.topic);
+                TrailCompanion_Say(_s,_s.quiet ? "hold" : "guard",5);
+                TrailCompanion_Voice(_s,1);
+                _s.pluck=0;
+                if (_s.chime<=0) _s.playTime=0;
+            }
+        }
+        _s.pressed=-1;
+    }
+}
+
+OnModDrawEnd(function() {
+    var _s=global.TrailCompanion;
+    if (!_s.active || (_s.dialogue==noone && !instance_exists(_s.npcUI))) return;
+    var _d=TrailCompanion_TalkTo(_s);
+    if (_s.dialogue!=_d || _s.dialogueLanguage!=_s.locale) {
+        if (_s.dialogue!=_d && instance_exists(_d)) {
+            _s.visits++;
+            _s.topic=TrailCompanion_Topic(_s);
+            TrailCompanion_Voice(_s,_s.topic=="nap" ? 2 : 0);
+        }
+        _s.dialogue=_d;
+        _s.dialogueLanguage=_s.locale;
+        _s.pressed=-1;
+        if (instance_exists(_d)) _d.text=variable_struct_get(_s.words,_s.topic);
+    }
+    if (instance_exists(_d)) TrailCompanion_OrdersInput(_s,_d);
+});
+
+function TrailCompanion_OrderButton(_s,_index,_label) {
+    var _z=GUI_SCALE, _r=TrailCompanion_OrdersRect(_index);
+    var _x=_r[0], _y=_r[1], _w=_r[2], _h=_r[3];
+    var _active=(_s.quiet==(_index==1)), _hot=(_s.hover==_index);
+    var _selected=make_color_rgb(39,91,95), _paper=make_color_rgb(146,87,71);
+    var _face=_active ? _selected : _paper;
+    if (_hot) _face=merge_color(_face,_s.gold,.22);
+    var _rim=make_color_rgb(63,33,49), _glint=_active ? _s.mint : make_color_rgb(229,165,105);
+    var _step=max(1,round(_z));
+    TrailCompanion_UIFill([_x+_step,_y,_w-2*_step,_h],_rim);
+    TrailCompanion_UIFill([_x,_y+_step,_w,_h-2*_step],_rim);
+    TrailCompanion_UIFill([_x+_step,_y+_step,_w-2*_step,_h-3*_step],_face);
+    TrailCompanion_UIFill([_x+2*_step,_y+_step,_w-4*_step,_step],_glint);
+    var _mid=round(_y+_h/2)+(_hot && _s.pressed==_index ? _step : 0);
+    draw_sprite_ext(_index==1 ? _s.art.cross : _s.art.sword,0,round(_x+11*_z),_mid,_z,_z,0,c_white,1);
+    var _ink=_active ? _s.ice : c_white;
+    var _center=round(_x+_w/2);
+    GUI.DrawText(_center,_mid,_label,5,_ink,1,1.31*_z);
+    if (_active) {
+        var _cx=_x+_w-11*_z;
+        draw_line_width(_cx-3*_z,_mid,_cx-_z,_mid+2*_z,_step);
+        draw_line_width(_cx-_z,_mid+2*_z,_cx+3*_z,_mid-3*_z,_step);
+    }
+}
+
+OnModDrawGUIEnd(function() {
+    var _s=global.TrailCompanion, _d=_s.dialogue;
+    if (!instance_exists(_d) || _d!=TrailCompanion_TalkTo(_s)) return;
+    var _words=_s.words, _z=GUI_SCALE;
+    var _wait=TrailCompanion_SecondsLeft(_s), _r=TrailCompanion_OrdersRect(0);
+    var _status=_wait>0 ? _words.wait+string(_wait)+_words.seconds : _words.ready;
+    var _active=_s.chime>0 || _s.pulses>0;
+    if (_active) _status=_words.playing+string(_s.skill.notes-_s.pulses)+" / "+string(_s.skill.notes);
+    var _old=draw_get_color(), _alpha=draw_get_alpha(), _filter=gpu_get_texfilter();
+    gpu_set_texfilter(false);
+    draw_set_alpha(1);
+    GUI.DrawText(_r[0],_r[1]-12*_z,_status,4,_active ? _s.azure : (_wait>0 ? _s.gold : _s.mint),1,_z);
+    draw_set_color(_s.gold);
+    TrailCompanion_OrderButton(_s,0,_words.guard);
+    TrailCompanion_OrderButton(_s,1,_words.heal);
+    draw_set_color(_old);
+    draw_set_alpha(_alpha);
+    gpu_set_texfilter(_filter);
+});

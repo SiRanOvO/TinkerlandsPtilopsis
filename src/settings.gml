@@ -1,0 +1,65 @@
+// This extra greeting belongs to the author's Steam account. Use the full
+// 64-bit value without converting it through a floating-point number.
+function TrailCompanion_Personal() {
+    if (variable_global_get("__CONNECTION_MODE")!=2 || global.TrailCompanion.online()) return false;
+    var _local=TrailCompanion_Native("net_local_user_id");
+    var _id=_local();
+    if (typeof(_id)!="int64") return false;
+    var _key=string(_id);
+    return string_lower(sha1_string_utf8("ptilopsis/among-the-clouds/v1/"+_key))=="fe3748600cef926fb1ad128d5a1772a465962ff6";
+}
+
+function TrailCompanion_Preferences(_s) {
+    _s.chatEnabled=true;
+    _s.volume=45;
+    if (!file_exists("Ptilopsis.ini")) return;
+    ini_open("Ptilopsis.ini");
+    _s.chatEnabled=ini_read_real("companion","chat",1)!=0;
+    _s.volume=clamp(round(ini_read_real("companion","volume",45)),0,100);
+    ini_close();
+}
+
+function TrailCompanion_ReadVolume() { return global.TrailCompanion.volume; }
+function TrailCompanion_ReadChat() { return global.TrailCompanion.chatEnabled; }
+
+function TrailCompanion_WriteVolume(_value) {
+    var _s=global.TrailCompanion;
+    ini_open("Ptilopsis.ini");
+    ini_write_real("companion","volume",_value);
+    ini_close();
+    _s.volume=_value;
+    TrailCompanion_Voice(_s,0,true);
+}
+
+function TrailCompanion_WriteChat(_value) {
+    ini_open("Ptilopsis.ini");
+    ini_write_real("companion","chat",_value ? 1 : 0);
+    ini_close();
+    global.TrailCompanion.chatEnabled=_value;
+}
+
+function TrailCompanion_Label(_en,_zh) { return [_en,_zh,_zh]; }
+
+function TrailCompanion_RegisterSettings(_s) {
+    TrailCompanion_Preferences(_s);
+    _s.settingsReady=true;
+    if (!variable_global_exists("__SIRAN_MOD_SETTINGS")) return;
+    var _api=variable_global_get("__SIRAN_MOD_SETTINGS");
+    if (_api.version!=1) return;
+    var _options=[];
+    if (variable_struct_get(_api,"integerOptions")==true) {
+        array_push(_options,{id:"volume",kind:"integer",minimum:0,maximum:100,
+            name:TrailCompanion_Label("Voice volume","对话音量"),
+            description:TrailCompanion_Label("Short vocal cues when you talk to Ptilopsis. Set to 0 to mute. Default 45.",
+                "与白面鸮交谈时的轻哼声。调节后可试听，设为 0 静音，默认 45。"),
+            read:TrailCompanion_ReadVolume,write:TrailCompanion_WriteVolume});
+    }
+    array_push(_options,{id:"chat",name:TrailCompanion_Label("Chat messages","聊天栏对白"),
+        description:TrailCompanion_Label("Show travel, combat and healing lines in chat. You can still talk to her in person.",
+            "在聊天栏显示同行、遇敌和治疗时的对白。关闭后仍可当面交谈。"),
+        read:TrailCompanion_ReadChat,write:TrailCompanion_WriteChat});
+    var _provider={id:"siran.ptilopsis",options:_options,
+        name:TrailCompanion_Label("Ptilopsis: Among the Clouds","白面鸮·抚云间"),
+        shortName:TrailCompanion_Label("Ptilopsis","白面鸮")};
+    if (!_api.register(_provider)) show_debug_message("Ptilopsis: QoL settings registration rejected");
+}
