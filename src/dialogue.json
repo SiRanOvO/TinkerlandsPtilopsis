@@ -73,33 +73,33 @@
       "您的逻辑推论完全正确，\n完美的计算。"
     ],
     "giftLike": [
-      "[happy]Detecting affection increase for\nthe Doctor within Ptilopsis.",
-      "[happy]检测到白面鸮对博士的好感度上升，\n要跳到下一个事件选项吗？"
+      "Detecting affection increase for\nthe Doctor within Ptilopsis.",
+      "检测到白面鸮对博士的好感度上升，\n要跳到下一个事件选项吗？"
     ],
     "giftNeutral": ["Loading complete.", "装载完毕。"],
     "giftDislike": [
-      "[sad]A number of errors have been\ndetected. Please confirm.",
-      "[sad]仍有一些错误出现在您的计算中，\n请注意。"
+      "A number of errors have been\ndetected. Please confirm.",
+      "仍有一些错误出现在您的计算中，\n请注意。"
     ],
     "giftFull": [
-      "[happy]Invalid operation.\nCause of failure: favor rating\nis already at—maximum.",
-      "[happy]了解，将提升对博士的好感度。\n错误，对博士的好感度提升失败。\n失败原因：好感度已提升至——满值。"
+      "Invalid operation.\nCause of failure: favor rating\nis already at—maximum.",
+      "了解，将提升对博士的好感度。\n错误，对博士的好感度提升失败。\n失败原因：好感度已提升至——满值。"
     ],
     "unlocked": [
-      "[happy]Update installation complete.\nPtilopsis's system permissions\nhave been revised.",
-      "[happy]更新程序安装完成。\n白面鸮的系统权限已更新。"
+      "Update installation complete.\nPtilopsis's system permissions\nhave been revised.",
+      "更新程序安装完成。\n白面鸮的系统权限已更新。"
     ],
     "mastery1": [
-      "[happy]New data used to assemble\npackage build.",
-      "[happy]已将新数据汇编入程序组。"
+      "New data used to assemble\npackage build.",
+      "已将新数据汇编入程序组。"
     ],
     "mastery2": [
-      "[happy]Reading package data…\nInstallation complete.",
-      "[happy]正在读取软件包列表……\n申请完成。"
+      "Reading package data…\nInstallation complete.",
+      "正在读取软件包列表……\n申请完成。"
     ],
     "mastery3": [
-      "[happy]Warning. Reverting Rhodes Island\ndatabase to previous save state.\nJust joking. Please calm down.",
-      "[happy]警告，开始将罗德岛数据库\n还原至两年前……这是一个玩笑，\n请放心。系统更新已完成。"
+      "Warning. Reverting Rhodes Island\ndatabase to previous save state.\nJust joking. Please calm down.",
+      "警告，开始将罗德岛数据库\n还原至两年前……这是一个玩笑，\n请放心。系统更新已完成。"
     ],
     "asideBook": [
       "This book explains Originium Arts.\nI added one entry myself.\nHow to Wake Ptilopsis.",
@@ -130,11 +130,14 @@
     "gift": ["Gift", "赠送"],
     "seconds": [" s", " 秒"],
     "training": ["Training", "专精训练"],
+    "required": ["Training materials", "训练材料"],
+    "owned": ["Owned / Needed", "持有 / 所需"],
+    "shortage": ["    Need ", "    缺 "],
     "mastery": [" M", "·专精"],
     "cooldown": ["CD ", "冷却 "],
     "restore": [" HP", " 生命"],
     "giftProtected": ["Protected item in backpack", "背包中有受保护的同类物品"],
-    "giftMissing": ["Missing item in backpack", "背包中缺少这件礼物"],
+    "giftMissing": ["Not enough materials", "背包中的训练材料不足"],
     "giftFailed": ["Could not save mastery", "未能保存专精进度"]
   },
   "chat": {

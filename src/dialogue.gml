@@ -140,7 +140,7 @@ function TrailCompanion_SkillLine(_s,_wait,_playing,_gift) {
     if (get_timer()<_s.noticeUntil) return variable_struct_get(_w,_s.notice);
     if (_s.hover==2 && !is_undefined(_gift)) {
         var _next=_s.treatments[_s.level+1];
-        return _gift.label+" x1   "+string(_next.health*100)+"%"+_w.restore+"   "+_w.cooldown+string(_next.cooldown)+_w.seconds;
+        return _w.enkephalin+_w.mastery+string(_s.mastery+1)+"   "+string(_next.health*100)+"%"+_w.restore+"   "+_w.cooldown+string(_next.cooldown)+_w.seconds;
     }
     var _skill=_playing ? _s.phrase : _s.skill;
     var _name=_skill==_s.treatments[0] ? _w.basic : _w.enkephalin;
@@ -149,6 +149,28 @@ function TrailCompanion_SkillLine(_s,_wait,_playing,_gift) {
     if (_wait>0) return _name+"   "+_w.cooldown+string(_wait)+_w.seconds;
     if (_s.level==0) return _name+"   "+_w.threshold;
     return _name+"   "+_w.ready;
+}
+
+function TrailCompanion_TrainingTooltip(_s,_cost,_z) {
+    var _left=TrailCompanion_OrdersRect(0), _right=TrailCompanion_OrdersRect(2);
+    var _x=_left[0], _y=round(_left[1]+34*_z), _w=_right[0]+_right[2]-_x;
+    var _h=round((24+18*array_length(_cost))*_z), _b=max(1,round(_z));
+    var _rim=make_color_rgb(54,30,43), _background=make_color_rgb(45,36,58);
+    var _red=make_color_rgb(255,150,127), _cream=make_color_rgb(255,242,214);
+    TrailCompanion_UIFill([_x,_y,_w,_h],_rim);
+    TrailCompanion_UIFill([_x+_b,_y+_b,_w-2*_b,_h-2*_b],_s.gold);
+    TrailCompanion_UIFill([_x+2*_b,_y+2*_b,_w-4*_b,_h-4*_b],_background);
+    GUI.DrawText(_x+9*_z,_y+11*_z,_s.words.required,4,_s.gold,1,_z);
+    GUI.DrawText(_x+_w-9*_z,_y+11*_z,_s.words.owned,6,_s.gold,1,_z);
+    for (var _i=0;_i<array_length(_cost);_i++) {
+        var _item=_cost[_i][0], _amount=_cost[_i][1], _count=TrailCompanion_BagCount(_item.id);
+        var _cy=round(_y+(28+18*_i)*_z);
+        var _have=string(_count)+" / "+string(_amount);
+        if (_count<_amount) _have+=_s.words.shortage+string(_amount-_count);
+        draw_sprite_ext(_item.icon,0,round(_x+15*_z),_cy,_z,_z,0,c_white,1);
+        GUI.DrawText(_x+28*_z,_cy,_item.label,4,_cream,1,_z);
+        GUI.DrawText(_x+_w-9*_z,_cy,_have,6,_count>=_amount?_s.mint:_red,1,_z);
+    }
 }
 
 OnModDrawGUIEnd(function() {
@@ -167,7 +189,10 @@ OnModDrawGUIEnd(function() {
     draw_set_color(_s.gold);
     TrailCompanion_OrderButton(_s,0,_words.guard,_s.art.sword);
     TrailCompanion_OrderButton(_s,1,_words.heal,_s.art.cross);
-    if (!is_undefined(_gift)) TrailCompanion_OrderButton(_s,2,_words.training,_gift.icon);
+    if (!is_undefined(_gift)) {
+        TrailCompanion_OrderButton(_s,2,_words.training,_s.art.manual);
+        if (_s.hover==2) TrailCompanion_TrainingTooltip(_s,_gift,_z);
+    }
     draw_set_color(_old);
     draw_set_alpha(_alpha);
     gpu_set_texfilter(_filter);

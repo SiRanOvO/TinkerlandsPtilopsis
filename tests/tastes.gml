@@ -54,14 +54,18 @@ OnModUpdate(function(){
     if (_step==0) {
         _data.giftDay=-1;
         TT_Fn("npc_set_amity")(_id,_protected?100:40);
-        if (_protected) _add(2,0,857,_bag,1,0,undefined,true);
+        if (_protected) {
+            _add(2,0,1624,_bag,6);
+            _add(3,0,2779,_bag,3,0,undefined,true);
+            _q.inventory=Container.Export(_bag);
+        }
         _p.x=_actor.x+13; _p.y=_actor.y+6; _p.phyX=_p.x;_p.phyY=_p.y;
         _actor.interact(_p);
     }
     TT_Pointer(_q);
     if (_protected) {
         if (_step==55) {
-            if (!TT_Check(TT_Fn("container_count_item")(_bag,857)==1,"favorite compass remains in the inventory"))return;
+            if (!TT_Check(_q.inventory==Container.Export(_bag),"favorite music potion prevents any change to either ingredient or its slot"))return;
             _q.shot="protected";
         }
         if (_step==61){show_debug_message("QOLPROBE_DONE");game_end();}

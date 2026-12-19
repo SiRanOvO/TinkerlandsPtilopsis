@@ -40,7 +40,9 @@ OnModUpdate(function(){
         Container.Clear(_bag);
         var _add=TL_Fn("container_item_add_position");
         _add(0,0,"TrailCompanion@bell",_bag,1);
-        _add(1,0,857,_bag,1);_add(2,0,1228,_bag,1);_add(3,0,1327,_bag,1);
+        _add(1,0,1624,_bag,6);_add(2,0,2779,_bag,3);
+        _add(3,0,1228,_bag,8);_add(4,0,1945,_bag,6);
+        _add(5,0,1327,_bag,1);_add(6,0,1232,_bag,1);_add(7,0,1233,_bag,1);_add(8,0,1234,_bag,1);
         _p.x=1560;_p.y=1752;_p.phyX=_p.x;_p.phyY=_p.y;
         _set(_id,59);
     }
@@ -68,8 +70,11 @@ OnModUpdate(function(){
             TL_Offer(_q);
             if (_step==39) _q.shot="preview-"+string(_rank);
             if (_step==70) {
-                var _gift=[0,857,1228,1327];
-                if (!TL_Check(TL_Fn("container_count_item")(_bag,_gift[_rank])==0,"English gift button consumed offering "+string(_rank)))return;
+                var _groups=[[],[1624,2779],[1228,1945],[1327,1232,1233,1234]];
+                var _remaining=0;
+                for (var _i=0;_i<array_length(_groups[_rank]);_i++)
+                    _remaining+=TL_Fn("container_count_item")(_bag,_groups[_rank][_i]);
+                if (!TL_Check(_remaining==0,"English training button consumed all materials for rank "+string(_rank)))return;
                 _q.shot="learned-"+string(_rank);
             }
         }

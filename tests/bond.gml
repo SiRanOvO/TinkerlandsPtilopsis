@@ -7,6 +7,16 @@ function TB_Check(_ok,_label) {
     return _ok;
 }
 function TB_Count(_id){return TB_Fn("container_count_item")(variable_global_get("__INVENTORY"),_id);}
+function TB_Stock(_expected) {
+    var _keys=[1624,2779,1228,1945,1327,1232,1233,1234], _actual=[], _ok=true;
+    for(var _i=0;_i<array_length(_keys);_i++) {
+        var _qty=TB_Count(_keys[_i]);
+        array_push(_actual,_qty);
+        if (_qty!=_expected[_i]) _ok=false;
+    }
+    show_debug_message("BOND stock "+string(_actual));
+    return _ok;
+}
 function TB_Click(_t,_at,_x,_y,_drag=false) {
     if (_t<_at-3 || _t>_at+6) return;
     variable_global_set("__MOUSE_WINDOW_X__",(_drag && _t>=_at+2)?476:_x);
@@ -70,17 +80,18 @@ OnModUpdate(function(){
     TB_Input(_q);
     if (_q.reload) {
         if (_t==95) {
-            show_debug_message("BOND restored "+string([_amity(_id),_unlocked(_id),TB_Count(857),TB_Count(1228),TB_Count(1327)]));
+            show_debug_message("BOND restored "+string([_amity(_id),_unlocked(_id)]));
             if (!TB_Check(instance_exists(_n)&&_amity(_id)==100&&_unlocked(_id),"discovery and 100 amity persist on disk")) return;
-            if (!TB_Check(TB_Count(857)==1 && TB_Count(1228)==1 && TB_Count(1327)==2,"previous offerings consumed exactly once after reload")) return;
+            if (!TB_Check(TB_Stock([1,1,1,1,2,2,2,2]),"previous offerings consumed exactly once after reload")) return;
             TB_Talk(_p,_n);
         }
         if (_t==129) _q.shot="mastery-2-loaded";
+        if (_t==150) _q.shot="training-3";
         if (_t==171) {
-            if (!TB_Check(instance_exists(_dialog)&&string_pos("系统更新已完成",_dialog.text)>0&&TB_Count(1327)==1,"third gift uses one music box and reaches mastery III")) return;
+            if (!TB_Check(instance_exists(_dialog)&&string_pos("系统更新已完成",_dialog.text)>0&&TB_Stock([1,1,1,1,1,1,1,1]),"third rank takes a music box and one of each boss gem")) return;
             _q.shot="mastery-3";
         }
-        if (_t==208 && !TB_Check(!instance_exists(_gift)&&TB_Count(857)==1&&TB_Count(1228)==1&&TB_Count(1327)==1,
+        if (_t==208 && !TB_Check(!instance_exists(_gift)&&TB_Stock([1,1,1,1,1,1,1,1]),
                 "no accidental fourth gift or reopening of native gift window")) return;
         if (_t==245) {
             _p.hp=20;_p.mp=3;_q.first=0;_q.notes=0;_q.last=20;
@@ -165,21 +176,26 @@ OnModUpdate(function(){
     }
     if (_t==670){
         if (!TB_Check(_amity(_id)==100&&instance_exists(_dialog)&&string_pos("满值",_dialog.text)>0,"the cap-reaching gift opens the first offering without buying a rank"))return;
+        _add(1,0,1624,_bag,7);_add(2,0,2779,_bag,2);
+        _q.stock=Container.Export(_bag);
         _q.shot="full";
     }
     if (_t==685) _q.shot="training-tooltip";
     if (_t==705) {
-        if (!TB_Check(instance_exists(_dialog)&&string_pos("满值",_dialog.text)>0&&!instance_exists(_gift),"missing compass leaves dialogue intact"))return;
+        if (!TB_Check(instance_exists(_dialog)&&string_pos("满值",_dialog.text)>0&&!instance_exists(_gift)&&
+            _q.stock==Container.Export(_bag),"one missing potion leaves all slots and the original dialogue intact"))return;
         _q.shot="missing";
-        _add(2,0,857,_bag,2);_add(3,0,1228,_bag,2);_add(4,0,1327,_bag,2);
+        _add(3,0,2779,_bag,2);_add(4,0,1228,_bag,9);_add(5,0,1945,_bag,7);
+        _add(6,0,1327,_bag,2);_add(7,0,1232,_bag,2);_add(8,0,1233,_bag,2);_add(9,0,1234,_bag,2);
     }
-    if (_t==745 && !TB_Check(TB_Count(857)==2,"dragging away before release consumes no gift"))return;
+    if (_t==745 && !TB_Check(TB_Stock([7,4,9,7,2,2,2,2]),"dragging away before release consumes no gift"))return;
     if (_t==782) {
-        if (!TB_Check(TB_Count(857)==1 && TB_Count(1228)==2 && string_pos("新数据",_dialog.text)>0,"mastery I takes exactly one compass"))return;
+        if (!TB_Check(TB_Stock([1,1,9,7,2,2,2,2]) && string_pos("新数据",_dialog.text)>0,"mastery I takes six circuitry pieces and three potions across two stacks"))return;
         _q.shot="mastery-1";
     }
+    if (_t==799) _q.shot="training-2";
     if (_t==825) {
-        if (!TB_Check(TB_Count(1228)==1&&TB_Count(1327)==2&&string_pos("申请完成",_dialog.text)>0,"mastery II takes exactly one tricolor crystal"))return;
+        if (!TB_Check(TB_Stock([1,1,1,1,2,2,2,2])&&string_pos("申请完成",_dialog.text)>0,"mastery II takes eight tricolor crystals and six spiritual residue"))return;
         _q.shot="mastery-2";
     }
     if (_t==880) {TB_Fn("player_save")();TB_Fn("world_save")();}

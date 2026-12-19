@@ -14,8 +14,12 @@ function TrailCompanion_GiftProfile(_s,_row,_f,_visitor) {
     _row[_f.dialogue_neutral]=[[_w.giftNeutral]];
     _row[_f.dialogue_dislike]=[[_w.giftDislike]];
     _row[_f.dialogue_max_amity]=[[_w.giftFull]];
-    _s.gifts=[TrailCompanion_Item(_id.compass),TrailCompanion_Item(_id.crystal_tricolor),
-        TrailCompanion_Item(_id.top_musicbox)];
+    _s.gifts=[
+        [[TrailCompanion_Item(_id.circuitry_piece),6],[TrailCompanion_Item(_id.potion_musical),3]],
+        [[TrailCompanion_Item(_id.crystal_tricolor),8],[TrailCompanion_Item(_id.spiritual_residue),6]],
+        [[TrailCompanion_Item(_id.top_musicbox),1],[TrailCompanion_Item(_id.gem_fire),1],
+         [TrailCompanion_Item(_id.gem_frost),1],[TrailCompanion_Item(_id.gem_sparkling),1]]
+    ];
     return _row;
 }
 
@@ -70,17 +74,44 @@ function TrailCompanion_Offering(_s) {
     return _s.gifts[_s.mastery];
 }
 
-function TrailCompanion_GiveOffering(_s) {
-    var _gift=TrailCompanion_Offering(_s);
-    var _take=TrailCompanion_BagChange(_gift.id,-1);
-    if (_take.status=="protected") return "giftProtected";
-    if (_take.moved!=-1) return "giftMissing";
-    if (!TrailCompanion_SaveOrders(_s,true,_s.quiet,_s.readyAt,false,_s.mastery+1)) {
-        var _restore=TrailCompanion_BagChange(_gift.id,1);
-        if (_restore.moved!=1) show_debug_message("TrailCompanion: gift refund failed "+_restore.status);
-        return "giftFailed";
+// Check the entire cost before moving anything. In particular, a favorite
+// in the last row must not cause earlier stacks to be removed and re-sorted.
+function TrailCompanion_CheckTraining(_cost) {
+    var _bag=variable_global_get("__INVENTORY");
+    var _contents=json_parse(Container.Export(_bag)).items;
+    for (var _i=0;_i<array_length(_cost);_i++) {
+        var _id=_cost[_i][0].id;
+        if (TrailCompanion_BagCount(_id)<_cost[_i][1]) return "giftMissing";
+        for (var _j=0;_j<array_length(_contents);_j++) {
+            var _slot=_contents[_j];
+            if (_slot[0]==_id && (_slot[4]!=0 || !is_undefined(_slot[5]) || _slot[6])) return "giftProtected";
+        }
     }
-    TrailCompanion_RefreshBond(_s);
-    TrailCompanion_Voice(_s,1);
     return "ok";
+}
+
+function TrailCompanion_GiveOffering(_s) {
+    var _cost=TrailCompanion_Offering(_s);
+    var _status=TrailCompanion_CheckTraining(_cost);
+    if (_status!="ok") return _status;
+    var _paid=[];
+    for (var _i=0;_i<array_length(_cost);_i++) {
+        var _row=_cost[_i], _take=TrailCompanion_BagChange(_row[0].id,-_row[1]);
+        if (_take.moved<0) array_push(_paid,[_row[0].id,-_take.moved]);
+        if (_take.moved!=-_row[1]) {
+            show_debug_message("TrailCompanion: training failed "+_row[0].key+" "+_take.status);
+            _status="giftFailed";
+            break;
+        }
+    }
+    if (_status=="ok" && TrailCompanion_SaveOrders(_s,true,_s.quiet,_s.readyAt,false,_s.mastery+1)) {
+        TrailCompanion_RefreshBond(_s);
+        TrailCompanion_Voice(_s,1);
+        return "ok";
+    }
+    for (var _i=array_length(_paid)-1;_i>=0;_i--) {
+        var _restore=TrailCompanion_BagChange(_paid[_i][0],_paid[_i][1]);
+        if (_restore.moved!=_paid[_i][1]) show_debug_message("TrailCompanion: training refund failed "+_restore.status);
+    }
+    return "giftFailed";
 }
