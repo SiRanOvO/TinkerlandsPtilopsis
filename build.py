@@ -12,7 +12,7 @@ from content import compile_content
 from assets import voice
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '1.2.0'
+VERSION = '1.0.0'
 TITLE = '白面鸮·抚云间'
 ARCHIVE_PREFIX = 'Ptilopsis_Among_the_Clouds'
 SCRIPT_ID = 64530

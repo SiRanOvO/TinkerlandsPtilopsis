@@ -6,7 +6,7 @@
 
 ## 把她带上船
 
-退出游戏，把 [Ptilopsis_Among_the_Clouds_1.2.0.zip](Ptilopsis_Among_the_Clouds_1.2.0.zip) 原样放入 Tinkerlands 安装目录的 `mods` 文件夹。之前用过 `TrailCompanion` 的玩家请先移出旧包，同一时间只加载一个版本。旧角色的信物、跟随状态和战术可以沿用。
+退出游戏，把 [Ptilopsis_Among_the_Clouds_1.0.0.zip](Ptilopsis_Among_the_Clouds_1.0.0.zip) 原样放入 Tinkerlands 安装目录的 `mods` 文件夹。请先移出之前的 `TrailCompanion` 或 `Ptilopsis_Among_the_Clouds` 试玩包，同一时间只加载一个版本。旧角色的信物、跟随状态和战术可以沿用。
 
 在普通工作台用 **2 个铜锭和 1 根绳** 制作「白面鸮的信物」（Ptilopsis's Token）。把书放到快捷栏，选中并使用一次即可召唤。她不需要住房，换回武器后仍会跟随。离队不会消耗信物。读档、传送和换岛时，她会直接与你会合。
 
