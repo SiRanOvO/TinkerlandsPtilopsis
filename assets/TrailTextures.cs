@@ -1,4 +1,4 @@
-// Atlas reader for the two supplied 1280 x 824 model-viewer screenshots.
+// Atlas reader for the supplied model screenshots and outfit illustration.
 // Positions are in source pixels. The files stay intact. Only the selected
 // character samples become RGBA buffers for GameMaker.
 using System;
@@ -74,15 +74,6 @@ public static class TrailTextures {
 
     // Sharpen landmark details lost at one world pixel per ten source pixels.
     static void Details(byte[] pixels, string part, int width, int height, int frames) {
-        if (part=="portrait") {
-            // Amber irises and tiny catchlights stay visible in the native 43 px frame.
-            foreach (int x in new[]{23,31}) {
-                Ink(pixels,width,x,21,0xffac27);
-                Ink(pixels,width,x,22,0xffec91);
-                Ink(pixels,width,x-1,20,0xfffbd0);
-            }
-            return;
-        }
         for (int f=0;f<frames;f++) {
             int top=f*height;
             int eyeY=top+(part=="head" ? 8 : 9);
@@ -129,7 +120,7 @@ public static class TrailTextures {
         }
     }
 
-    static void Contour(byte[] pixels, int w, int h, int frames, bool portrait) {
+    static void Contour(byte[] pixels, int w, int h, int frames) {
         var mask=(byte[])pixels.Clone();
         for (int y=0;y<h*frames;y++) for (int x=0;x<w;x++) {
             int a=4*(y*w+x)+3;
@@ -137,16 +128,27 @@ public static class TrailTextures {
             if (x>0 && mask[a-4]!=0 || x+1<w && mask[a+4]!=0 ||
                 y%h>0 && mask[a-4*w]!=0 || y%h+1<h && mask[a+4*w]!=0)
                 Ink(pixels,w,x,y,0x241c39);
-            else if (portrait) {
-                int shade=y<9 ? 0x302943 : y<20 ? 0x474364 : y<30 ? 0x596487 : 0x7698ad;
-                if (x==1 || x==w-2 || y==1 || y==h-2) shade=0xb9916e;
-                if ((x==4 && y==12) || (x==37 && y==30) || (x==5 && y==31)) shade=0xffeca9;
-                Ink(pixels,w,x,y,shade);
-            }
         }
-        if (!portrait) return;
-        for (int y=0;y<h;y++) for (int x=0;x<w;x++) {
-            if (x==0 || y==0 || x==w-1 || y==h-1) Ink(pixels,w,x,y,0x27192a);
+    }
+
+    // Match the 202 x 202 portrait reference on the full outfit artwork.
+    // The game uses a 43 px portrait in both the dialogue and the Codex.
+    static void Portrait(string dir) {
+        const int size=43;
+        using (var sheet=new Bitmap(Path.Combine(dir,"illustration.png")))
+        using (var frame=new Bitmap(size,size)) {
+            if (sheet.Width!=1920 || sheet.Height!=1080)
+                throw new InvalidDataException("Expected the supplied 1920x1080 outfit illustration.");
+            using (var canvas=Graphics.FromImage(frame)) {
+                canvas.Clear(Color.FromArgb(39,25,42));
+                canvas.InterpolationMode=InterpolationMode.HighQualityBicubic;
+                canvas.PixelOffsetMode=PixelOffsetMode.Half;
+                canvas.DrawImage(sheet,new Rectangle(1,1,41,41),911,253,164,164,GraphicsUnit.Pixel);
+            }
+            var rgba=new byte[size*size*4];
+            for (int y=0;y<size;y++) for (int x=0;x<size;x++)
+                Ink(rgba,size,x,y,frame.GetPixel(x,y).ToArgb());
+            Console.WriteLine("portrait 43 43 21 21 1 "+Convert.ToBase64String(rgba));
         }
     }
 
@@ -174,9 +176,8 @@ public static class TrailTextures {
                 }
                 if (coverage>=steps*steps*.27) {
                     double edge=Math.Min(1,coverage/(steps*steps*.80));
-                    double contrast=part=="portrait" ? 1.25 : 1.55;
                     double avg=(red+green+blue)/(weight*3);
-                    double mid=(avg-168)*contrast+152;
+                    double mid=(avg-168)*1.55+152;
                     rgba[dst]=Channel((mid+1.6*(red/weight-avg))*edge);
                     rgba[dst+1]=Channel((mid+1.6*(green/weight-avg))*edge);
                     rgba[dst+2]=Channel((mid+1.6*(blue/weight-avg)+5)*edge);
@@ -196,7 +197,7 @@ public static class TrailTextures {
             Ink(rgba,w,i/4%w,i/4/w,silk[level]);
         }
         Details(rgba,part,w,h,frames);
-        Contour(rgba,w,h,frames,part=="portrait");
+        Contour(rgba,w,h,frames);
         Console.WriteLine("{0} {1} {2} {3} {4} {5} {6}",part,w,h,ox,oy,frames,Convert.ToBase64String(rgba));
     }
 
@@ -211,7 +212,7 @@ public static class TrailTextures {
             Frame(stand,body,"walk",6,218,304,190,280,19,28,11,27);
             Frame(play,seated,"play",4,198,342,260,250,26,25,11,24);
             Frame(stand,body,"head",1,236,311,160,124,16,13,8,7);
-            Frame(stand,body,"portrait",1,230,311,172,172,43,43,21,21);
         }
+        Portrait(dir);
     }
 }

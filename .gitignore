@@ -2,3 +2,4 @@
 __pycache__/
 verification/
 assets/*.jpg
+assets/*.png
