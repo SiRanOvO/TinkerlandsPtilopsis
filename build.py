@@ -50,7 +50,8 @@ Add-Type -Path TrailTextures.cs,FieldGuide.cs,Seal.cs -ReferencedAssemblies Syst
 
 def build(destination):
     check_version(VERSION)
-    names = ['widgets.gml', 'records.gml', 'travel.gml', 'combat.gml', 'care.gml',
+    names = ['widgets.gml', 'records.gml', 'panel.gml', 'items.gml', 'events.gml',
+             'travel.gml', 'combat.gml', 'bond.gml', 'care.gml',
              'appearance.gml', 'effects.gml', 'voice.gml', 'settings.gml', 'speech.gml', 'dialogue.gml', 'main.gml']
     content, registration = compile_content(ROOT, PREFIX, SCRIPT_ID)
     use_key = PREFIX + '_Ring'

@@ -15,9 +15,9 @@ function GQA_Input(_t) {
     // Mouse positions measured from the 960 x 540 dialogue screenshot.
     if (_t==740 || _t==741) variable_global_set("__K_CANCEL_PRESSED",_t==740);
     if (_t<681 || _t>730) return;
-    var _x=(_t>=687 && _t<=698) ? 455 : 616;
+    var _x=(_t>=687 && _t<=698) ? 379 : 509;
     variable_global_set("__MOUSE_WINDOW_X__",_x);
-    variable_global_set("__MOUSE_WINDOW_Y__",263);
+    variable_global_set("__MOUSE_WINDOW_Y__",274);
     variable_global_set("__K_MENU_LEFT_CLICK_PRESSED",_t==683 || _t==704);
     variable_global_set("__K_MENU_LEFT_CLICK",(_t>=683 && _t<689) || (_t>=704 && _t<710));
     variable_global_set("__K_MENU_LEFT_CLICK_RELEASED",_t==689 || _t==710);
@@ -69,6 +69,7 @@ OnModUpdate(function() {
         return;
     }
     if (_t==55) {
+        GQA_Fn("npc_set_amity")(global.TrailCompanion.index,60);
         Container.Clear(_bag);
         GQA_Fn("container_item_add_position")(0,0,"TrailCompanion@bell",_bag,1);
         _p.x=1560; _p.y=1752; _p.phyX=_p.x; _p.phyY=_p.y;

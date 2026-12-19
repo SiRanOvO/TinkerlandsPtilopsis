@@ -25,6 +25,7 @@ OnModUpdate(function(){
     if (_t<50) return;
     _p.inputAllowed=true; _p.canBeDamaged=false;
     if (_t==50) {
+        TR_Fn("npc_set_amity")(global.TrailCompanion.index,60);
         var _bag=variable_global_get("__INVENTORY");
         Container.Clear(_bag);
         TR_Fn("container_item_add_position")(0,0,"TrailCompanion@bell",_bag,1);
@@ -44,16 +45,20 @@ OnModUpdate(function(){
         TR_Wall(1);
     }
     method(_p,asset_get_index("entity_regen_stop_all"))();
-    var _dx=(_t>=216 && _t<240) ? 176 : 144;
+    var _dx=_t<216 ? 144 : (_t<240 ? 161 : 160);
+    if (_t>=215 && _t<=250)
+        show_debug_message("TREAT_RANGE "+string([_t,_p.hp,_p.x,_p.y,_n.x,_n.y,point_distance(_p.x,_p.y,_n.x,_n.y),_n.hSpeed,_n.vSpeed]));
+    method(_n,asset_get_index("entity_goto_stop"))();
+    _n.hSpeed=0; _n.vSpeed=0;
     Entity.SetPosition(_n,_p.x+_dx,_p.y);
     if (_t==216) {
         if (!TR_Check(_p.hp==16 && TR_Fn("world_get_solid_ij")(97,109),"no treatment through a wall at nine tiles")) return;
         TR_Wall(0);
     }
-    if (_t==239 && !TR_Check(_p.hp==16,"no treatment at eleven tiles")) return;
+    if (_t==239 && !TR_Check(_p.hp==16,"no treatment one pixel beyond ten tiles")) return;
     if (_t==250) {
-        if (!TR_Check(_p.hp==17 && point_distance(_p.x,_p.y,_n.x,_n.y)>120,"first note in the newly covered ninth tile")) return;
-        _q.shot="nine-tiles";
+        if (!TR_Check(_p.hp==17 && point_distance(_p.x,_p.y,_n.x,_n.y)==160,"first note exactly ten tiles away")) return;
+        _q.shot="ten-tiles";
     }
     if (_t==255) TR_Wall(1);
     if (_t==287) {

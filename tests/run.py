@@ -35,7 +35,8 @@ def other_id(source, destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('case', choices=('field', 'travel', 'workbench', 'locale', 'boundaries', 'art_probe',
-                                         'support', 'orders', 'recovery', 'identity', 'identity_other', 'speech', 'voice', 'range'))
+                                         'support', 'orders', 'recovery', 'identity', 'identity_other', 'speech', 'voice', 'range',
+                                         'bond', 'levels'))
     parser.add_argument('output', type=Path)
     parser.add_argument('--package', type=Path, required=True)
     parser.add_argument('--world', type=Path, required=True)
@@ -69,8 +70,10 @@ def main():
         else:
             if args.case == 'identity':
                 os.environ['PTILOPSIS_ACCOUNT_CASE'] = 'owner'
+            if args.case == 'bond':
+                os.environ['TC_FIVE_GIFTS'] = '1' if args.installed else '0'
             run(packages, args.output, PROJECT / 'tests' / (args.case + '.gml'),
-                args.world, args.player, restart=args.case in ('field', 'support', 'voice'))
+                args.world, args.player, restart=args.case in ('field', 'support', 'voice', 'bond'))
     finally:
         native.launch_background_game = launch
 

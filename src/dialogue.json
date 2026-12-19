@@ -92,22 +92,69 @@
       "Heal only",
       "专心治疗"
     ],
-    "ready": [
-      "Enkephalin ready at 50% HP",
-      "脑啡肽就绪   生命降至 50% 时触发"
+    "lore": [
+      "She writes your pulse into her score. At 60% amity she learns Enkephalin. At 100% she can master it with three gifts.",
+      "白面鸮把你的脉搏记进了琴谱。好感达到60%解锁脑啡肽，满好感后可赠礼专精三次。"
     ],
-    "wait": [
-      "Enkephalin ready in ",
-      "脑啡肽将在 "
+    "giftLike": [
+      "[happy]A new entry for my records.\nRecipient, Ptilopsis.\nStatus... happy.",
+      "[happy]新增一条记录。\n收礼人，白面鸮。\n当前心情……很高兴。"
     ],
-    "seconds": [
-      " s",
-      " 秒后就绪"
+    "giftLike2": [
+      "[happy]How did you know?\nI was sure I'd kept that file\nprivate.",
+      "[happy]您是怎么知道的？\n白面鸮记得，这份喜好清单\n从未对外开放。"
     ],
-    "playing": [
-      "Enkephalin   ",
-      "脑啡肽演奏中   "
+    "giftNeutral": [
+      "Thank you. May I keep the ribbon?\nI need another bookmark.",
+      "谢谢。缎带也可以留给我吗？\n这本书还缺一枚书签。"
     ],
+    "giftDislike": [
+      "[sad]I'll keep this far away\nfrom the medicine cabinet.\nVery far away.",
+      "[sad]白面鸮会把它放在远离药箱的地方。\n……再远一些。"
+    ],
+    "unlocked": [
+      "[happy]I know the rhythm of your pulse.\nWhen it falters, listen for me.\nEnkephalin is ready.",
+      "[happy]您的脉搏，我已经记熟了。\n下一次心跳乱了，就听我的琴声。\n脑啡肽，准备就绪。"
+    ],
+    "giftFull": [
+      "[happy]Amity at maximum.\nI can still learn a new piece.\nShall we start with a compass?",
+      "[happy]好感度已达上限。怎么办呢？\n……我还可以为您学一首新曲子。\n请先给我一枚指南针。"
+    ],
+    "mastery1": [
+      "[happy]The needle points north.\nNow I can find my way back to you.\nNext, a Tricolor Crystal.",
+      "[happy]指针朝北。这样，就算我睡着了，\n醒来也能找到您。专精一完成。\n下一件，三色晶石。"
+    ],
+    "mastery2": [
+      "[happy]Three colors. Three harmonics.\nMastery II complete.\nMay I hear a music box?",
+      "[happy]三种颜色，三道泛音。\n第二段记好了。专精二完成。\n我想再听一听八音盒。"
+    ],
+    "mastery3": [
+      "[happy]Mastery III complete.\nIf I fall asleep halfway through,\nwill you hum the rest for me?",
+      "[happy]专精三完成。最后一段，记住了。\n万一白面鸮弹到一半睡着了……\n剩下的几小节，您能哼给我听吗？"
+    ],
+    "giftProtected": [
+      "This one is marked for safekeeping.\nI'll leave it in your pack.",
+      "这件物品带有保护标记或附加数据。\n请您先收好，我没有拿走它。"
+    ],
+    "giftMissing": [
+      "Bring one in your backpack.\nI'll save your place in the score.",
+      "请将所需的礼物放进背包。\n我会在琴谱上夹好书签，等您回来。"
+    ],
+    "giftFailed": [
+      "I couldn't save this lesson.\nMastery hasn't changed.",
+      "本次练习没能保存。\n专精等级没有改变。"
+    ],
+    "basic": ["First aid", "急救"],
+    "enkephalin": ["Enkephalin", "脑啡肽"],
+    "ready": ["Ready at 50% HP", "半血触发"],
+    "threshold": ["60% for Enkephalin", "好感60%解锁脑啡肽"],
+    "gift": ["Gift", "赠送"],
+    "seconds": [" s", " 秒"],
+    "offer": ["Give", "赠"],
+    "masteryDone": ["Mastery III", "专精已满"],
+    "mastery": [" M", "·专精"],
+    "cooldown": ["CD ", "冷却 "],
+    "restore": [" HP", " 生命"],
     "chess": [
       "Would you play three games of chess?\nI've had one lesson. Why three?\nNo one agreed to a fourth.",
       "愿意陪白面鸮下三局棋吗？\n我只学了二十分钟。……为什么三局？\n因为还没有人肯和我下第四局。"

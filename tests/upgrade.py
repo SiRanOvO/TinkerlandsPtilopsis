@@ -27,6 +27,8 @@ def main():
                 (game / 'old-bell').touch()
             if stage == 'old' and package.name == 'TrailCompanion_1.1.0.zip':
                 (game / 'old-orders').touch()
+            if stage == 'old' and package.name == 'Ptilopsis_Among_the_Clouds_1.2.0.zip':
+                (game / 'orders-120').touch()
             if stage == 'new':
                 (game / 'second-run').touch()
                 shutil.copyfile(package, target)

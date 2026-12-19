@@ -30,14 +30,15 @@ function TCQ_Place(_p,_x,_y) {
 }
 OnModLoad(function() {
     global.TCQ={frame:0,tick:0,shot:"",victim:noone,hit:false,died:false,steps:0,
-        reload:file_exists("@QA_GAME@second-run"),oldOrders:file_exists("@QA_GAME@old-orders"),
+        reload:file_exists("@QA_GAME@second-run"),oldOrders:file_exists("@QA_GAME@old-orders")||file_exists("@QA_GAME@orders-120"),
+        orderY:file_exists("@QA_GAME@orders-120")?274:242,
         maxStep:0,maxPerTick:0,previousDt:1};
 });
 // The 1.1.0 "heal only" button was one line higher than in 1.2.0.
 function TCQ_OldOrder(_t) {
     if (_t<1095 || _t>1100) return;
     variable_global_set("__MOUSE_WINDOW_X__",615);
-    variable_global_set("__MOUSE_WINDOW_Y__",242);
+    variable_global_set("__MOUSE_WINDOW_Y__",global.TCQ.orderY);
     variable_global_set("__K_MENU_LEFT_CLICK_PRESSED",_t==1095);
     variable_global_set("__K_MENU_LEFT_CLICK",_t<1100);
     variable_global_set("__K_MENU_LEFT_CLICK_RELEASED",_t==1100);

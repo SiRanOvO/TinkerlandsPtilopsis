@@ -6,8 +6,8 @@ function TCR_Require(_ok,_message) {
 }
 function TCR_Controls(_t) {
     if (_t==245 || _t==246 || _t==247 || _t==248) {
-        variable_global_set("__MOUSE_WINDOW_X__",612);
-        variable_global_set("__MOUSE_WINDOW_Y__",263);
+        variable_global_set("__MOUSE_WINDOW_X__",509);
+        variable_global_set("__MOUSE_WINDOW_Y__",274);
         variable_global_set("__K_MENU_LEFT_CLICK_PRESSED",_t==245);
         variable_global_set("__K_MENU_LEFT_CLICK",_t<248);
         variable_global_set("__K_MENU_LEFT_CLICK_RELEASED",_t==248);
@@ -31,6 +31,7 @@ OnModUpdate(function() {
     _p.inputAllowed=true;
     _p.canBeDamaged=false;
     if (_t==60) {
+        TCR_Call("npc_set_amity")(global.TrailCompanion.index,60);
         Container.Clear(_bag);
         TCR_Call("container_item_add_position")(0,0,"TrailCompanion@bell",_bag,1);
         _p.x=1560; _p.y=1752; _p.phyX=_p.x; _p.phyY=_p.y;

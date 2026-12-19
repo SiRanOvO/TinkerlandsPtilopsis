@@ -7,9 +7,9 @@ function OQ_Check(_ok,_label) {
 OnModLoad(function(){global.OQ={frame:0,tick:0,shot:""};});
 function OQ_Click(_t) {
     if (_t<405 || _t>442) return;
-    var _x=_t<=416 ? 615 : 461;
+    var _x=_t<=416 ? 509 : 379;
     variable_global_set("__MOUSE_WINDOW_X__",_x);
-    variable_global_set("__MOUSE_WINDOW_Y__",263);
+    variable_global_set("__MOUSE_WINDOW_Y__",274);
     variable_global_set("__K_MENU_LEFT_CLICK_PRESSED",_t==405 || _t==430);
     variable_global_set("__K_MENU_LEFT_CLICK",(_t>=405 && _t<408) || (_t>=430 && _t<433));
     variable_global_set("__K_MENU_LEFT_CLICK_RELEASED",_t==408 || _t==433);
@@ -52,6 +52,11 @@ OnModUpdate(function(){
     if (_t==266) _q.shot="zh-1280";
     if (_t==280) OQ_Native("change_language")(0);
     if (_t==306) _q.shot="en-1280";
+    if (_t==306 || _t==375) {
+        var _native=instance_find(asset_get_index("objGUINPCController"),0);
+        if (!OQ_Check(instance_exists(_native) && _native.options[0][0]==(_t==306?"Gift":"赠送"),
+            "the visible gift button follows the live dialogue language "+string(_t))) return;
+    }
     if (_t==320) window_set_size(800,600);
     if (_t==343) _q.shot="en-800";
     if (_t==350) OQ_Native("change_language")(7);

@@ -54,6 +54,7 @@ OnModUpdate(function(){
     _p.inputAllowed=true;
     _p.canBeDamaged=false;
     if (_t==50) {
+        TS_Fn("npc_set_amity")(global.TrailCompanion.index,60);
         var _bag=variable_global_get("__INVENTORY");
         Container.Clear(_bag);
         TS_Fn("container_item_add_position")(0,0,"TrailCompanion@bell",_bag,1);

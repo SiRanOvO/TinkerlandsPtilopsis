@@ -89,7 +89,7 @@ function TrailCompanion_Perform(_s,_r,_player) {
 }
 
 function TrailCompanion_Harmony(_s,_n,_p) {
-    var _t=1-_s.chime/_s.skill.beat;
+    var _t=1-_s.chime/_s.phrase.beat;
     var _x=_n.x+4*_s.facing, _y=_n.y-11;
     var _art=_s.art;
     for (var _i=0;_i<4;_i++) {

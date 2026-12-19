@@ -7,7 +7,8 @@ OnModLoad(function() {
         actor:noone, player:noone, active:false, locale:-1, index:-1, cooldown:0,
         region:-1, island:"", recover:0, attack:0, art:undefined,
         settingsReady:false, voiceBank:undefined, channel:-1, voiceAt:0,
-        skill:{range:160,beat:30,notes:12,cooldown:30},
+        treatments:TrailCompanion_Treatments(), mastery:0,
+        amity:TrailCompanion_Native("npc_get_amity"), giftIcon:asset_get_index("sprGUIIngameIconGiftNPC"),
         quiet:false, readyAt:0, ritual:undefined, chime:0, pluck:0, pulses:0, triage:0,
         dialogue:noone, dialogueLanguage:-1, visits:0, pressed:-1, hover:-1, npcUI:asset_get_index("objGUINPCController"),
         azure:make_color_rgb(84,211,255), ice:make_color_rgb(233,255,255),
@@ -40,8 +41,11 @@ function TrailCompanion_Register(_s,_content) {
     _row[_f.names]=[[_name]];
     _row[_f.first_dialogue]=_s.words.onboard;
     _row[_f.texts]=[[_s.words.hello],[_s.words.page]];
-    _row[_f.lore]=_zh ? "白面鸮随队探索，在战斗中抚琴支援。" : "Ptilopsis accompanies you on expeditions and plays her zither in battle.";
+    _row=TrailCompanion_GiftProfile(_s,_row,_f,_catalog[_index.librarian]);
     _catalog[_id]=_row;
+    // The native NPC tab scans up to the slot before the end of the table.
+    // Keep a trailing empty slot, including when we register before loading a save.
+    if (_id==array_length(_catalog)-1) array_push(_catalog,undefined);
     variable_global_set("__DB_NPC",_catalog);
     var _map=variable_global_get("__DICTIONARY_DB_NPC__");
     if (!ds_map_exists(_map,_key)) ds_map_add(_map,_key,_id);
@@ -121,6 +125,7 @@ function TrailCompanion_Ring(_player,_item) {
     _s.cooldown=50;
     TrailCompanion_PageTurn(_s,_enable);
     if (_enable) {
+        TrailCompanion_Discover(_s);
         var _duet=_s.personal && !_s.welcomed;
         _s.welcomed=true;
         _s.ritual.duet=_duet;
@@ -156,6 +161,7 @@ OnModUpdate(function() {
         _s.welcomed=false;
         _s.fromRegion=-1;
         TrailCompanion_LoadOrders(_s);
+        if (_s.met || _s.active) TrailCompanion_Discover(_s);
         _s.personal=TrailCompanion_Personal();
     }
     if (!_s.active && _s.cooldown<=0) return;
