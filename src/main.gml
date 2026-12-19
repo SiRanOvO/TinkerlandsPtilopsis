@@ -178,7 +178,10 @@ OnModUpdate(function() {
     var _dt=variable_global_get("__DT");
     _s.cooldown=max(0,_s.cooldown-_dt);
     _s.pluck=max(0,_s.pluck-_dt);
-    _s.chime=max(0,_s.chime-_dt);
+    // Use elapsed unpaused time for the musical interval. The engine's
+    // movement step can be shorter than the frame during a slowdown.
+    var _musicStep=delta_time*60/1000000;
+    _s.chime=max(0,_s.chime-_musicStep);
     var _r=_s.ritual;
     if (!is_undefined(_r)) {
         _r.age+=_dt;
@@ -232,9 +235,9 @@ OnModUpdate(function() {
         _s.trackedY=_p.y;
     }
     TrailCompanion_MovePose(_s,_n,_dt);
-    _s.triage-=_dt;
+    _s.triage-=_s.pulses>0 ? _musicStep : _dt;
     if (_s.triage<=0) TrailCompanion_Care(_s,_n,_p);
-    if (!_s.quiet && _s.chime<=0) {
+    if (!_s.quiet && _s.chime<=0 && _s.pulses==0) {
         _s.attack-=_dt;
         if (_s.attack<=0) TrailCompanion_Assist(_s,_n,_p);
     }

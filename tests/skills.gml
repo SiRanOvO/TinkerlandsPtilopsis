@@ -16,7 +16,7 @@ function TSQ_Mouse(_t,_at,_x,_y){
 }
 function TSQ_Input(_t){
     TSQ_Mouse(_t,252,602,275);
-    TSQ_Mouse(_t,393,618,438);
+    TSQ_Mouse(_t,393,618,395);
     TSQ_Mouse(_t,447,602,275);
     TSQ_Mouse(_t,524,661,275);
     // Close while pressing the exact spot of the hidden native Gift action.
@@ -31,7 +31,7 @@ function TSQ_Input(_t){
     }
     if(_t>=294&&_t<=363) {
         variable_global_set("__MOUSE_WINDOW_X__",493);
-        variable_global_set("__MOUSE_WINDOW_Y__",391);
+        variable_global_set("__MOUSE_WINDOW_Y__",329);
     }
 }
 OnModLoad(function(){

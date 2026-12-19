@@ -151,6 +151,27 @@ public static class TrailTextures {
         }
     }
 
+    // The four supplied transparent badges are already at display size.
+    // Preserve every original channel, including antialiasing on fine lines.
+    static void Mastery(string dir) {
+        var rgba=new byte[4*50*45*4];
+        int offset=0;
+        for (int rank=0;rank<=3;rank++) {
+            using (var badge=new Bitmap(Path.Combine(dir,"mastery-"+rank+".png"))) {
+                if (badge.Width!=50 || badge.Height!=45)
+                    throw new InvalidDataException("Expected a 50x45 mastery badge.");
+                for (int y=0;y<45;y++) for (int x=0;x<50;x++) {
+                    var pixel=badge.GetPixel(x,y);
+                    rgba[offset++]=pixel.R;
+                    rgba[offset++]=pixel.G;
+                    rgba[offset++]=pixel.B;
+                    rgba[offset++]=pixel.A;
+                }
+            }
+        }
+        Console.WriteLine("mastery 50 45 25 22 4 "+Convert.ToBase64String(rgba));
+    }
+
     static void Frame(Bitmap sheet, GraphicsPath mask, string part, int frames,
                       int left, int top, int width, int height, int w, int h, int ox, int oy) {
         const int steps=7;
@@ -218,5 +239,6 @@ public static class TrailTextures {
             Portrait(art,false);
             Portrait(art,true);
         }
+        Mastery(dir);
     }
 }

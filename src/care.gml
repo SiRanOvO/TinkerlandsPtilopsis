@@ -54,6 +54,7 @@ function TrailCompanion_SecondsLeft(_s) {
 // Changing tactics or improving a skill mid-phrase never alters its remaining
 // notes or the cooldown that was already committed at the first note.
 function TrailCompanion_Care(_s,_n,_p) {
+    var _carry=_s.pulses>0 ? _s.triage : 0;
     _s.triage=6;
     if (_p.hp<=0 || _p.hpMax<=0) return;
     var _start=_s.pulses==0;
@@ -82,7 +83,9 @@ function TrailCompanion_Care(_s,_n,_p) {
         var _mana=method(_p,asset_get_index("entity_mp_recover"));
         _mana(min(_p.mpMax-_p.mp,max(1,round(_p.mpMax*.05))));
     }
-    _s.triage=_skill.beat;
+    // Keep the original downbeat even when a frame straddles a note.
+    // Never emit two healing events in the same update.
+    _s.triage=_skill.beat+_carry;
     _s.chime=_skill.beat;
     _s.playTime=_skill.beat;
     _s.facing=_p.x<_n.x ? -1 : 1;

@@ -15,7 +15,14 @@ function TL_Offer(_q) {
         variable_global_set("__K_MENU_LEFT_CLICK",_t>=41&&_t<45);
         variable_global_set("__K_MENU_LEFT_CLICK_RELEASED",_t==45);
     }
-    if (_t==87||_t==88) variable_global_set("__K_CANCEL_PRESSED",_t==87);
+    if (_t>=70 && _t<=79) {
+        variable_global_set("__MOUSE_WINDOW_X__",_q.rank==3?660:558);
+        variable_global_set("__MOUSE_WINDOW_Y__",276);
+        variable_global_set("__K_MENU_LEFT_CLICK_PRESSED",_t==73);
+        variable_global_set("__K_MENU_LEFT_CLICK",_t>=73&&_t<77);
+        variable_global_set("__K_MENU_LEFT_CLICK_RELEASED",_t==77);
+    }
+    if (_t==100||_t==101||_t==121||_t==122) variable_global_set("__K_CANCEL_PRESSED",_t==100||_t==121);
 }
 OnModDraw(function(){TL_Offer(global.TL);});
 OnModLoad(function(){
@@ -77,8 +84,13 @@ OnModUpdate(function(){
                 if (!TL_Check(_remaining==0,"English training button consumed all materials for rank "+string(_rank)))return;
                 _q.shot="learned-"+string(_rank);
             }
+            if (_step==93) {
+                var _dialog=instance_find(asset_get_index("objGUINPCController"),0);
+                if (!TL_Check(instance_exists(_dialog)&&!_dialog.visible,"open trained Enkephalin rank "+string(_rank)))return;
+                _q.shot="rank-"+string(_rank);
+            }
         }
-        if (_step==121) {
+        if (_step==152) {
             _q.rank++;_q.between=0;_q.prev=_q.first;_q.first=0;_q.notes=0;
             _p.hp=20;_p.mp=2;_q.last=20;
         } else _q.between++;

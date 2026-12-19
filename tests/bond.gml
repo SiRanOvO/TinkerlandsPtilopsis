@@ -102,13 +102,16 @@ OnModUpdate(function(){
         if (_t==237 && !TB_Check(instance_exists(_dialog)&&_dialog.visible,"return from mastered list"))return;
         if (_t==275) {
             if(!TB_Check(!instance_exists(_dialog),"dialogue closed before checking healing")) return;
-            _p.hp=20;_p.mp=3;_q.first=0;_q.notes=0;_q.last=20;
+            _p.hp=20;_p.mp=3;_q.first=0;_q.notes=0;_q.last=20;_q.ticks=0;_q.elapsed=0;
         }
         if (_t>=275) {
             method(_p,asset_get_index("entity_regen_stop_all"))();
+            _q.ticks+=variable_global_get("__DT");
+            _q.elapsed+=delta_time;
             if (_p.hp!=_q.last) {
                 if (!_q.notes) _q.first=get_timer();
                 _q.notes++; _q.last=_p.hp;_q.lastNote=get_timer();
+                show_debug_message("BOND note "+string([_q.notes,_t,_q.ticks,_q.elapsed/1000000,(_q.lastNote-_q.first)/1000000]));
             }
             if (_t==346) _q.shot="mastery-playing";
         }
