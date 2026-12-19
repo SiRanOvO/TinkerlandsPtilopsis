@@ -87,7 +87,7 @@ OnModUpdate(function(){
             if (string_pos("治疗模式",_rows[_i].text)>0) _hold++;
             if (string_pos("战术支援系统上线",_rows[_i].text)>0) _guard++;
         }
-        if (!OQ_Check(_other==1 && _hold==1 && _guard==1,"one response per order and unrelated message preserved")) return;
+        if (!OQ_Check(_other==1 && _hold==0 && _guard==0,"orders do not echo in chat and unrelated messages stay intact")) return;
         if (!OQ_Check(!instance_exists(asset_get_index("objGUINPCController")),"dialogue closes after returning to guard")) return;
         _p.x=1480; _p.y=1752; _p.phyX=_p.x; _p.phyY=_p.y;
     }

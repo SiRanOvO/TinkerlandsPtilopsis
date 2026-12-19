@@ -100,7 +100,6 @@ function TrailCompanion_OrdersInput(_s,_d) {
     if (_s.quiet==(_choice==1)) return;
     if (TrailCompanion_SaveOrders(_s,true,_choice==1,_s.readyAt)) {
         _s.topic=_s.quiet ? "quiet" : "cover";
-        TrailCompanion_Say(_s,_s.quiet ? "hold" : "guard",5);
         TrailCompanion_Voice(_s,1);
         _s.pluck=0;
         if (_s.chime<=0) _s.playTime=0;
@@ -147,32 +146,26 @@ function TrailCompanion_OrderButton(_s,_index,_label,_icon) {
 }
 
 function TrailCompanion_MaterialList(_s,_cost,_x,_y,_w,_z) {
-    var _h=round((41+18*array_length(_cost))*_z), _b=max(1,round(_z));
-    var _rim=make_color_rgb(54,30,43), _background=make_color_rgb(45,36,58);
-    var _red=make_color_rgb(255,150,127), _cream=make_color_rgb(255,242,214);
-    TrailCompanion_UIFill([_x,_y,_w,_h],_rim);
-    TrailCompanion_UIFill([_x+_b,_y+_b,_w-2*_b,_h-2*_b],_s.gold);
-    TrailCompanion_UIFill([_x+2*_b,_y+2*_b,_w-4*_b,_h-4*_b],_background);
-    var _next=_s.treatments[_s.mastery+2], _wds=_s.words;
-    var _heading=_wds.required+string(_s.mastery+1);
-    GUI.DrawText(_x+9*_z,_y+11*_z,_heading,4,_s.gold,1,.94*_z);
-    GUI.DrawText(_x+_w-9*_z,_y+11*_z,_s.words.owned,6,_s.gold,1,.94*_z);
+    var _h=round((38+18*array_length(_cost))*_z);
+    var _red=make_color_rgb(255,150,127), _next=_s.treatments[_s.mastery+2], _wds=_s.words;
+    draw_sprite_stretched(_s.card,0,_x,_y,_w,_h);
+    var _warn=get_timer()<_s.noticeUntil;
+    var _title=_warn ? variable_struct_get(_wds,_s.notice) : _wds.rank+string(_s.mastery+1);
+    var _time=_wds.cooldown+string(_next.cooldown)+_wds.seconds;
+    GUI.DrawText(_x+9*_z,_y+11*_z,_title,4,_warn?_red:_s.gold,1,_z);
+    if (!_warn) GUI.DrawText(_x+_w-9*_z,_y+11*_z,_time,6,_s.ice,1,.94*_z);
+    var _summary=TrailCompanion_RecoveryText(_s,_next);
+    var _size=TrailCompanion_FitLine(_s,_summary,_z,_w-18*_z);
+    GUI.DrawText(_x+9*_z,_y+25*_z,_summary,4,c_white,1,_size);
     for (var _i=0;_i<array_length(_cost);_i++) {
         var _item=_cost[_i][0], _amount=_cost[_i][1], _count=TrailCompanion_BagCount(_item.id);
-        var _cy=round(_y+(28+18*_i)*_z);
+        var _cy=round(_y+(42+18*_i)*_z);
         var _have=string(_count)+" / "+string(_amount);
-        if (_count<_amount) _have+=_s.words.shortage+string(_amount-_count);
         draw_sprite_ext(_item.icon,0,round(_x+15*_z),_cy,_z,_z,0,c_white,1);
-        var _width=_w-42*_z, _haveWidth=(_count<_amount?73:47)*_z;
-        var _nameSize=TrailCompanion_FitLine(_s,_item.label,_z,_width-_haveWidth);
-        GUI.DrawText(_x+28*_z,_cy,_item.label,4,_cream,1,_nameSize);
+        var _nameSize=TrailCompanion_FitLine(_s,_item.label,_z,_w-95*_z);
+        GUI.DrawText(_x+28*_z,_cy,_item.label,4,c_white,1,_nameSize);
         GUI.DrawText(_x+_w-9*_z,_cy,_have,6,_count>=_amount?_s.mint:_red,1,_z);
     }
-    var _summary=_wds.health+" +"+TrailCompanion_Number(_next.health*100)+"%    "+_wds.cooldown+string(_next.cooldown)+_wds.seconds;
-    var _warn=get_timer()<_s.noticeUntil;
-    if (_warn) _summary=variable_struct_get(_wds,_s.notice);
-    var _size=TrailCompanion_FitLine(_s,_summary,.94*_z,_w-18*_z);
-    GUI.DrawText(_x+9*_z,_y+_h-12*_z,_summary,4,_warn?_red:_s.ice,1,_size);
 }
 
 OnModDrawGUIEnd(function() {
@@ -193,7 +186,7 @@ OnModDrawGUIEnd(function() {
         TrailCompanion_OrderButton(_s,3,_words.skills,_s.tunes);
         if (!is_undefined(_gift)) {
             TrailCompanion_OrderButton(_s,2,_words.training,_s.art.manual);
-            if (_s.hover==2) TrailCompanion_MaterialList(_s,_gift,_cx-108*_z,_cy+28*_z,250*_z,_z);
+            if (_s.hover==2) TrailCompanion_MaterialList(_s,_gift,_cx-32*_z,_cy+28*_z,174*_z,_z);
         }
     }
     draw_set_color(_old);

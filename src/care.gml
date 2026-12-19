@@ -81,7 +81,7 @@ function TrailCompanion_Care(_s,_n,_p) {
     }
     if (_note mod _skill.manaEvery==0 && _p.mp<_p.mpMax) {
         var _mana=method(_p,asset_get_index("entity_mp_recover"));
-        _mana(min(_p.mpMax-_p.mp,max(1,round(_p.mpMax*.05))));
+        _mana(min(_p.mpMax-_p.mp,max(1,round(_p.mpMax*_s.manaRate))));
     }
     // Keep the original downbeat even when a frame straddles a note.
     // Never emit two healing events in the same update.

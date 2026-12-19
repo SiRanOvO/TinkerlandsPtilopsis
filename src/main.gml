@@ -7,7 +7,7 @@ OnModLoad(function() {
         actor:noone, player:noone, active:false, locale:-1, index:-1, cooldown:0,
         region:-1, island:"", recover:0, attack:0, art:undefined,
         settingsReady:false, voiceBank:undefined, channel:-1, voiceAt:0,
-        treatments:TrailCompanion_Treatments(), mastery:0,
+        treatments:TrailCompanion_Treatments(), manaRate:.05, mastery:0,
         amity:TrailCompanion_Native("npc_get_amity"), giftIcon:asset_get_index("sprGUIIngameIconGiftNPC"),
         quiet:false, readyAt:0, ritual:undefined, chime:0, pluck:0, pulses:0, triage:0,
         dialogue:noone, printed:"", printScale:0, dialogueLanguage:-1, visits:0, pressed:-1, hover:-1, npcUI:asset_get_index("objGUINPCController"),
@@ -56,8 +56,7 @@ function TrailCompanion_Register(_s,_content) {
     var _map=variable_global_get("__DICTIONARY_DB_NPC__");
     if (!ds_map_exists(_map,_key)) ds_map_add(_map,_key,_id);
     var _items=variable_global_get("__DB_ITEM"), _bell=_content.items[0].id;
-    var _desc=_zh ? "翻开这本源石技艺工具书召唤白面鸮。再次使用使她离队。与她对话可切换战术。" :
-        "Open this Arts manual to call Ptilopsis. Use again to dismiss her. Talk to her to change tactics.";
+    var _desc=_zh ? "召唤白面鸮或让她离队。" : "Summon or dismiss Ptilopsis.";
     var _sounds=TrailCompanion_IndexRows(variable_global_get("__DB_SOUND"));
     _items[_bell][E_ITEM_DATA.use_sound]=_sounds.instrument_harp;
     _items[_bell][E_ITEM_DATA.icon]=_s.art.manual;

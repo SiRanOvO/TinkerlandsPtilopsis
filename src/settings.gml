@@ -50,13 +50,11 @@ function TrailCompanion_RegisterSettings(_s) {
     if (variable_struct_get(_api,"integerOptions")==true) {
         array_push(_options,{id:"volume",kind:"integer",minimum:0,maximum:100,
             name:TrailCompanion_Label("Voice volume","对话音量"),
-            description:TrailCompanion_Label("Short vocal cues when you talk to Ptilopsis. Set to 0 to mute. Default 45.",
-                "与白面鸮交谈时的轻哼声。调节后可试听，设为 0 静音，默认 45。"),
+            description:TrailCompanion_Label("Includes zither cues.", "同时调节琴声。"),
             read:TrailCompanion_ReadVolume,write:TrailCompanion_WriteVolume});
     }
     array_push(_options,{id:"chat",name:TrailCompanion_Label("Chat messages","聊天栏对白"),
-        description:TrailCompanion_Label("Show travel, combat and healing lines in chat. You can still talk to her in person.",
-            "在聊天栏显示同行、遇敌和治疗时的对白。关闭后仍可当面交谈。"),
+        description:TrailCompanion_Label("In-person dialogue stays available.", "关闭后仍可当面交谈。"),
         read:TrailCompanion_ReadChat,write:TrailCompanion_WriteChat});
     var _provider={id:"siran.ptilopsis",options:_options,
         name:TrailCompanion_Label("Ptilopsis: Among the Clouds","白面鸮·抚云间"),
