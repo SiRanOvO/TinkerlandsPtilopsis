@@ -72,7 +72,6 @@ function TrailCompanion_Offering(_s) {
 
 function TrailCompanion_GiveOffering(_s) {
     var _gift=TrailCompanion_Offering(_s);
-    if (is_undefined(_gift)) return "masteryDone";
     var _take=TrailCompanion_BagChange(_gift.id,-1);
     if (_take.status=="protected") return "giftProtected";
     if (_take.moved!=-1) return "giftMissing";

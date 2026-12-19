@@ -101,6 +101,22 @@
       "[happy]Warning. Reverting Rhodes Island\ndatabase to previous save state.\nJust joking. Please calm down.",
       "[happy]警告，开始将罗德岛数据库\n还原至两年前……这是一个玩笑，\n请放心。系统更新已完成。"
     ],
+    "asideBook": [
+      "This book explains Originium Arts.\nI added one entry myself.\nHow to Wake Ptilopsis.",
+      "这本书讲的是如何识别源石技艺。\n白面鸮自己补了一条。\n……《如何叫醒白面鸮》。"
+    ],
+    "asideNap": [
+      "I sometimes fall asleep in the\nmiddle of a conver... Zzz...\n...sation. Just like that.",
+      "白面鸮偶尔会在谈话中突然睡着。\n醒来以后，我会从中断的地方……\n……接着说。您看，就是这样。"
+    ],
+    "asideChess": [
+      "Would you play three games of chess?\nI've had one lesson. Why three?\nNo one agreed to a fourth.",
+      "愿意陪白面鸮下三局棋吗？\n我只学了二十分钟。……为什么三局？\n因为还没有人肯和我下第四局。"
+    ],
+    "asideRecord": [
+      "I can replay our conversation.\nEvery word is there. Only...\nWhere do I put your laugh?",
+      "刚才的谈话，白面鸮可以重新调阅。\n文字记录很完整。只是……\n您笑的那一声，该记在哪一行呢？"
+    ],
     "lore": [
       "Rhine Lab data analyst and medic. Enkephalin unlocks at 60% amity. At 100%, give three gifts to master it.",
       "曾任莱茵生命数据维护员。好感达60%解锁脑啡肽，满好感后可赠礼专精三次。"
@@ -113,8 +129,7 @@
     "threshold": ["60% for Enkephalin", "好感60%解锁脑啡肽"],
     "gift": ["Gift", "赠送"],
     "seconds": [" s", " 秒"],
-    "offer": ["Give", "赠"],
-    "masteryDone": ["Mastery III", "专精已满"],
+    "training": ["Training", "专精训练"],
     "mastery": [" M", "·专精"],
     "cooldown": ["CD ", "冷却 "],
     "restore": [" HP", " 生命"],

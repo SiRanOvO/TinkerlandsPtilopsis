@@ -152,6 +152,7 @@ OnModUpdate(function() {
         _s.player=_p;
         _s.visits=0;
         _s.talks=0;
+        _s.lastAside="";
         _s.replyPending=false;
         _s.cooldown=0;
         _s.recover=0;

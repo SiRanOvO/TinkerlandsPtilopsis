@@ -36,7 +36,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('case', choices=('field', 'travel', 'workbench', 'locale', 'boundaries', 'art_probe',
                                          'support', 'orders', 'recovery', 'identity', 'identity_other', 'speech', 'voice', 'range',
-                                         'bond', 'levels'))
+                                         'bond', 'levels', 'tastes'))
     parser.add_argument('output', type=Path)
     parser.add_argument('--package', type=Path, required=True)
     parser.add_argument('--world', type=Path, required=True)

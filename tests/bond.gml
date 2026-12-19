@@ -167,13 +167,13 @@ OnModUpdate(function(){
         if (!TB_Check(_amity(_id)==100&&instance_exists(_dialog)&&string_pos("满值",_dialog.text)>0,"the cap-reaching gift opens the first offering without buying a rank"))return;
         _q.shot="full";
     }
+    if (_t==685) _q.shot="training-tooltip";
     if (_t==705) {
         if (!TB_Check(instance_exists(_dialog)&&string_pos("满值",_dialog.text)>0&&!instance_exists(_gift),"missing compass leaves dialogue intact"))return;
         _q.shot="missing";
         _add(2,0,857,_bag,2);_add(3,0,1228,_bag,2);_add(4,0,1327,_bag,2);
     }
     if (_t==745 && !TB_Check(TB_Count(857)==2,"dragging away before release consumes no gift"))return;
-    if (_t==757) _q.shot="offer-tooltip";
     if (_t==782) {
         if (!TB_Check(TB_Count(857)==1 && TB_Count(1228)==2 && string_pos("新数据",_dialog.text)>0,"mastery I takes exactly one compass"))return;
         _q.shot="mastery-1";

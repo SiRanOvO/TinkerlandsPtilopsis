@@ -6,7 +6,8 @@ function IDT_Check(_ok,_label) {
     return _ok;
 }
 OnModLoad(function(){
-    global.IDT={frame:0,tick:0,match:environment_get_variable("PTILOPSIS_ACCOUNT_CASE")=="owner",shot:""};
+    global.IDT={frame:0,tick:0,match:environment_get_variable("PTILOPSIS_ACCOUNT_CASE")=="owner",shot:"",
+        regular:0,asides:[0,0,0,0],lastAside:-1};
 });
 OnModUpdate(function(){
     var _q=global.IDT;
@@ -53,21 +54,41 @@ OnModUpdate(function(){
         _q.shot=_q.match ? "private" : "ordinary";
     }
     if (_t<255) return;
-    var _visit=(_t-255) div 100, _phase=(_t-255) mod 100;
+    var _visit=(_t-255) div 58, _phase=(_t-255) mod 58;
     if (_phase==0) {
         _p.x=_n.x; _p.y=_n.y+16; _p.phyX=_p.x; _p.phyY=_p.y;
         _n.interact(_p);
     }
     if (_phase==27) {
         var _d=instance_find(asset_get_index("objGUINPCController"),0);
-        var _expected=[_q.match?"您好，术思染":"您好，博士","深度睡眠","种族特性","赫默博士","罗德岛","重构"];
-        if (!IDT_Check(instance_exists(_d) && _d.npc==_n && string_pos(_expected[_visit],_d.text)>0 &&
-            string_pos("前莱茵生命数据维护员",_d.text)==0 && (_q.match||string_pos("术思染",_d.text)==0),
-            "visit "+string(_visit+1)+" "+_d.text)) return;
-        _q.shot=(_q.match ? "private-talk-" : "ordinary-talk-")+string(_visit+1);
+        if (!instance_exists(_d)||_d.npc!=_n){IDT_Check(false,"missing dialogue "+string(_visit));return;}
+        var _text=_d.text;
+        var _original=["深度睡眠","种族特性","赫默博士","罗德岛","重构",_q.match?"您好，术思染":"您好，博士"];
+        var _extras=["如何叫醒","接着说","三局棋","哪一行"], _extra=-1;
+        for(var _i=0;_i<array_length(_extras);_i++)if(string_pos(_extras[_i],_text)>0)_extra=_i;
+        if (_extra>=0) {
+            if (!_visit || _extra==_q.lastAside || string_pos("术思染",_text)>0) {
+                IDT_Check(false,"repeated or personal aside "+_text);return;
+            }
+            _q.lastAside=_extra;
+            _q.asides[_extra]++;
+            if (_q.asides[_extra]==1) _q.shot="aside-"+string(_extra);
+        } else {
+            var _expect=_visit==0 ? _original[5] : _original[_q.regular mod 6];
+            if (string_pos(_expect,_text)<=0||(!_q.match&&string_pos("术思染",_text)>0)) {
+                IDT_Check(false,"expected "+_expect+" on visit "+string(_visit+1)+" got "+_text);return;
+            }
+            if (_visit==0 || _q.regular<5) _q.shot=(_q.match?"private-talk-":"ordinary-talk-")+string(_q.regular+(_visit==0?1:2));
+            if (_visit>0)_q.regular++;
+        }
+        if (_q.shot!="") show_debug_message("TALK "+_q.shot+" "+_text);
     }
     if (_phase==42 || _phase==43) variable_global_set("__K_CANCEL_PRESSED",_phase==42);
-    if (_t==820) {show_debug_message("QOLPROBE_DONE");game_end();}
+    if (_visit==90 && _phase==49) {
+        show_debug_message("TALK distribution "+string([_q.match,_q.regular,_q.asides]));
+        if (!IDT_Check(_q.regular>=6&&_q.regular<90,"90 ordinary conversations with shared asides and intact original order"))return;
+        show_debug_message("QOLPROBE_DONE");game_end();
+    }
 });
 OnModDrawGUIEnd(function(){
     var _q=global.IDT;

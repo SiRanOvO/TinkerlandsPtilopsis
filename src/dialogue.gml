@@ -32,6 +32,15 @@ function TrailCompanion_Topic(_s) {
         _s.replyPending=false;
         return _s.personal ? "ownerHello" : "hello";
     }
+    // One roll per ordinary conversation. Every account draws from the same
+    // four asides, without advancing the normal transcript or repeating a draw.
+    if (irandom(9)==0) {
+        var _pool=["asideBook","asideNap","asideChess","asideRecord"];
+        var _previous=array_get_index(_pool,_s.lastAside);
+        if (_previous>=0) array_delete(_pool,_previous,1);
+        _s.lastAside=_pool[irandom(array_length(_pool)-1)];
+        return _s.lastAside;
+    }
     var _topics=["nap","sleep","lab","joke","optimize",_s.personal ? "ownerHello" : "hello"];
     if (_s.level>0) array_push(_topics,"speech");
     if (_s.full) array_push(_topics,_s.personal ? "ownerTrust" : "trust");
@@ -88,7 +97,7 @@ OnModDrawEnd(function() {
         if (_s.dialogue!=_d && instance_exists(_d)) {
             _s.noticeUntil=0;
             _s.topic=TrailCompanion_BondDialogue(_s,_d);
-            TrailCompanion_Voice(_s,_s.topic=="nap" ? 2 : 0);
+            TrailCompanion_Voice(_s,(_s.topic=="nap" || _s.topic=="asideNap") ? 2 : 0);
         }
         _s.dialogue=_d;
         _s.dialogueLanguage=_s.locale;
@@ -131,7 +140,7 @@ function TrailCompanion_SkillLine(_s,_wait,_playing,_gift) {
     if (get_timer()<_s.noticeUntil) return variable_struct_get(_w,_s.notice);
     if (_s.hover==2 && !is_undefined(_gift)) {
         var _next=_s.treatments[_s.level+1];
-        return _gift.label+"   "+string(_next.health*100)+"%"+_w.restore+"   "+_w.cooldown+string(_next.cooldown)+_w.seconds;
+        return _gift.label+" x1   "+string(_next.health*100)+"%"+_w.restore+"   "+_w.cooldown+string(_next.cooldown)+_w.seconds;
     }
     var _skill=_playing ? _s.phrase : _s.skill;
     var _name=_skill==_s.treatments[0] ? _w.basic : _w.enkephalin;
@@ -158,13 +167,7 @@ OnModDrawGUIEnd(function() {
     draw_set_color(_s.gold);
     TrailCompanion_OrderButton(_s,0,_words.guard,_s.art.sword);
     TrailCompanion_OrderButton(_s,1,_words.heal,_s.art.cross);
-    if (!is_undefined(_gift)) {
-        var _title=TrailCompanion_Chinese() ? _words.offer+_gift.label : _words.offer+" M"+string(_s.mastery+1);
-        TrailCompanion_OrderButton(_s,2,_title,_gift.icon);
-    } else if (_s.full) {
-        var _r3=TrailCompanion_OrdersRect(2);
-        GUI.DrawText(_r3[0]+_r3[2]/2,_r3[1]+_r3[3]/2,_words.masteryDone,5,_s.gold,1,1.1*_z);
-    }
+    if (!is_undefined(_gift)) TrailCompanion_OrderButton(_s,2,_words.training,_gift.icon);
     draw_set_color(_old);
     draw_set_alpha(_alpha);
     gpu_set_texfilter(_filter);
