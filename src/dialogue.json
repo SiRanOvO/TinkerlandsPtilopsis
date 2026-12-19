@@ -1,149 +1,112 @@
 {
   "talk": {
-    "hello": [
-      "How may I help you today?\nYou just came to see me?\nThen let me ask. How are you?",
-      "您好，今天需要白面鸮帮什么忙？\n……只是来看看我？那就换我问您吧。\n今天过得好吗？"
-    ],
-    "page": [
-      "This book explains Originium Arts.\nI added one entry myself.\nHow to Wake Ptilopsis.",
-      "这本书讲的是如何识别源石技艺。\n有一条是白面鸮自己补上的。\n……《如何叫醒白面鸮》。"
-    ],
-    "nap": [
-      "I sometimes fall asleep in the\nmiddle of a conver... Zzz...\n...sation. Just like that.",
-      "白面鸮偶尔会在谈话中突然睡着。\n醒来以后，我会从中断的地方……\n……接着说。您看，就是这样。"
-    ],
-    "joke": [
-      "Warning. Erasing your chart...\nA joke. Please put it back.\nI need those bearings to get home.",
-      "警告，即将清空海图上的全部标记。\n……开个玩笑。请您把海图还给我。\n回去的时候，白面鸮也得靠它认路。"
-    ],
     "onboard": [
       "I am Ptilopsis, former data\nanalyst at Rhine Lab. Please submit\nyour orders via the Command Line.",
       "前莱茵生命数据维护员白面鸮，\n如果方便的话，请使用命令行\n完成您所需的操作。"
     ],
-    "command": [
-      "No command line on this island?\nI see. A verbal request will do.\nHow may I help you?",
-      "这座岛上没有命令行？……了解。\n那么，白面鸮会接受口头指令。\n请说吧。您需要我做些什么？"
+    "hello": [
+      "Greetings Doctor.\nHow may I assist you?",
+      "您好，博士，请问需要什么帮助？"
     ],
-    "ownerCommand": [
-      "ShuSiRan, no command line?\nThen I'd like a change of input.\nJust talk to me, like this.",
-      "术思染，您还在找命令行吗？\n……白面鸮申请更换输入方式。\n像现在这样，和我说说话就好。"
+    "nap": [
+      "Deep Sleep Mode enabled... Zzzzz...\nSetting advanced config and\npower interface... Zzzzz...",
+      "……深度睡眠……Zzzzz……\n修改高级配置与电源管理接口……\nZzzzz……"
     ],
-    "ownerRecord": [
-      "I can replay our conversation.\nEvery word is there. Only...\nWhere do I put your laugh?",
-      "刚才的谈话，白面鸮可以重新调阅。\n文字记录很完整。只是……\n您笑的那一声，该记在哪一行呢？"
+    "sleep": [
+      "My racial traits, in conjunction\nwith my infection, may cause me to\nfall asleep in mid-conversation.",
+      "种族特性与病毒效果叠加，\n导致我在会话中会随时休眠，\n请不必在意。"
     ],
-    "ownerMood": [
-      "Ifrit says my brows lift a little\nwhen I'm happy. Are they up now?\n...Since the moment you arrived?",
-      "伊芙利特说，我高兴时眉毛会抬起来。\n术思染，麻烦您替我看一眼。\n……从见到您起，就一直是这样？"
+    "lab": [
+      "I met Dr. Silence at Rhine Lab.\nI assisted her with data and risk\nanalysis on a secret project.",
+      "我与赫默博士是在莱茵生命认识的。\n在某内部项目中，我为她提供了\n大数据分析和风险评估。"
     ],
-    "ownerBook": [
-      "Stuck on this page, ShuSiRan?\nMay I explain it? ...Oh.\nI fell asleep on the next one.",
-      "术思染，书上这一页您读了很久。\n需要白面鸮解释一下吗？……啊。\n刚才睡着的时候，我压住了下一页。"
+    "joke": [
+      "Warning! Formatting Rhodes Island\ndatabase... Don't worry. It's just a\njoke. Please don't panic.",
+      "警告！开始将罗德岛的数据库\n还原至初始状态……没事的，\n这是一个玩笑，请不要惊慌。"
     ],
-    "ownerSea": [
-      "If Originium stores the past,\nI wonder if the sea long ago\nsounded like this one.",
-      "如果源石真的能留存过去的信息，\n那么，很久很久以前的海浪声，\n和我们现在听见的，会一样吗？"
+    "optimize": [
+      "I recommend you refactor my data\nif optimization fails to increase\nmy performance.",
+      "如果不能通过优化提高性能的话，\n我会建议您进行重构。"
     ],
-    "ownerCave": [
-      "Say my name again, ShuSiRan.\nWith your voice as a reference,\nI can tell whispers from echoes.",
-      "术思染，请再叫我一声。\n……嗯。哪一句是回声，哪一句是低语，\n有了您的声音作参照，就好分辨了。"
+    "speech": [
+      "The way I speak? It is a side\neffect of Originium poisoning.",
+      "说话方式？这是源石病毒的影响，\n绝非我觉得有趣才这样做的。"
     ],
-    "ownerShore": [
-      "You write the first line.\nI can plot the island. I can't\ncalculate your first thought here.",
-      "第一行，请您来写吧，术思染。\n岛的位置、大小，白面鸮都能补上。\n您上岸时的第一个念头，我算不出来。"
+    "recovered": [
+      "Warning, system has recovered\nfrom a fatal error. Reconfiguring\nto last normal system boot point.",
+      "警告，系统已从严重错误中恢复，\n正在应用最近一次正确启动时的配置。\n请不要介意。"
     ],
-    "ownerTreat": [
-      "I bring Ifrit a snack with her\nmedicine. Too bitter for you too?\nUnderstood. Two snacks next time.",
-      "给伊芙利特送药时，我会带一份点心。\n……术思染，您也怕苦吗？\n了解。下次带两份。"
+    "trust": [
+      "Doctor, if I lose control, please\nguide me back onto the right path.",
+      "我恳求您，即使我失去了理智，\n也请博士指引我回归正确的道路。"
     ],
-    "care": [
-      "Your hand, please. Your pulse...\nYes, I've finished counting.\nYou can hold on if it still hurts.",
-      "请把手给我。我要数一下您的脉搏。\n……是的，已经数完了。\n还疼的话，您可以再握一会儿。"
+    "idle": [
+      "System... is now in Sleep Mode...",
+      "……系统进入睡眠模式。"
     ],
-    "quiet": [
-      "I'll hold my fire. If you hear\nthe strings, leave your blade be.\nThis song is just for you.",
-      "已收到停火指令。\n要是听见琴声，请不必急着拔剑。\n这一次，是弹给您听的。"
+    "greeting": [
+      "Date rollover complete.\nThe Doctor is now online.\nDetecting emotional surge within Ptilopsis.",
+      "全新的一天，检测到博士上线，\n白面鸮的情绪指数上升。"
     ],
-    "cover": [
-      "Your wounds still come first.\nAs for whoever caused them...\nI can spare them some attention.",
-      "我还是会先照看您的伤口。\n至于让您受伤的那一位……\n白面鸮也会分一点注意力给它。"
+    "hair": [
+      "Zzzzz... Detected passage\nof the Doctor. What is\nthe Doctor laughing at...?",
+      "Zzzzz……检测到博士经过，\n博士在笑什么？"
     ],
     "sea": [
-      "Two fingers apart on this chart.\nTwo naps later, still at sea...\nCould we draw it a bit longer?",
-      "海图上，两座岛只隔了两指。\n可我都睡醒两次了，还在船上。\n……这一段，能画得长一点吗？"
+      "Direct memory access for\napplication map and enemy\ncoordinates authorized.",
+      "应用地图和敌人坐标的直接内存\n访问已设置。请稍等。"
     ],
     "cave": [
-      "I hear whispers in the dark.\nWhat were you saying? Go on.\nI always know your voice.",
-      "在很暗的地方，我偶尔会听见低语。\n您刚才说到哪儿了？请接着讲吧。\n您的声音，白面鸮不会认错。"
+      "Is this place like a disk array?",
+      "这个地方就像磁盘列阵一样吗？"
     ],
-    "shore": [
-      "What shall we call this island?\nPtilopsis... Are you calling me,\nor have you settled on a name?",
-      "请问，这座岛该怎么命名？\n……白面鸮？请允许我确认一下。\n您是在叫我，还是已经想好名字了？"
-    ],
-    "battle": [
-      "A victory? Turn around, please.\nLet me check you for injuries.\nThat's the first thing I count.",
-      "您问这次打得怎么样？请先转过身，\n让我看看您有没有受伤。\n这是白面鸮评估作战结果的第一项。"
-    ],
-    "guard": [
-      "Engage",
-      "并肩作战"
-    ],
-    "heal": [
-      "Heal only",
-      "专心治疗"
-    ],
-    "lore": [
-      "She writes your pulse into her score. At 60% amity she learns Enkephalin. At 100% she can master it with three gifts.",
-      "白面鸮把你的脉搏记进了琴谱。好感达到60%解锁脑啡肽，满好感后可赠礼专精三次。"
+    "shore": ["Initiation complete.", "初始化完成。"],
+    "start": ["Program initializing.", "程序启动。"],
+    "cover": ["Tactical support system online.", "战术支援系统上线。"],
+    "quiet": ["Healing Mode enabled.", "治疗模式。"],
+    "care": ["Initiating healing process.", "医疗进程开始。"],
+    "charging": ["Arts Unit charging.", "法术单元充能中。"],
+    "target": ["Target marked.", "目标设定。"],
+    "battle": ["Activating Arts Unit.", "法术单元启动。"],
+    "success": [
+      "Your logical deduction was\nabsolutely correct.\nWhat a perfect calculation.",
+      "您的逻辑推论完全正确，\n完美的计算。"
     ],
     "giftLike": [
-      "[happy]A new entry for my records.\nRecipient, Ptilopsis.\nStatus... happy.",
-      "[happy]新增一条记录。\n收礼人，白面鸮。\n当前心情……很高兴。"
+      "[happy]Detecting affection increase for\nthe Doctor within Ptilopsis.",
+      "[happy]检测到白面鸮对博士的好感度上升，\n要跳到下一个事件选项吗？"
     ],
-    "giftLike2": [
-      "[happy]How did you know?\nI was sure I'd kept that file\nprivate.",
-      "[happy]您是怎么知道的？\n白面鸮记得，这份喜好清单\n从未对外开放。"
-    ],
-    "giftNeutral": [
-      "Thank you. May I keep the ribbon?\nI need another bookmark.",
-      "谢谢。缎带也可以留给我吗？\n这本书还缺一枚书签。"
-    ],
+    "giftNeutral": ["Loading complete.", "装载完毕。"],
     "giftDislike": [
-      "[sad]I'll keep this far away\nfrom the medicine cabinet.\nVery far away.",
-      "[sad]白面鸮会把它放在远离药箱的地方。\n……再远一些。"
-    ],
-    "unlocked": [
-      "[happy]I know the rhythm of your pulse.\nWhen it falters, listen for me.\nEnkephalin is ready.",
-      "[happy]您的脉搏，我已经记熟了。\n下一次心跳乱了，就听我的琴声。\n脑啡肽，准备就绪。"
+      "[sad]A number of errors have been\ndetected. Please confirm.",
+      "[sad]仍有一些错误出现在您的计算中，\n请注意。"
     ],
     "giftFull": [
-      "[happy]Amity at maximum.\nI can still learn a new piece.\nShall we start with a compass?",
-      "[happy]好感度已达上限。怎么办呢？\n……我还可以为您学一首新曲子。\n请先给我一枚指南针。"
+      "[happy]Invalid operation.\nCause of failure: favor rating\nis already at—maximum.",
+      "[happy]了解，将提升对博士的好感度。\n错误，对博士的好感度提升失败。\n失败原因：好感度已提升至——满值。"
+    ],
+    "unlocked": [
+      "[happy]Update installation complete.\nPtilopsis's system permissions\nhave been revised.",
+      "[happy]更新程序安装完成。\n白面鸮的系统权限已更新。"
     ],
     "mastery1": [
-      "[happy]The needle points north.\nNow I can find my way back to you.\nNext, a Tricolor Crystal.",
-      "[happy]指针朝北。这样，就算我睡着了，\n醒来也能找到您。专精一完成。\n下一件，三色晶石。"
+      "[happy]New data used to assemble\npackage build.",
+      "[happy]已将新数据汇编入程序组。"
     ],
     "mastery2": [
-      "[happy]Three colors. Three harmonics.\nMastery II complete.\nMay I hear a music box?",
-      "[happy]三种颜色，三道泛音。\n第二段记好了。专精二完成。\n我想再听一听八音盒。"
+      "[happy]Reading package data…\nInstallation complete.",
+      "[happy]正在读取软件包列表……\n申请完成。"
     ],
     "mastery3": [
-      "[happy]Mastery III complete.\nIf I fall asleep halfway through,\nwill you hum the rest for me?",
-      "[happy]专精三完成。最后一段，记住了。\n万一白面鸮弹到一半睡着了……\n剩下的几小节，您能哼给我听吗？"
+      "[happy]Warning. Reverting Rhodes Island\ndatabase to previous save state.\nJust joking. Please calm down.",
+      "[happy]警告，开始将罗德岛数据库\n还原至两年前……这是一个玩笑，\n请放心。系统更新已完成。"
     ],
-    "giftProtected": [
-      "This one is marked for safekeeping.\nI'll leave it in your pack.",
-      "这件物品带有保护标记或附加数据。\n请您先收好，我没有拿走它。"
+    "lore": [
+      "Rhine Lab data analyst and medic. Enkephalin unlocks at 60% amity. At 100%, give three gifts to master it.",
+      "曾任莱茵生命数据维护员。好感达60%解锁脑啡肽，满好感后可赠礼专精三次。"
     ],
-    "giftMissing": [
-      "Bring one in your backpack.\nI'll save your place in the score.",
-      "请将所需的礼物放进背包。\n我会在琴谱上夹好书签，等您回来。"
-    ],
-    "giftFailed": [
-      "I couldn't save this lesson.\nMastery hasn't changed.",
-      "本次练习没能保存。\n专精等级没有改变。"
-    ],
+    "guard": ["Engage", "并肩作战"],
+    "heal": ["Heal only", "专心治疗"],
     "basic": ["First aid", "急救"],
     "enkephalin": ["Enkephalin", "脑啡肽"],
     "ready": ["Ready at 50% HP", "半血触发"],
@@ -155,70 +118,24 @@
     "mastery": [" M", "·专精"],
     "cooldown": ["CD ", "冷却 "],
     "restore": [" HP", " 生命"],
-    "chess": [
-      "Would you play three games of chess?\nI've had one lesson. Why three?\nNo one agreed to a fourth.",
-      "愿意陪白面鸮下三局棋吗？\n我只学了二十分钟。……为什么三局？\n因为还没有人肯和我下第四局。"
-    ]
+    "giftProtected": ["Protected item in backpack", "背包中有受保护的同类物品"],
+    "giftMissing": ["Missing item in backpack", "背包中缺少这件礼物"],
+    "giftFailed": ["Could not save mastery", "未能保存专精进度"]
   },
   "chat": {
-    "join": [
-      ["Hello. What can I do for you? Just a walk? One moment. I'll mark my page.","您好。今天需要白面鸮做什么？\n……陪您走走？好，请等我夹上书签。"],
-      ["One moment while I finish this line... Have I said that three times already?","请稍等，我读完这一行就来。\n……这句话，我已经说过三遍了？"]
-    ],
-    "ownerJoin": [
-      ["Hello, ShuSiRan. How am I? A little happier than before you opened the book.","术思染，您好。\n您问白面鸮今天心情如何？\n……比翻开这本书之前，好了一些。"],
-      ["ShuSiRan, one moment... Found it. Would you like to hear the rest of the story?","术思染，请稍候。正在读取……\n读取完毕。上次没说完的那句话，\n您想听白面鸮接着讲吗？"]
-    ],
-    "ownerHome": [
-      ["ShuSiRan, the log is complete. Two of us set out. Two came back. Good.","术思染，返航记录已完成。\n出发时两个人，回来时也是两个。\n……很好。"]
-    ],
-    "ownerIdle": [
-      ["ShuSiRan, mark my place? In the conversation. I'd like to hear the rest when I wake.","术思染，能替我留个书签吗？\n……不在书里。在我们说到的地方。\n等我醒了，还想听您讲下去。"]
-    ],
-    "leave": [
-      ["One moment. A bookmark, so we can pick up where we left off.","请等一等。书签夹在这里。\n这样，下次我们就能从这儿接着聊。"],
-      ["Close the book. You need rest too. Good night... You first, this time.","合上书吧。您也该休息了。\n……晚安。这次我会等您先睡着。"]
-    ],
-    "leftFire": [
-      ["I have the one on your left.","左边那只，交给白面鸮。"]
-    ],
-    "rightFire": [
-      ["I have the one on your right.","右边那只，交给白面鸮。"]
-    ],
-    "fire": [
-      ["Target in sight. I'll cover you.","目标已确认。我来掩护您。"],
-      ["Careful. I know more than lullabies.","当心。我可不只会弹安眠曲。"]
-    ],
-    "heal": [
-      ["Fine? Your pulse disagrees.","没事？您的脉搏持不同意见。"],
-      ["Breathe in... Now out, slowly.","跟着琴声。吸气……慢慢呼气。"]
-    ],
-    "hold": [
-      ["Just for you, then. Understood.","只弹给您听。……明白了。"]
-    ],
-    "guard": [
-      ["Your doctor has a good eye.","交给我吧。医生的眼力很好。"]
-    ],
-    "cave": [
-      ["Say my name again? Listen to that echo. Another Ptilopsis down there.","请再叫一次我的名字。\n……听，回声。洞的另一头，\n好像也有一个白面鸮。"],
-      ["Would you hold the torch a little higher? My shadow nearly came along as a third explorer.","麻烦您把火把举高一点。\n……原来是影子。白面鸮差点\n就把它算作第三位同行者了。"]
-    ],
-    "ship": [
-      ["Wake me when we dock. Or sooner, if the sun sets. I'd like to see it with you.","靠岸的时候，请您叫醒我。\n……补充一项。如果赶上日落，\n请先叫醒我。我想和您一起看。"],
-      ["I'm timing the roll of the ship. One, two... Zzz...","船晃得很有规律。\n白面鸮在计算两次摇晃的间隔。\n一次，两次……Zzz……"]
-    ],
-    "shore": [
-      ["Already? I recall the crossing quite clearly. We cast off. Then you woke me.","……已经靠岸了？\n这段航程我记得很清楚。\n记得出发，还有刚才您叫醒我的时候。"]
-    ],
-    "home": [
-      ["Put the chart away. I know this coast with my eyes shut. Yes... They were.","海图可以收起来了。\n这段海岸线，白面鸮闭着眼也认得。\n……是的。刚才确实闭着眼。"]
-    ],
-    "surface": [
-      ["The echo drowned out part of your story. Would you go back? To the start, even.","刚才有半句话被回声盖住了。\n可以从那里再讲一遍吗？\n……从头讲也可以。"]
-    ],
-    "idle": [
-      ["Entering sleep mode... Zzz... Please wake me when you're ready to leave.","正在进入休眠……Zzz……\n出发的时候，请记得叫醒白面鸮。"],
-      ["May I borrow your shoulder? Five minutes. You'll have to keep time, too.","白面鸮申请借用您的肩膀。\n五分钟就好。……计时的事，\n也只好麻烦您了。"]
-    ]
+    "join": ["greeting", "start"],
+    "ownerJoin": ["ownerGreeting", "ownerHello"],
+    "leave": ["idle"],
+    "fire": ["target", "battle"],
+    "heal": ["care", "quiet"],
+    "hold": ["quiet"],
+    "guard": ["cover"],
+    "cave": ["cave"],
+    "ship": ["sea"],
+    "shore": ["shore"],
+    "home": ["success"],
+    "surface": ["shore"],
+    "idle": ["nap", "idle"],
+    "ownerIdle": ["ownerHair"]
   }
 }

@@ -131,24 +131,23 @@ public static class TrailTextures {
         }
     }
 
-    // Match the 202 x 202 portrait reference on the full outfit artwork.
-    // The game uses a 43 px portrait in both the dialogue and the Codex.
-    static void Portrait(string dir) {
-        const int size=43;
-        using (var sheet=new Bitmap(Path.Combine(dir,"illustration.png")))
+    // The native layout measures the portrait sprite, so keep its 43 px
+    // footprint and sample the original illustration for the visible inset.
+    static void Portrait(Bitmap sheet, bool detail) {
+        int size=detail ? 164 : 43, inset=detail ? 0 : 1;
         using (var frame=new Bitmap(size,size)) {
-            if (sheet.Width!=1920 || sheet.Height!=1080)
-                throw new InvalidDataException("Expected the supplied 1920x1080 outfit illustration.");
             using (var canvas=Graphics.FromImage(frame)) {
                 canvas.Clear(Color.FromArgb(39,25,42));
                 canvas.InterpolationMode=InterpolationMode.HighQualityBicubic;
                 canvas.PixelOffsetMode=PixelOffsetMode.Half;
-                canvas.DrawImage(sheet,new Rectangle(1,1,41,41),911,253,164,164,GraphicsUnit.Pixel);
+                var dest=new Rectangle(inset,inset,size-2*inset,size-2*inset);
+                canvas.DrawImage(sheet,dest,911,253,164,164,GraphicsUnit.Pixel);
             }
             var rgba=new byte[size*size*4];
             for (int y=0;y<size;y++) for (int x=0;x<size;x++)
                 Ink(rgba,size,x,y,frame.GetPixel(x,y).ToArgb());
-            Console.WriteLine("portrait 43 43 21 21 1 "+Convert.ToBase64String(rgba));
+            var header=detail ? "portraitDetail 164 164 0 0 1 " : "portrait 43 43 21 21 1 ";
+            Console.WriteLine(header+Convert.ToBase64String(rgba));
         }
     }
 
@@ -213,6 +212,11 @@ public static class TrailTextures {
             Frame(play,seated,"play",4,198,342,260,250,26,25,11,24);
             Frame(stand,body,"head",1,236,311,160,124,16,13,8,7);
         }
-        Portrait(dir);
+        using (var art=new Bitmap(Path.Combine(dir,"illustration.png"))) {
+            if (art.Width!=1920 || art.Height!=1080)
+                throw new InvalidDataException("Expected the supplied 1920x1080 outfit illustration.");
+            Portrait(art,false);
+            Portrait(art,true);
+        }
     }
 }

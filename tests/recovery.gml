@@ -51,7 +51,7 @@ OnModUpdate(function() {
     TCR_Controls(_t);
     if (_t==269) {
         var _dialogue=instance_find(asset_get_index("objGUINPCController"),0);
-        if (!TCR_Require(instance_exists(_dialogue) && string_pos("停火",_dialogue.text)>0,"heal-only selection confirmed on screen")) return;
+        if (!TCR_Require(instance_exists(_dialogue) && string_pos("治疗模式",_dialogue.text)>0,"heal-only selection confirmed on screen")) return;
     }
     if (_t==300) {
         _p.hp=6;

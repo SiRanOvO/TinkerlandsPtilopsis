@@ -69,7 +69,7 @@ OnModUpdate(function() {
         }
         if (_q.wait==60) {
             var _menu=instance_find(asset_get_index("objGUINPCController"),0);
-            var _expected=_q.stage==5 ? "低语" : (_q.stage==9 ? "源石" : "第一行");
+            var _expected=_q.stage==5 ? "磁盘列阵" : (_q.stage==9 ? "敌人坐标" : "初始化完成");
             show_debug_message("TALK_RESULT "+(instance_exists(_menu) ? _menu.text : "menu closed"));
             if (!TCT_Check(instance_exists(_menu) && string_pos(_expected,_menu.text)>0,
                 "conversation at stage "+string(_q.stage)+" "+_expected)) return;
@@ -148,7 +148,7 @@ OnModUpdate(function() {
             if (!TCT_Companion("returned to home island")) return;
             if (!TCT_Check(TCT_Call("container_count_item")(_bag,"TrailCompanion@bell")==1,"manual travels with player")) return;
             var _hud=instance_find(asset_get_index("objGUIIngameController"),0);
-            if (!TCT_Check(string_pos("返航记录",string(_hud.chat.data))>0,"personal homecoming after voyage")) return;
+            if (!TCT_Check(string_pos("逻辑推论",string(_hud.chat.data))>0,"homecoming line after voyage")) return;
             _q.shot="home";
             _q.stage=15;_q.wait=10;break;
         case 15:

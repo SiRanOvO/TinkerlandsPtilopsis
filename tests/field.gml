@@ -83,7 +83,7 @@ OnModUpdate(function() {
             }
             if (_t==132) {
                 var _d=instance_find(asset_get_index("objGUINPCController"),0);
-                if (!TCQ_Check(instance_exists(_d) && _d.npc==_n && string_pos("停火",_d.text)>0,
+                if (!TCQ_Check(instance_exists(_d) && _d.npc==_n && string_pos("治疗模式",_d.text)>0,
                     "first conversation remembers the old heal-only order instead of onboarding")) return;
                 _q.shot="upgraded-orders";
             }

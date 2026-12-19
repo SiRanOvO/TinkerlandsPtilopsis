@@ -133,7 +133,7 @@ OnModUpdate(function(){
     if (_t==345) _s.actor.interact(_p);
     if (_t==372) {
         var _d=instance_find(asset_get_index("objGUINPCController"),0);
-        if (!TV_Check(instance_exists(_d) && string_pos("术思染",_d.text)>0 && string_pos("输入方式",_d.text)>0,
+        if (!TV_Check(instance_exists(_d) && string_pos("术思染",_d.text)>0 && string_pos("需要什么帮助",_d.text)>0,
             "owner reply follows the introduction with chat disabled")) return;
         _q.shot="second-conversation";
     }

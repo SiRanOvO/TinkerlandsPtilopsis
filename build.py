@@ -22,8 +22,7 @@ KEY = PREFIX + '@main'
 
 
 def model_textures():
-    # Use Windows' JPEG decoder to sample the supplied art at the native
-    # sprite dimensions. The player needs only the resulting ZIP.
+    # Sample the supplied art locally. Players only need the ZIP.
     reader = """
 $ErrorActionPreference = 'Stop'
 Add-Type -Path TrailTextures.cs,FieldGuide.cs,Seal.cs -ReferencedAssemblies System.Drawing,System.Core
@@ -68,14 +67,19 @@ def build(destination):
     entries = {lang: b'{}' for lang in LANGUAGES}
     entries.update(content)
     member = f'scripts/{KEY}.json'
-    # Each line is one English / Simplified Chinese pair, in the same order
-    # as content.json. Both locales share the same chat variant indices.
+    # Dialogue and chat use the same bilingual transcripts. Preserve the
+    # doctor's title in names such as "Dr. Silence".
     lines = json.loads((ROOT / 'src/dialogue.json').read_text(encoding='utf-8'))
     for column, lang in enumerate(('EN', 'ZH')):
-        localized = {
-            'talk': {key: text[column] for key, text in lines['talk'].items()},
-            'chat': {key: [text[column] for text in variants] for key, variants in lines['chat'].items()}
-        }
+        words = {key: pair[column] for key, pair in lines['talk'].items()}
+        title, owner = ('Doctor', 'ShuSiRan') if lang == 'EN' else ('博士', '术思染')
+        for key in ('hello', 'greeting', 'hair', 'trust'):
+            words['owner' + key.capitalize()] = words[key].replace('The Doctor', 'ShuSiRan').replace(
+                'the Doctor', 'ShuSiRan').replace(title, owner)
+        chat = {cue: [words[key] for key in keys] for cue, keys in lines['chat'].items()}
+        for side, label in [('left', ('Left', '左侧')), ('right', ('Right', '右侧'))]:
+            chat[side + 'Fire'] = [words['target'] + ' (' + label[column] + ')']
+        localized = {'talk': words, 'chat': chat}
         literal = json.dumps(json.dumps(localized, ensure_ascii=False), ensure_ascii=False)
         source = source.replace('@LINES_' + lang + '@', literal)
     clips = voice.render()

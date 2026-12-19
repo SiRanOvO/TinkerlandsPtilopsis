@@ -19,7 +19,21 @@ function TrailCompanion_Sprite(_w,_h,_ox,_oy,_frames,_encoded) {
 OnModDrawGUIEnd(function() {
     var _s=global.TrailCompanion;
     if (is_undefined(_s.art)) _s.art=@TRAIL_SPRITES@;
+    if (_s.index<0 || !instance_exists(_s.codex)) return;
+    var _c=instance_find(_s.codex,0);
+    if (_c.selectedTab!=4 || _c.selectedItem!=_s.index || !variable_global_get("__WORLD_FLAGS").npcUnlocks[_s.index]) return;
+    var _z=_c._guiScale;
+    TrailCompanion_Portrait(_s,_c._baseX+37.5*_z,_c._baseY-139*_z,_z,41);
 });
+
+// Filter only the original face inside the game's frame. Its bottom two
+// rows are covered by the amity strip in a conversation.
+function TrailCompanion_Portrait(_s,_x,_y,_z,_rows) {
+    var _filter=gpu_get_texfilter();
+    gpu_set_texfilter(true);
+    draw_sprite_part_ext(_s.art.portraitDetail,0,0,0,164,4*_rows,ceil(_x),ceil(_y),_z/4,_z/4,c_white,1);
+    gpu_set_texfilter(_filter);
+}
 
 function TrailCompanion_ApplyModel(_row,_f,_art) {
     // This is a full-body model, like the game's unarmoured island visitors.

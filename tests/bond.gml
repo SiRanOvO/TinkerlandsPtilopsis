@@ -77,7 +77,7 @@ OnModUpdate(function(){
         }
         if (_t==129) _q.shot="mastery-2-loaded";
         if (_t==171) {
-            if (!TB_Check(instance_exists(_dialog)&&string_pos("专精三",_dialog.text)>0&&TB_Count(1327)==1,"third gift uses one music box and reaches mastery III")) return;
+            if (!TB_Check(instance_exists(_dialog)&&string_pos("系统更新已完成",_dialog.text)>0&&TB_Count(1327)==1,"third gift uses one music box and reaches mastery III")) return;
             _q.shot="mastery-3";
         }
         if (_t==208 && !TB_Check(!instance_exists(_gift)&&TB_Count(857)==1&&TB_Count(1228)==1&&TB_Count(1327)==1,
@@ -134,7 +134,7 @@ OnModUpdate(function(){
     if (_t==345) {
         show_debug_message("BOND receipt "+string([_amity(_id),TB_Count(203),instance_exists(_dialog)?_dialog.text:"closed"]));
         if (!TB_Check(_amity(_id)==60 && TB_Count(203)==0,"one life flower gets to exactly 60 via the stock inventory and gift button"))return;
-        if (!TB_Check(instance_exists(_dialog)&&string_pos("脑啡肽",_dialog.text)>0,"gift reply announces the new skill immediately"))return;
+        if (!TB_Check(instance_exists(_dialog)&&string_pos("系统权限已更新",_dialog.text)>0,"promotion line appears immediately at 60 amity"))return;
         _q.shot="unlocked";
     }
     if (_t==431) {
@@ -164,22 +164,22 @@ OnModUpdate(function(){
         _add(0,0,521,_gift.container,1,0);
     }
     if (_t==670){
-        if (!TB_Check(_amity(_id)==100&&instance_exists(_dialog)&&string_pos("指南针",_dialog.text)>0,"the cap-reaching gift opens the first offering without buying a rank"))return;
+        if (!TB_Check(_amity(_id)==100&&instance_exists(_dialog)&&string_pos("满值",_dialog.text)>0,"the cap-reaching gift opens the first offering without buying a rank"))return;
         _q.shot="full";
     }
     if (_t==705) {
-        if (!TB_Check(instance_exists(_dialog)&&string_pos("背包",_dialog.text)>0&&!instance_exists(_gift),"missing compass does not advance mastery"))return;
+        if (!TB_Check(instance_exists(_dialog)&&string_pos("满值",_dialog.text)>0&&!instance_exists(_gift),"missing compass leaves dialogue intact"))return;
         _q.shot="missing";
         _add(2,0,857,_bag,2);_add(3,0,1228,_bag,2);_add(4,0,1327,_bag,2);
     }
     if (_t==745 && !TB_Check(TB_Count(857)==2,"dragging away before release consumes no gift"))return;
     if (_t==757) _q.shot="offer-tooltip";
     if (_t==782) {
-        if (!TB_Check(TB_Count(857)==1 && TB_Count(1228)==2 && string_pos("专精一",_dialog.text)>0,"mastery I takes exactly one compass"))return;
+        if (!TB_Check(TB_Count(857)==1 && TB_Count(1228)==2 && string_pos("新数据",_dialog.text)>0,"mastery I takes exactly one compass"))return;
         _q.shot="mastery-1";
     }
     if (_t==825) {
-        if (!TB_Check(TB_Count(1228)==1&&TB_Count(1327)==2&&string_pos("专精二",_dialog.text)>0,"mastery II takes exactly one tricolor crystal"))return;
+        if (!TB_Check(TB_Count(1228)==1&&TB_Count(1327)==2&&string_pos("申请完成",_dialog.text)>0,"mastery II takes exactly one tricolor crystal"))return;
         _q.shot="mastery-2";
     }
     if (_t==880) {TB_Fn("player_save")();TB_Fn("world_save")();}

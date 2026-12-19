@@ -78,7 +78,7 @@ OnModUpdate(function(){
         if (_q.toad.hp<_q.lastHP) _q.hits++;
         _q.lastHP=_q.toad.hp;
         if (_t==548) {
-            if (!TS_Check(_q.hits>=3 && TS_Chat("右边那只")==1 && TS_Chat("白面鸮：")==2,
+            if (!TS_Check(_q.hits>=3 && TS_Chat("右侧")==1 && TS_Chat("白面鸮：")==2,
                 "one combat line across "+string(_q.hits)+" hits")) return;
             instance_destroy(_q.toad);
             _p.hp=16; _p.mp=2;
@@ -87,12 +87,12 @@ OnModUpdate(function(){
     if (_t>=548 && _t<=990) method(_p,asset_get_index("entity_regen_stop_all"))();
     if (_t==580) _q.shot="first-aid";
     if (_t==981) {
-        if (!TS_Check(_p.hp==28 && _p.mp==6 && TS_Chat("脉搏")==1 && TS_Chat("白面鸮：")==3,
+        if (!TS_Check(_p.hp==28 && _p.mp==6 && TS_Chat("医疗进程开始")==1 && TS_Chat("白面鸮：")==3,
             "one treatment line across all twelve notes")) return;
         _p.hp=_p.hpMax; _p.mp=_p.mpMax;
     }
     if (_t==1044) _q.shot="departure";
-    if (_t==1090 && !TS_Check(TS_Count("书签")==1 && TS_Chat("白面鸮：")==3 && !instance_exists(global.TrailCompanion.actor),
+    if (_t==1090 && !TS_Check(TS_Count("系统进入睡眠模式")==1 && TS_Chat("白面鸮：")==3 && !instance_exists(global.TrailCompanion.actor),
         "dismissal message and no actor")) return;
     if (_t==1175 && !TS_Check(TS_Count("术思染")==1 && TS_Count("数据维护员")==1,"return greeting varies")) return;
     if (_t==1285) {
@@ -108,7 +108,7 @@ OnModUpdate(function(){
     }
     if (_t>=1410 && _t<=2810) method(_p,asset_get_index("entity_regen_stop_all"))();
     if (_t==2790) {
-        if (!TS_Check(TS_Count("Ptilopsis: ")==1 && TS_Chat("Breathe in")==1 && TS_Chat("白面鸮：")==0,"new treatment in English after language change")) return;
+        if (!TS_Check(TS_Count("Ptilopsis: ")==1 && TS_Chat("Healing Mode enabled")==1 && TS_Chat("白面鸮：")==0,"new treatment in English after language change")) return;
         _q.shot="english";
         _p.hp=_p.hpMax; _p.mp=_p.mpMax;
     }
@@ -118,17 +118,17 @@ OnModUpdate(function(){
         _q.toad.canMove=false;_q.toad.aiUpdateEnabled=false;
     }
     if (_t==3020) {
-        if (!TS_Check(TS_Chat("安眠曲")==1 && TS_Count("白面鸮：")==6 && TS_Chat("白面鸮：")<=3 && TS_Chat("Ptilopsis: ")==0,
+        if (!TS_Check(TS_Chat("法术单元启动")==1 && TS_Count("白面鸮：")==6 && TS_Chat("白面鸮：")<=3 && TS_Chat("Ptilopsis: ")==0,
             "Traditional Chinese uses a new Simplified Chinese combat line")) return;
         _q.shot="traditional";
         instance_destroy(_q.toad);
     }
     if (_t==5620) {
-        if (!TS_Check(TS_Chat("留个书签")==1 && TS_Chat("白面鸮：")==1,"stationary and undisturbed triggers a single idle remark")) return;
+        if (!TS_Check(TS_Chat("检测到术思染经过")==1 && TS_Chat("白面鸮：")==1,"stationary and undisturbed triggers a single idle remark")) return;
         _q.shot="idle";
     }
     if (_t==5700) {
-        if (!TS_Check(TS_Count("留个书签")==1,"no idle repeat while stationary")) return;
+        if (!TS_Check(TS_Count("检测到术思染经过")==1,"no idle repeat while stationary")) return;
         show_debug_message("QOLPROBE_DONE");game_end();
     }
 });

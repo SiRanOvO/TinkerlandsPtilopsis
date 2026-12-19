@@ -73,7 +73,7 @@ OnModUpdate(function(){
     OQ_Click(_t);
     if (_t==416 || _t==442) {
         var _menu=instance_find(asset_get_index("objGUINPCController"),0);
-        var _quiet=string_pos("停火",_menu.text)>0;
+        var _quiet=string_pos("治疗模式",_menu.text)>0;
         if (!OQ_Check(_quiet==(_t==416),"change tactics on resized dialogue "+string(_t))) return;
     }
     if (_t==450) {
@@ -84,8 +84,8 @@ OnModUpdate(function(){
         var _rows=_hud.chat.data, _other=0, _hold=0, _guard=0;
         for (var _i=0;_i<array_length(_rows);_i++) {
             if (_rows[_i].text=="Other message" && _rows[_i].color==c_white) _other++;
-            if (string_pos("只弹给您听",_rows[_i].text)>0) _hold++;
-            if (string_pos("医生的眼力",_rows[_i].text)>0) _guard++;
+            if (string_pos("治疗模式",_rows[_i].text)>0) _hold++;
+            if (string_pos("战术支援系统上线",_rows[_i].text)>0) _guard++;
         }
         if (!OQ_Check(_other==1 && _hold==1 && _guard==1,"one response per order and unrelated message preserved")) return;
         if (!OQ_Check(!instance_exists(asset_get_index("objGUINPCController")),"dialogue closes after returning to guard")) return;

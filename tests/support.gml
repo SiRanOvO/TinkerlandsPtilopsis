@@ -62,7 +62,7 @@ OnModUpdate(function() {
             var _hud=instance_find(asset_get_index("objGUIIngameController"),0);
             if (!GQA_Check(string_pos("莱茵生命",string(_hud.chat.data))==0,"no onboarding message on reloading an active follower")) return;
             var _gui=instance_find(_controller,0);
-            if (!GQA_Check(instance_exists(_gui) && string_pos("停火",_gui.text)>0,"heal-only order restored after restarting")) return;
+            if (!GQA_Check(instance_exists(_gui) && string_pos("治疗模式",_gui.text)>0,"heal-only order restored after restarting")) return;
             _q.shot="orders-restored";
         }
         if (_t==150) {show_debug_message("QOLPROBE_DONE"); game_end();}
@@ -112,9 +112,9 @@ OnModUpdate(function() {
         var _d=instance_find(_controller,0);
         if (!GQA_Check(instance_exists(_d) && _d.npc==_n,"orders open "+string(_t))) return;
         _q.shot="orders-"+string(_t);
-        if (_t==672 && !GQA_Check(string_pos("伊芙利特",_d.text)>0,"post-treatment conversation")) return;
+        if (_t==672 && !GQA_Check(string_pos("系统已从严重错误中恢复",_d.text)>0,"post-treatment conversation")) return;
         show_debug_message("GUIDE order "+string([_t,_d.text]));
-        if (!GQA_Check((string_pos("停火",_d.text)>0)==(_t==727),"only a complete click changes order "+string(_t))) return;
+        if (!GQA_Check((string_pos("治疗模式",_d.text)>0)==(_t==727),"only a complete click changes order "+string(_t))) return;
     }
     if (_t==764) {
         if (!GQA_Check(!instance_exists(_controller),"escape closes dialogue")) return;

@@ -60,9 +60,10 @@ OnModUpdate(function(){
     }
     if (_phase==27) {
         var _d=instance_find(asset_get_index("objGUINPCController"),0);
-        var _expected=_q.match ? ["输入方式","哪一行","眉毛","下一页","接着说","海图"] : ["口头指令","今天过得","如何叫醒","接着说","海图","下三局"];
+        var _expected=[_q.match?"您好，术思染":"您好，博士","深度睡眠","种族特性","赫默博士","罗德岛","重构"];
         if (!IDT_Check(instance_exists(_d) && _d.npc==_n && string_pos(_expected[_visit],_d.text)>0 &&
-            string_pos("莱茵生命",_d.text)==0,"visit "+string(_visit+1)+" "+_d.text)) return;
+            string_pos("前莱茵生命数据维护员",_d.text)==0 && (_q.match||string_pos("术思染",_d.text)==0),
+            "visit "+string(_visit+1)+" "+_d.text)) return;
         _q.shot=(_q.match ? "private-talk-" : "ordinary-talk-")+string(_visit+1);
     }
     if (_phase==42 || _phase==43) variable_global_set("__K_CANCEL_PRESSED",_phase==42);

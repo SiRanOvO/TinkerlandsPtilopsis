@@ -15,6 +15,7 @@ OnModLoad(function() {
         gold:make_color_rgb(255,199,98), mint:make_color_rgb(89,255,193),
         ink:make_color_rgb(49,38,98), voiceColor:make_color_rgb(160,237,255),
         hud:asset_get_index("objGUIIngameController"),
+        codex:asset_get_index("objGUICodexController"),
         create:TrailCompanion_Native("create_npc"),
         dismiss:TrailCompanion_Native("npc_despawn"),
         online:TrailCompanion_Native("net_is_connected")
@@ -40,7 +41,7 @@ function TrailCompanion_Register(_s,_content) {
     _row[_f.name]=_name;
     _row[_f.names]=[[_name]];
     _row[_f.first_dialogue]=_s.words.onboard;
-    _row[_f.texts]=[[_s.words.hello],[_s.words.page]];
+    _row[_f.texts]=[[_s.words.hello],[_s.words.lab]];
     _row=TrailCompanion_GiftProfile(_s,_row,_f,_catalog[_index.librarian]);
     _catalog[_id]=_row;
     // The native NPC tab scans up to the slot before the end of the table.

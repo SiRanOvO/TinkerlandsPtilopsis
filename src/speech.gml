@@ -33,7 +33,6 @@ function TrailCompanion_Say(_s,_cue,_interval,_ambient=false,_dx=0) {
     var _hud=instance_find(_s.hud,0);
     if (!instance_exists(_hud)) return;
     var _key=_cue;
-    if (_s.personal && _cue=="home") _key="ownerHome";
     if (_s.personal && _cue=="idle" && is_undefined(_last)) _key="ownerIdle";
     var _choices=variable_struct_get(_s.lines,_key);
     var _i=is_undefined(_last) ? 0 : _last.next mod array_length(_choices);

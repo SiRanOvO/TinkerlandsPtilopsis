@@ -21,18 +21,20 @@ function TrailCompanion_Topic(_s) {
         return "onboard";
     }
     if (_s.quiet && _s.visits==1) return "quiet";
-    if (_p.hp*2<=_p.hpMax || _s.pulses>0) return "care";
-    if (_p.netRegion==1) return _s.personal ? "ownerSea" : "sea";
-    if (_p.netRegion==2) return _s.personal ? "ownerCave" : "cave";
-    if (_s.personal && _s.nextCast>get_timer()) return "ownerTreat";
+    if (_s.pulses>0) return "care";
+    if (_p.hp*2<=_p.hpMax) return _s.nextCast>get_timer() ? "charging" : "care";
+    if (_p.netRegion==1) return "sea";
+    if (_p.netRegion==2) return "cave";
+    if (_s.nextCast>get_timer()) return "recovered";
     if (get_timer()/1000000-_s.lastBolt<6) return "battle";
-    if (WORLD.isRandomIsland) return _s.personal ? "ownerShore" : "shore";
+    if (WORLD.isRandomIsland) return "shore";
     if (_s.replyPending) {
         _s.replyPending=false;
-        return _s.personal ? "ownerCommand" : "command";
+        return _s.personal ? "ownerHello" : "hello";
     }
-    var _topics=_s.personal ? ["ownerRecord","ownerMood","ownerBook","nap","joke","page","chess","hello"] :
-        ["hello","page","nap","joke","chess"];
+    var _topics=["nap","sleep","lab","joke","optimize",_s.personal ? "ownerHello" : "hello"];
+    if (_s.level>0) array_push(_topics,"speech");
+    if (_s.full) array_push(_topics,_s.personal ? "ownerTrust" : "trust");
     var _key=_topics[_s.talks mod array_length(_topics)];
     _s.talks++;
     return _key;
@@ -55,8 +57,15 @@ function TrailCompanion_OrdersInput(_s,_d) {
     if (variable_global_get("__K_MENU_LEFT_CLICK_PRESSED")) _s.pressed=_s.hover;
     if (variable_global_get("__K_MENU_LEFT_CLICK_RELEASED")) {
         if (_s.pressed==2 && _s.hover==2) {
-            _s.topic=TrailCompanion_GiveOffering(_s);
-            _d.text=variable_struct_get(_s.words,_s.topic);
+            var _result=TrailCompanion_GiveOffering(_s);
+            if (_result=="ok") {
+                _s.topic="mastery"+string(_s.mastery);
+                _d.text=variable_struct_get(_s.words,_s.topic);
+                _s.noticeUntil=0;
+            } else {
+                _s.notice=_result;
+                _s.noticeUntil=get_timer()+2400000;
+            }
         } else if (_s.pressed>=0 && _s.hover==_s.pressed && _s.quiet!=(_s.hover==1)) {
             if (TrailCompanion_SaveOrders(_s,true,_s.hover==1,_s.readyAt)) {
                 _s.topic=_s.quiet ? "quiet" : "cover";
@@ -77,6 +86,7 @@ OnModDrawEnd(function() {
     var _d=TrailCompanion_TalkTo(_s);
     if (_s.dialogue!=_d || _s.dialogueLanguage!=_s.locale) {
         if (_s.dialogue!=_d && instance_exists(_d)) {
+            _s.noticeUntil=0;
             _s.topic=TrailCompanion_BondDialogue(_s,_d);
             TrailCompanion_Voice(_s,_s.topic=="nap" ? 2 : 0);
         }
@@ -118,6 +128,7 @@ function TrailCompanion_OrderButton(_s,_index,_label,_icon) {
 
 function TrailCompanion_SkillLine(_s,_wait,_playing,_gift) {
     var _w=_s.words;
+    if (get_timer()<_s.noticeUntil) return variable_struct_get(_w,_s.notice);
     if (_s.hover==2 && !is_undefined(_gift)) {
         var _next=_s.treatments[_s.level+1];
         return _gift.label+"   "+string(_next.health*100)+"%"+_w.restore+"   "+_w.cooldown+string(_next.cooldown)+_w.seconds;
@@ -135,6 +146,7 @@ OnModDrawGUIEnd(function() {
     var _s=global.TrailCompanion, _d=_s.dialogue;
     if (!instance_exists(_d) || _d!=TrailCompanion_TalkTo(_s)) return;
     var _words=_s.words, _z=GUI_SCALE;
+    TrailCompanion_Portrait(_s,display_get_gui_width()/2-106*_z,display_get_gui_height()/2-65*_z,_z,39);
     var _wait=TrailCompanion_SecondsLeft(_s), _r=TrailCompanion_OrdersRect(0);
     var _gift=TrailCompanion_Offering(_s);
     var _active=_s.chime>0 || _s.pulses>0;

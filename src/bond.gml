@@ -10,7 +10,7 @@ function TrailCompanion_GiftProfile(_s,_row,_f,_visitor) {
     _row[_f.dislikes]=[[_id.bomb],[_id.poison_stem],[_id.cursed_cloth],[_id.dubious_food]];
     var _w=_s.words;
     _row[_f.lore]=_w.lore;
-    _row[_f.dialogue_like]=[[_w.giftLike],[_w.giftLike2]];
+    _row[_f.dialogue_like]=[[_w.giftLike]];
     _row[_f.dialogue_neutral]=[[_w.giftNeutral]];
     _row[_f.dialogue_dislike]=[[_w.giftDislike]];
     _row[_f.dialogue_max_amity]=[[_w.giftFull]];
@@ -27,7 +27,7 @@ function TrailCompanion_Discover(_s) {
 // The gift dialog recreates the NPC controller with its own reply. Do not
 // replace the result of an accepted gift with an unrelated ambient greeting.
 function TrailCompanion_GiftReply(_s,_text) {
-    var _keys=["giftLike","giftLike2","giftNeutral","giftDislike","giftFull"];
+    var _keys=["giftLike","giftNeutral","giftDislike","giftFull"];
     for (var _i=0;_i<array_length(_keys);_i++) {
         var _key=_keys[_i];
         if (_text==variable_struct_get(_s.words,_key)) return _key;
@@ -56,10 +56,11 @@ function TrailCompanion_GiftAction(_s,_d) {
 }
 
 function TrailCompanion_BondDialogue(_s,_d) {
-    var _wasBasic=_s.level==0;
+    var _wasBasic=_s.level==0, _wasFull=_s.full;
     TrailCompanion_RefreshBond(_s);
     var _reply=TrailCompanion_GiftReply(_s,_d.text);
-    if (_reply!="") return (_wasBasic && _s.level>0) ? "unlocked" : _reply;
+    if (_reply=="giftFull" && !_wasFull) return _reply;
+    if (_reply!="" && _reply!="giftFull") return (_wasBasic && _s.level>0) ? "unlocked" : _reply;
     _s.visits++;
     return TrailCompanion_Topic(_s);
 }
@@ -82,5 +83,5 @@ function TrailCompanion_GiveOffering(_s) {
     }
     TrailCompanion_RefreshBond(_s);
     TrailCompanion_Voice(_s,1);
-    return "mastery"+string(_s.mastery);
+    return "ok";
 }
