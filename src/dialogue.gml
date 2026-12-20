@@ -100,7 +100,7 @@ function TrailCompanion_OrdersInput(_s,_d) {
     if (_s.quiet==(_choice==1)) return;
     if (TrailCompanion_SaveOrders(_s,true,_choice==1,_s.readyAt)) {
         _s.topic=_s.quiet ? "quiet" : "cover";
-        TrailCompanion_Voice(_s,1);
+        TrailCompanion_Voice(_s,_s.quiet?"quiet":"ack",true);
         _s.pluck=0;
         if (_s.chime<=0) _s.playTime=0;
     }
@@ -117,7 +117,7 @@ OnModDrawEnd(function() {
             _s.noticeUntil=0;
             if (instance_exists(_d)) {
                 _s.topic=TrailCompanion_BondDialogue(_s,_d);
-                TrailCompanion_Voice(_s,(_s.topic=="nap" || _s.topic=="asideNap") ? 2 : 0);
+                TrailCompanion_TalkVoice(_s,_s.topic);
             }
         }
         _s.dialogue=_d;

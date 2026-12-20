@@ -29,7 +29,7 @@ def other_id(source, destination):
                 assert code.count(anchor) == 1
                 change = '_key=string_copy(_key,1,16)+(string_char_at(_key,17)=="0" ? "1" : "0");'
                 data = json.dumps(script_record(KEY, row['id'], code.replace(anchor, anchor+change))).encode()
-            out.writestr(member, data)
+            out.writestr(member, data, compress_type=original.getinfo(member).compress_type)
 
 
 def main():

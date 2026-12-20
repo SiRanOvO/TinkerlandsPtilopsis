@@ -6,7 +6,8 @@ OnModLoad(function() {
     global.TrailCompanion = {
         actor:noone, player:noone, active:false, locale:-1, index:-1, cooldown:0,
         region:-1, island:"", recover:0, attack:0, art:undefined,
-        settingsReady:false, voiceBank:undefined, channel:-1, voiceAt:0,
+        settingsReady:false, voiceBank:{}, voiceFile:undefined, voiceTable:json_parse(@VOICE_TABLE@),
+        channel:-1, voiceAt:0,
         treatments:TrailCompanion_Treatments(), manaRate:.05, mastery:0,
         amity:TrailCompanion_Native("npc_get_amity"), giftIcon:asset_get_index("sprGUIIngameIconGiftNPC"),
         quiet:false, readyAt:0, ritual:undefined, chime:0, pluck:0, pulses:0, triage:0,
@@ -190,7 +191,7 @@ OnModUpdate(function() {
                 _s.facing=_p.x<_s.actor.x ? -1 : 1;
                 _s.playTime=68;
                 _s.pluck=18;
-                TrailCompanion_Voice(_s,3);
+                TrailCompanion_Voice(_s,"zither");
             }
             _s.ritual=undefined;
         }

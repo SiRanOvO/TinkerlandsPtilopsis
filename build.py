@@ -1,10 +1,11 @@
 """Build Ptilopsis: Among the Clouds as a standalone Tinkerlands mod."""
 import argparse
 import base64
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 import zlib
 
 from siranlib import LANGUAGES, check_version, script_record, verify_package
@@ -19,6 +20,22 @@ SCRIPT_ID = 64530
 CONFIG = json.loads((ROOT / 'siranlib.json').read_text(encoding='utf-8'))
 PREFIX = CONFIG['prefix']
 KEY = PREFIX + '@main'
+
+
+def voice_archive():
+    # Put PCM in the first stored member. The engine can read a single
+    # voice line with buffer_load_partial and never parse samples as GML.
+    audio = bytearray()
+    table = {}
+    for key, rate, pcm in voice.clips(ROOT / 'assets/voice'):
+        table[key] = [len(audio), len(pcm), rate]
+        audio.extend(pcm)
+    member = ZipInfo('ptilopsis-' + sha256(audio).hexdigest()[:16] + '.pcm')
+    # A stored, non-ZIP64 local header with an ASCII name and no extra fields.
+    data_offset = 30 + len(member.filename.encode('ascii'))
+    for row in table.values():
+        row[0] += data_offset
+    return member, audio, table
 
 
 def model_textures():
@@ -88,23 +105,33 @@ def build(destination):
         localized = {'talk': words, 'chat': chat}
         literal = json.dumps(json.dumps(localized, ensure_ascii=False), ensure_ascii=False)
         source = source.replace('@LINES_' + lang + '@', literal)
-    clips = voice.render()
-    samples = base64.b64encode(zlib.compress(b''.join(clips), 9)).decode('ascii')
-    source = source.replace('@VOICE_BANK@', samples).replace('@VOICE_RATE@', str(voice.RATE))
-    source = source.replace('@VOICE_SIZES@', json.dumps([len(chunk) for chunk in clips]))
+    audio_member, audio, layout = voice_archive()
+    source = source.replace('@VOICE_TABLE@', json.dumps(json.dumps(layout)))
+    source = source.replace('@VOICE_MEMBER@', audio_member.filename).replace('@ZIP_NAME@', output_name())
     code = registration + '\n' + source.replace('@TRAIL_SPRITES@', model_textures())
     entries[member] = json.dumps(script_record(KEY, SCRIPT_ID, code), ensure_ascii=False).encode('utf-8')
     destination.mkdir(parents=True, exist_ok=True)
-    output = destination / f'{ARCHIVE_PREFIX}_{VERSION}.zip'
+    output = destination / output_name()
     with ZipFile(output, 'w') as archive:
         archive.comment = (f'{TITLE} {VERSION} | Ptilopsis: Among the Clouds\n'
                            '本模组的灵感原型来自《明日方舟》白面鸮「抚云间」。翻开信物，与她一同探岛。\n'
                            'Inspired by Ptilopsis in her Among the Clouds outfit from Arknights.').encode()
+        archive.writestr(audio_member, audio, compress_type=ZIP_STORED)
         for name, payload in entries.items():
             archive.writestr(ZipInfo(name), payload, compress_type=ZIP_DEFLATED)
     with ZipFile(output) as archive:
         verify_package(archive, {member: code})
+        if archive.read(audio_member.filename) != audio:
+            raise ValueError("Invalid PCM bank")
+    with output.open('rb') as f:
+        f.seek(next(iter(layout.values()))[0])
+        if f.read(len(audio)) != audio:
+            raise ValueError("Unexpected audio data offset")
     return output
+
+
+def output_name():
+    return f'{ARCHIVE_PREFIX}_{VERSION}.zip'
 
 
 if __name__ == '__main__':

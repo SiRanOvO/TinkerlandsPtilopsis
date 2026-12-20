@@ -28,7 +28,7 @@ function TrailCompanion_WriteVolume(_value) {
     ini_write_real("companion","volume",_value);
     ini_close();
     _s.volume=_value;
-    TrailCompanion_Voice(_s,0,true);
+    TrailCompanion_Voice(_s,"hello",true);
 }
 
 function TrailCompanion_WriteChat(_value) {

@@ -1,28 +1,35 @@
-// One PCM bank per active visit. A silent game instance never decompresses it.
-function TrailCompanion_LoadVoice(_s) {
-    var _encoded=buffer_base64_decode("@VOICE_BANK@");
-    var _raw=buffer_decompress(_encoded);
-    buffer_delete(_encoded);
-    // The audio API rejects the growable buffer returned by buffer_decompress.
-    var _bytes=buffer_get_size(_raw);
-    var _pcm=buffer_create(_bytes,buffer_fixed,1);
-    buffer_copy(_raw,0,_bytes,_pcm,0);
-    buffer_delete(_raw);
-    var _sizes=@VOICE_SIZES@, _offset=0;
-    var _sounds=[];
-    for (var _i=0;_i<array_length(_sizes);_i++) {
-        var _clip=audio_create_buffer_sound(_pcm,buffer_s16,@VOICE_RATE@,_offset,_sizes[_i],audio_mono);
-        if (_clip==-1) {
-            for (var _j=0;_j<array_length(_sounds);_j++) audio_free_buffer_sound(_sounds[_j]);
-            buffer_delete(_pcm);
-            show_debug_message("Ptilopsis: could not create sound "+string(_i));
-            return false;
-        }
-        array_push(_sounds,_clip);
-        _offset+=_sizes[_i];
+// First member of the shipped ZIP is stored PCM. Match the header, not
+// only the file name: players may rename an otherwise unchanged ZIP.
+function TrailCompanion_VoiceArchive() {
+    var _names=array_concat(["@ZIP_NAME@"],variable_global_get("__MOD_LIST__"));
+    var _name="@VOICE_MEMBER@", _len=string_length(_name);
+    var _header=buffer_create(_len+1,buffer_fixed,1);
+    var _path="";
+    for(var _i=0;_i<array_length(_names);_i++) {
+        var _file="mods/"+_names[_i];
+        if (!file_exists(_file)) continue;
+        buffer_load_partial(_header,_file,30,_len,0);
+        if (buffer_peek(_header,0,buffer_string)==_name) {_path=_file;break;}
     }
-    _s.voiceBank={pcm:_pcm,sounds:_sounds};
-    return true;
+    buffer_delete(_header);
+    if (_path=="") show_debug_message("Ptilopsis: original ZIP required for voice playback");
+    return _path;
+}
+
+function TrailCompanion_LoadVoice(_s,_key) {
+    if (is_undefined(_s.voiceFile)) _s.voiceFile=TrailCompanion_VoiceArchive();
+    if (_s.voiceFile=="") return -1;
+    var _row=variable_struct_get(_s.voiceTable,_key);
+    var _pcm=buffer_create(_row[1],buffer_fixed,1);
+    buffer_load_partial(_pcm,_s.voiceFile,_row[0],_row[1],0);
+    var _sound=audio_create_buffer_sound(_pcm,buffer_s16,_row[2],0,_row[1],audio_mono);
+    if (_sound==-1) {
+        buffer_delete(_pcm);
+        show_debug_message("Ptilopsis: cannot create voice "+_key);
+        return -1;
+    }
+    variable_struct_set(_s.voiceBank,_key,[_sound,_pcm]);
+    return _sound;
 }
 
 function TrailCompanion_StopVoice(_s) {
@@ -31,21 +38,33 @@ function TrailCompanion_StopVoice(_s) {
 }
 
 function TrailCompanion_ReleaseVoice(_s) {
-    var _bank=_s.voiceBank;
-    if (is_undefined(_bank)) return;
     TrailCompanion_StopVoice(_s);
-    for (var _i=0;_i<array_length(_bank.sounds);_i++) audio_free_buffer_sound(_bank.sounds[_i]);
-    buffer_delete(_bank.pcm);
-    _s.voiceBank=undefined;
+    var _names=variable_struct_get_names(_s.voiceBank);
+    for(var _i=0;_i<array_length(_names);_i++) {
+        var _pair=variable_struct_get(_s.voiceBank,_names[_i]);
+        audio_free_buffer_sound(_pair[0]);
+        buffer_delete(_pair[1]);
+    }
+    _s.voiceBank={};
+    _s.voiceAt=0;
 }
 
-function TrailCompanion_Voice(_s,_index,_preview=false) {
+function TrailCompanion_Voice(_s,_key,_manual=false) {
     if (!audio_system_is_available()) return;
-    if (_preview) TrailCompanion_StopVoice(_s);
-    else if (get_timer()<_s.voiceAt) return;
+    if (_manual) TrailCompanion_StopVoice(_s);
+    else if (get_timer()<_s.voiceAt || (_s.channel!=-1 && audio_is_playing(_s.channel))) return;
     var _gain=variable_global_get("__USER_OPTIONS").volumeSFX*_s.volume/100;
     if (_gain<=0) return;
-    if (is_undefined(_s.voiceBank) && !TrailCompanion_LoadVoice(_s)) return;
-    _s.channel=audio_play_sound(_s.voiceBank.sounds[_index],1,false,_gain);
+    var _clip=variable_struct_get(_s.voiceBank,_key);
+    var _sound=is_undefined(_clip) ? TrailCompanion_LoadVoice(_s,_key) : _clip[0];
+    if (_sound==-1) return;
+    _s.channel=audio_play_sound(_sound,1,false,_gain);
     _s.voiceAt=get_timer()+1000000;
+}
+
+function TrailCompanion_TalkVoice(_s,_topic) {
+    if (_topic=="ownerHello") _topic="hello";
+    if (_topic=="asideNap") _topic="doze";
+    if (!variable_struct_exists(_s.voiceTable,_topic)) _topic="hum";
+    TrailCompanion_Voice(_s,_topic,true);
 }

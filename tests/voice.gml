@@ -32,7 +32,8 @@ function TV_Playing(_label,_length) {
     var _pos=audio_sound_get_track_position(_channel);
     var _gain=audio_sound_get_gain(_channel);
     show_debug_message("PLAYBACK "+_label+" "+string([_pos,_gain,audio_sound_length(_channel)]));
-    return TV_Check(_pos>0 && _pos<_length && abs(_gain-.72)<.01,_label+" cursor advancing at 72 percent");
+    return TV_Check(_pos>0 && _pos<_length && abs(audio_sound_length(_channel)-_length)<.025 &&
+        abs(_gain-.72)<.01,_label+" correct recording, advancing at 72 percent");
 }
 OnModLoad(function(){
     global.TV={frame:0,tick:0,shot:"",reload:file_exists("@QA_GAME@second-run")};
@@ -69,7 +70,7 @@ OnModUpdate(function(){
         }
         if (!_q.reload) {
             if (_f==125) TV_Click(_m,"row",0,.72);
-            if (_f==132 && !TV_Playing("slider preview",.415)) return;
+            if (_f==132 && !TV_Playing("slider preview",4.287)) return;
             if (_f==137) TV_Click(_m,"row",0,0);
             if (_f==142 && !TV_Check(_m.values[0]==0 && _s.channel==-1,"setting zero cancels playback")) return;
             if (_f==146) TV_Click(_m,"row",0,.72);
@@ -123,7 +124,7 @@ OnModUpdate(function(){
         _n.interact(_p);
     }
     if (_t==262) {
-        if (!TV_Playing("face-to-face",.415)) return;
+        if (!TV_Playing("face-to-face onboarding",10.936)) return;
         var _d=instance_find(asset_get_index("objGUINPCController"),0);
         if (!TV_Check(instance_exists(_d) && string_pos("莱茵生命",_d.text)>0 && string_pos("命令行",_d.text)>0,
             "onboarding moves to face-to-face when chat is hidden")) return;
@@ -132,6 +133,7 @@ OnModUpdate(function(){
     if (_t==300 || _t==301) variable_global_set("__K_CANCEL_PRESSED",_t==300);
     if (_t==345) _s.actor.interact(_p);
     if (_t==372) {
+        if (!TV_Playing("personal greeting",4.287)) return;
         var _d=instance_find(asset_get_index("objGUINPCController"),0);
         if (!TV_Check(instance_exists(_d) && string_pos("术思染",_d.text)>0 && string_pos("需要什么帮助",_d.text)>0,
             "owner reply follows the introduction with chat disabled")) return;

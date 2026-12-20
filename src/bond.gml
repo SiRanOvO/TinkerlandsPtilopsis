@@ -110,7 +110,7 @@ function TrailCompanion_GiveOffering(_s) {
     }
     if (_status=="ok" && TrailCompanion_SaveOrders(_s,true,_s.quiet,_s.readyAt,false,_s.mastery+1)) {
         TrailCompanion_RefreshBond(_s);
-        TrailCompanion_Voice(_s,1);
+        TrailCompanion_Voice(_s,"ack",true);
         return "ok";
     }
     for (var _i=array_length(_paid)-1;_i>=0;_i--) {
