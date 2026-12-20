@@ -115,8 +115,6 @@ OnModUpdate(function() {
         TCQ_Place(_p,1472,1744);
         Container.Clear(_bag);
         var _add=TCQ_Call("container_item_add_position");
-        _add(4,1,40,_bag,2);
-        _add(5,1,57,_bag,1);
         var _recipes=variable_global_get("__DB_RECIPE");
         var _station=variable_global_get("__DB_INTERACTABLE")[E_INTERACTABLES.working_table][E_INTERACTABLE_DATA.crafting_table];
         var _menu=variable_global_get("__DB_CRAFT_TABLE")[_station][2], _recipe=-1;
@@ -124,9 +122,25 @@ OnModUpdate(function() {
             var _rid=_menu[_k][0];
             if (_recipes[_rid][1]=="TrailCompanion@make_bell") _recipe=_rid;
         }
-        if (!TCQ_Check(_recipe>=0 && TCQ_Call("craft_can_craft_item")(_recipe),"workbench offers craft with two copper ingots and one string")) return;
+        if (!TCQ_Check(_recipe>=0,"ordinary workbench has the token recipe")) return;
+        var _can=TCQ_Call("craft_can_craft_item");
+        _add(4,1,40,_bag,2); _add(5,1,57,_bag,1);
+        var _ingredients=[40,57];
+        if (!file_exists("@QA_GAME@legacy-recipe")) {
+            if (!TCQ_Check(!_can(_recipe),"two copper ingots and string no longer make the token"))return;
+            Container.Clear(_bag);
+            _ingredients=[1322,962,36,1788,153,154];
+            _add(1,1,1322,_bag,1); _add(2,1,962,_bag,4);
+            _add(3,1,36,_bag,2); _add(4,1,1788,_bag,3);
+            _add(5,1,153,_bag,3); _add(6,1,154,_bag,2);
+            if (!TCQ_Check(!_can(_recipe),"one missing mana potion prevents crafting"))return;
+            _add(7,1,154,_bag,1);
+        }
+        if (!TCQ_Check(_can(_recipe),"complete materials allow crafting")) return;
         TCQ_Call("craft_item")(_recipe);
-        if (!TCQ_Check(TCQ_ItemCount(_bell)==1 && TCQ_ItemCount(40)==0 && TCQ_ItemCount(57)==0,"one manual, exact materials consumed")) return;
+        var _spent=true;
+        for (var _i=0;_i<array_length(_ingredients);_i++) if (TCQ_ItemCount(_ingredients[_i])!=0) _spent=false;
+        if (!TCQ_Check(TCQ_ItemCount(_bell)==1 && _spent,"one manual, exact materials consumed")) return;
     }
     if (_t==110) {
         if (!TCQ_Check(Item.GetProperty(_p.equippedItem,E_ITEM_DATA.id)==_bell,"crafted manual equipped")) return;

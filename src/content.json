@@ -10,7 +10,14 @@
   "recipes": {
     "make_bell": {
       "output": "@bell",
-      "needs": {"copper_ingot": 2, "string": 1}
+      "needs": {
+        "top_book02": 1,
+        "mineral_silk": 4,
+        "gold_ingot": 2,
+        "rune_shard": 3,
+        "potion_hp_50": 3,
+        "potion_mp_50": 3
+      }
     }
   }
 }

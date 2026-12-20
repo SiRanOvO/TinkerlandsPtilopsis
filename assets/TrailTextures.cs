@@ -151,16 +151,15 @@ public static class TrailTextures {
         }
     }
 
-    // The four supplied transparent badges are already at display size.
-    // Preserve every original channel, including antialiasing on fine lines.
-    static void Mastery(string dir) {
-        var rgba=new byte[4*50*45*4];
+    // Keep the uploaded pixels intact, including fine lines and transparency.
+    static void Sheet(string dir, string key, int w, int h, params string[] files) {
+        var rgba=new byte[files.Length*w*h*4];
         int offset=0;
-        for (int rank=0;rank<=3;rank++) {
-            using (var badge=new Bitmap(Path.Combine(dir,"mastery-"+rank+".png"))) {
-                if (badge.Width!=50 || badge.Height!=45)
-                    throw new InvalidDataException("Expected a 50x45 mastery badge.");
-                for (int y=0;y<45;y++) for (int x=0;x<50;x++) {
+        foreach (string file in files) {
+            using (var badge=new Bitmap(Path.Combine(dir,file))) {
+                if (badge.Width!=w || badge.Height!=h)
+                    throw new InvalidDataException("Unexpected image size for "+file);
+                for (int y=0;y<h;y++) for (int x=0;x<w;x++) {
                     var pixel=badge.GetPixel(x,y);
                     rgba[offset++]=pixel.R;
                     rgba[offset++]=pixel.G;
@@ -169,7 +168,7 @@ public static class TrailTextures {
                 }
             }
         }
-        Console.WriteLine("mastery 50 45 25 22 4 "+Convert.ToBase64String(rgba));
+        Console.WriteLine("{0} {1} {2} {3} {4} {5} {6}",key,w,h,w/2,h/2,files.Length,Convert.ToBase64String(rgba));
     }
 
     static void Frame(Bitmap sheet, GraphicsPath mask, string part, int frames,
@@ -239,6 +238,7 @@ public static class TrailTextures {
             Portrait(art,false);
             Portrait(art,true);
         }
-        Mastery(dir);
+        Sheet(dir,"mastery",50,45,"mastery-0.png","mastery-1.png","mastery-2.png","mastery-3.png");
+        Sheet(dir,"skillIcons",128,128,"first-aid.png","enkephalin.png");
     }
 }

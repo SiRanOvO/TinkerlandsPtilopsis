@@ -31,7 +31,9 @@ OnModUpdate(function(){
     if (_q.tick==80) {
         Container.Clear(_bag);
         var _add=TCW_Call("container_item_add_position");
-        _add(1,0,40,_bag,2); _add(2,0,57,_bag,1);
+        _add(1,0,1322,_bag,1); _add(2,0,962,_bag,4);
+        _add(3,0,36,_bag,2);   _add(4,0,1788,_bag,3);
+        _add(5,0,153,_bag,3);  _add(6,0,154,_bag,3);
         var _world=TCW_Call("world_get_interactable_id_ij");
         var _instance=TCW_Call("world_get_interactable_instance_ij");
         for (var _dy=-20;_dy<=20;_dy++) {

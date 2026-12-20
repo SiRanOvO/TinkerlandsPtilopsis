@@ -21,6 +21,7 @@ def main():
     evidence = []
 
     def change_build(game, env, log, options):
+        (game / 'legacy-recipe').touch()
         for package, stage in ((args.old, 'old'), (args.new, 'new')):
             target = game / 'mods' / package.name
             if stage == 'old' and package.name == 'TrailCompanion_1.0.0.zip':

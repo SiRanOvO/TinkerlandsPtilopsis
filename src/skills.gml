@@ -73,10 +73,15 @@ function TrailCompanion_StudyRow(_s,_f,_advanced) {
     draw_sprite_stretched(_s.card,0,_x,_y,232*_z,45*_z);
     var _hot=_advanced && _s.hover==1 && _s.mastery<3;
     if (_hot) TrailCompanion_UIFill([_x+2*_z,_y+2*_z,228*_z,41*_z],make_color_rgb(65,44,65));
-    var _icon=_advanced?_s.tunes:_s.art.cross;
-    var _ix=round(_x+13*_z),_iy=round(_y+13*_z);
-    draw_sprite_ext(_icon,0,_ix,_iy,_z,_z,0,c_white,1);
-    GUI.DrawText(_x+24*_z,_iy,_name,4,_current?_s.gold:c_white,1,1.08*_z);
+    var _ix=round(_x+15*_z),_iy=round(_y+13*_z);
+    // Both PNGs have a four-pixel outer frame and a blended edge. Sample
+    // the inner square only, retaining the native button size and centre.
+    var _side=round(18*_z), _iconSize=_side/118, _wasFiltered=gpu_get_texfilter();
+    var _leftX=round(_ix-_side/2), _topY=round(_iy-_side/2);
+    gpu_set_texfilter(true);
+    draw_sprite_part_ext(_s.art.skillIcons,_advanced?1:0,5,5,118,118,_leftX,_topY,_iconSize,_iconSize,c_white,1);
+    gpu_set_texfilter(_wasFiltered);
+    GUI.DrawText(_x+29*_z,_iy,_name,4,_current?_s.gold:c_white,1,1.08*_z);
     if (_current) draw_sprite_ext(_s.check,0,_x+87*_z,_iy,_z,_z,0,c_white,1);
     var _left=_current ? TrailCompanion_SecondsLeft(_s) : 0;
     var _status=(_left>0?_w.remaining+string(_left):_w.cooldown+string(_skill.cooldown))+_w.seconds;
