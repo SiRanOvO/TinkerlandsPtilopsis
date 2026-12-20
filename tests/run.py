@@ -37,7 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('case', choices=('field', 'travel', 'workbench', 'locale', 'boundaries', 'art_probe',
                                          'support', 'orders', 'recovery', 'identity', 'identity_other', 'speech', 'voice', 'range',
-                                         'bond', 'levels', 'tastes', 'skills', 'asides', 'jei'))
+                                         'bond', 'levels', 'tastes', 'skills', 'asides', 'jei', 'backup'))
     parser.add_argument('output', type=Path)
     parser.add_argument('--package', type=Path, required=True)
     parser.add_argument('--world', type=Path, required=True)
@@ -68,7 +68,7 @@ def main():
             if args.case == 'bond':
                 os.environ['TC_FIVE_GIFTS'] = '1' if args.installed else '0'
             run(packages, args.output, PROJECT / 'tests' / (args.case + '.gml'),
-                args.world, args.player, restart=args.case in ('field', 'support', 'voice', 'bond'))
+                args.world, args.player, restart=args.case in ('field', 'support', 'voice', 'bond', 'backup'))
     finally:
         native.launch_background_game = launch
 

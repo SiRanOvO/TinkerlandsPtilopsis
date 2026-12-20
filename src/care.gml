@@ -15,10 +15,23 @@ function TrailCompanion_Treatments() {
 
 function TrailCompanion_LoadOrders(_s) {
     var _record=TrailCompanion_ReadRecord("player","following");
-    var _data=(_record.status=="ok" && _record.version==1) ? _record.data : {};
+    // Only promote a verified v1 backup. Ordinary writes intentionally
+    // refuse a backup until it has been restored to the current slot.
+    if (_record.status=="backup" && _record.version==1) {
+        var _status=TrailCompanion_RestoreRecord("player","following");
+        if (_status=="ok") _record=TrailCompanion_ReadRecord("player","following");
+        else show_debug_message("TrailCompanion: cannot restore orders "+_status);
+    }
+    var _available=_record.status=="ok" && _record.version==1;
+    _s.orderIssue="";
+    if (!_available && _record.status!="missing") {
+        _s.orderIssue=(_record.status=="ok" || _record.status=="backup") && _record.version!=1
+            ? "ordersVersion" : "ordersDamaged";
+    }
+    var _data=_available ? _record.data : {};
     _s.active=variable_struct_get(_data,"active") ?? false;
     // Existing followers already met her before the introduction was added.
-    _s.met=variable_struct_get(_data,"met") ?? (_record.status=="ok");
+    _s.met=variable_struct_get(_data,"met") ?? _available;
     // Prototype saves carry just the active flag.
     _s.quiet=variable_struct_get(_data,"quiet") ?? false;
     _s.mastery=variable_struct_get(_data,"mastery") ?? 0;

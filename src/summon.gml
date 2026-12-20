@@ -1,6 +1,15 @@
 function TrailCompanion_Ring(_player,_item) {
     var _s=global.TrailCompanion;
     if (_player!=MY_PLAYER || !TrailCompanion_SessionReady() || _s.cooldown>0) return false;
+    if (_s.orderIssue!="") {
+        var _hud=instance_find(_s.hud,0);
+        if (instance_exists(_hud)) {
+            var _write=variable_struct_get(_hud.chat,"write");
+            _write(variable_struct_get(_s.words,_s.orderIssue),_s.gold);
+        }
+        _s.cooldown=50;
+        return false;
+    }
     var _enable=!_s.active;
     if (_enable && !TrailCompanion_Arrive(_s,_player)) return false;
     var _report=_enable && !_s.met && _s.chatEnabled;

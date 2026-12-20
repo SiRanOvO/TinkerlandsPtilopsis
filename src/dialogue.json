@@ -139,7 +139,9 @@
     "cooldown": ["CD ", "冷却 "],
     "giftProtected": ["Protected item", "材料已受保护"],
     "giftMissing": ["Not enough materials", "材料不足"],
-    "giftFailed": ["Could not save mastery", "未能保存专精进度"]
+    "giftFailed": ["Could not save mastery", "未能保存专精进度"],
+    "ordersVersion": ["Ptilopsis save version not supported. Data left unchanged.", "白面鸮存档版本不兼容，原记录已保留。"],
+    "ordersDamaged": ["Could not restore Ptilopsis data. Check your character backup.", "白面鸮记录无法恢复，请检查角色备份。"]
   },
   "chat": {
     "join": ["greeting", "start"],

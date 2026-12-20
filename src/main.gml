@@ -4,7 +4,7 @@ function TrailCompanion_Native(_name) {
 
 OnModLoad(function() {
     global.TrailCompanion = {
-        actor:noone, player:noone, active:false, locale:-1, index:-1, cooldown:0,
+        actor:noone, player:noone, active:false, locale:-1, index:-1, cooldown:0, orderIssue:"",
         region:-1, island:"", recover:0, attack:0, art:undefined,
         settingsReady:false, voiceBank:{}, voiceFile:undefined, voiceTable:json_parse(@VOICE_TABLE@),
         channel:-1, voiceAt:0, speaking:false, releasePending:false,
@@ -134,6 +134,8 @@ OnModUpdate(function() {
     var _p=MY_PLAYER;
     if (!instance_exists(_p) || !MINIMAP.initialized || WORLD.currentRegion!=_p.netRegion) return;
     if (_s.player!=_p) {
+        // Do not cache an unavailable record as a new character during respawn.
+        if (_p.isDead || _s.online()) return;
         TrailCompanion_Leave(_s);
         _s.player=_p;
         _s.visits=0;
