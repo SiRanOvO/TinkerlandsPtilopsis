@@ -1,12 +1,12 @@
 # 《白面鸮·抚云间》开发交接
 
-当前开发包为 `Ptilopsis_Among_the_Clouds_1.0.0.zip`。**首次发布前版本号固定为 1.0.0**，用本地 Git、ZIP 的 SHA-256 和本机验证记录区分开发进度。保留根目录早期试玩包用于升级验证。一次只加载一个同伴包。仅支持单人模式。源码远端为私有仓库 `SiRanOvO/TinkerlandsPtilopsis`，本次未安装至日常 Steam 目录，也未发布 Release。
+首个正式版本为 [1.0.0](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/tag/v1.0.0)，安装文件为 `Ptilopsis_Among_the_Clouds_1.0.0.zip`。仅支持单人模式。一次只加载一个同伴包。早期的 `TrailCompanion` 和 `1.2.0` 试玩包仅用于存档升级验证。
 
-当前包 SHA-256 为 `b2e047166a79f2bf04e134c298168450356a0686002894322e5aa22befce28d5`。本机交付和验收在 `verification/closing-27515571/`。修复前的同号包为 `b126c697`，位于 `verification/ui-performance-27515571/complete-lines/`。公开分发所涉及的素材许可另行核实。参阅[中英文使用说明](README.md)、[更新说明](docs/RELEASE-NOTES.md)、[素材署名](docs/CREDITS.md)和[构建说明](docs/BUILD.md)。
+1.0.0 安装包 SHA-256 为 `b2e047166a79f2bf04e134c298168450356a0686002894322e5aa22befce28d5`。同版本的早期测试包用哈希区分。参阅[中英文使用说明](README.md)、[更新说明](docs/RELEASE-NOTES.md)、[素材署名](docs/CREDITS.md)和[构建说明](docs/BUILD.md)。
 
 ## 工作入口
 
-- [项目规则](AGENTS.md)和本机工作区的 `../AGENTS.md`、`../docs/isolated-testing.md` 适用。在本目录使用 `python3 -B -X utf8 build.py --out-dir <独立候选目录>`。从候选包完成检查后再更新根目录同名包、核对哈希。素材、安装包和隔离证据留在本机。
+- [项目规则](AGENTS.md)和本机工作区的 `../AGENTS.md`、`../docs/isolated-testing.md` 适用。在本目录使用 `python3 -B -X utf8 build.py --out-dir <独立候选目录>`。从候选包完成检查后再更新根目录同名包、核对哈希。原始素材、安装包和隔离证据不纳入 Git。玩家从独立仓库的 Releases 下载原样 ZIP。
 - [跟随记录恢复](src/care.gml)只在当前记录不可用且有有效 v1 备份时执行。由 SiRanLib 的 RestoreRecord 提升备份并重读，随后由游戏的正常存档落盘。两份无效或版本不兼容时，使用信物会显示本地化警告。禁止通过空白记录覆盖原进度。[回归测试](tests/backup.gml)需要重新启动一次。
 - 旧角色的物品键 `TrailCompanion@bell`、NPC 键 `TrailCompanion@partner`、脚本号 64530、函数前缀 `TrailCompanion` 和角色记录 `following` v1 沿用原值。原生送礼会更新 NPC 好感度和当日记录。专精跟随 `following.mastery` 保存，旧记录缺少该字段时为 0。已有记录缺少 `met` 视作已见面。
 - 信物的普通工作台配方只在 [content.json](src/content.json) 维护。材料均为原生物品，JEI 直接读取原生表。修改后验证工作台制作、旧配方不再成立、材料不足、扣除数量、已有信物读档和 JEI 的正反查询。

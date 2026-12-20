@@ -1,6 +1,8 @@
 # Ptilopsis: Among the Clouds
 
-[简体中文](../README.md) · **English** · [Release notes](RELEASE-NOTES.md) · [Credits](CREDITS.md)
+[简体中文](../README.md) · **English** · [Download the mod](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) · [Release notes](RELEASE-NOTES.md) · [Credits](CREDITS.md)
+
+This mod is inspired by Ptilopsis’s *Among the Clouds* outfit in *Arknights*.
 
 Ptilopsis travels with you through caves, aboard ships and across islands. She can attack nearby enemies with her zither. When you drop to half health, she stops attacking to heal you.
 
@@ -8,7 +10,7 @@ Ptilopsis travels with you through caves, aboard ships and across islands. She c
 
 ## Installation and first summon
 
-1. Close Tinkerlands and put `Ptilopsis_Among_the_Clouds_1.0.0.zip` in the game's `mods` folder. Keep the original ZIP intact. Repacking can break voice playback.
+1. Close Tinkerlands, download `Ptilopsis_Among_the_Clouds_1.0.0.zip` from [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) and put it in the game's `mods` folder. Keep the ZIP intact. Repacking can break voice playback.
 2. Craft **Ptilopsis's Token** at a **Working Table**. With JEI installed, search for `Ptilopsis` to view the recipe.
 3. Put the book on your hotbar, select it and use it once. Ptilopsis follows you even when you switch to a weapon. She needs no housing. Use the same book again to dismiss her. The token stays in your inventory.
 
@@ -81,4 +83,4 @@ Your character keeps the following state, tactics, introduction, mastery rank an
 
 If the latest companion record is missing or damaged, the mod automatically recovers the previous valid record of the same format when loading the character. Progress returns to that point. The next normal game save writes the restored state to disk. If both records are unreadable or the format is incompatible, the token displays a warning and leaves the records untouched. Keep a copy of your character file before checking your backups or switching to a compatible mod version. The internal backup lives in the same character file and cannot recover the entire file if it is lost.
 
-An unofficial fan mod inspired by Ptilopsis and her Among the Clouds outfit from Arknights. [Credits](CREDITS.md) · [Build from source](BUILD.md)
+[Build from source](BUILD.md)

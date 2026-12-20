@@ -1,6 +1,8 @@
 # 白面鸮·抚云间
 
-**简体中文** · [English](docs/README.en.md) · [更新说明](docs/RELEASE-NOTES.md) · [素材与署名](docs/CREDITS.md)
+**简体中文** · [English](docs/README.en.md) · [下载模组](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) · [更新说明](docs/RELEASE-NOTES.md) · [素材与署名](docs/CREDITS.md)
+
+本模组的灵感来自《明日方舟》中白面鸮的「抚云间」时装。
 
 白面鸮会陪你下洞穴、乘船和探岛。平时她会抚琴协战，当你的生命降到一半时，她会停下攻击，为你恢复生命和魔力。
 
@@ -8,7 +10,7 @@
 
 ## 安装与第一次召唤
 
-1. 退出游戏，把 `Ptilopsis_Among_the_Clouds_1.0.0.zip` 原样放入游戏安装目录下的 `mods` 文件夹。保留 ZIP 的原始打包方式，解压后重新压缩会影响配音读取。
+1. 退出游戏，从 [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) 下载 `Ptilopsis_Among_the_Clouds_1.0.0.zip`，原样放入游戏安装目录下的 `mods` 文件夹。解压后重新压缩会影响配音读取。
 2. 在**普通工作台**制作「白面鸮的信物」。安装了 JEI 时，在普通模式搜索「白面鸮」即可查看配方。
 3. 把信物放进快捷栏，选中并使用一次。白面鸮不占居民住房，换回武器后仍会跟随。再次使用同一本信物让她离队，信物不会消耗。
 
@@ -81,4 +83,4 @@
 
 如果最新的同伴记录缺失或损坏，模组会在读档时自动恢复上一份可用的同版本记录，进度以该记录为准。恢复结果随下次正常游戏存档写入。如果两份记录都无法读取，或版本不兼容，信物会提示原因并保留原记录。此时请先保留角色文件，再检查角色备份或使用与记录版本相符的模组。模组内备份与当前记录在同一个角色文件中，不能恢复整个丢失的角色文件。
 
-本项目是基于《明日方舟》白面鸮「抚云间」的非官方同人模组。[素材与署名](docs/CREDITS.md) · [源码构建](docs/BUILD.md)
+[源码构建](docs/BUILD.md)
