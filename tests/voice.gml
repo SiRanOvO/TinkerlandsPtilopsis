@@ -32,11 +32,36 @@ function TV_Playing(_label,_length) {
     var _pos=audio_sound_get_track_position(_channel);
     var _gain=audio_sound_get_gain(_channel);
     show_debug_message("PLAYBACK "+_label+" "+string([_pos,_gain,audio_sound_length(_channel)]));
+    if (global.TV.reload && _length>1)
+        global.TV.track={id:_channel,length:_length,label:_label,pos:_pos};
     return TV_Check(_pos>0 && _pos<_length && abs(audio_sound_length(_channel)-_length)<.025 &&
         abs(_gain-.72)<.01,_label+" correct recording, advancing at 72 percent");
 }
+function TV_Finish(_q,_s) {
+    var _track=_q.track;
+    if (audio_is_playing(_track.id)) {
+        var _pos=audio_sound_get_track_position(_track.id);
+        if (_s.channel!=_track.id || _pos+.05<_track.pos) TV_Check(false,"line interrupted or restarted: "+_track.label);
+        _track.pos=max(_track.pos,_pos);
+        return;
+    }
+    show_debug_message("LAST_POSITION "+_track.label+" "+string([_track.pos,_track.length]));
+    TV_Check(_track.pos>_track.length-.15,_track.label+" reached the end without interruption");
+    _q.track=undefined;
+    _q.ended=get_timer();
+}
+function TV_Tactics(_t) {
+    var _at=_t<514?490:(_t<565?520:600);
+    if (_t<_at-4 || _t>_at+12) return;
+    variable_global_set("__MOUSE_WINDOW_X__",_at==520?432:522);
+    variable_global_set("__MOUSE_WINDOW_Y__",275);
+    variable_global_set("__K_MENU_LEFT_CLICK_PRESSED",_t==_at);
+    variable_global_set("__K_MENU_LEFT_CLICK",_t>=_at && _t<_at+4);
+    variable_global_set("__K_MENU_LEFT_CLICK_RELEASED",_t==_at+4);
+}
+OnModDraw(function(){TV_Tactics(global.TV.tick);});
 OnModLoad(function(){
-    global.TV={frame:0,tick:0,shot:"",reload:file_exists("@QA_GAME@second-run")};
+    global.TV={frame:0,tick:0,shot:"",track:undefined,ended:0,reload:file_exists("@QA_GAME@second-run")};
 });
 OnModUpdate(function(){
     var _q=global.TV;
@@ -69,8 +94,15 @@ OnModUpdate(function(){
             }
         }
         if (!_q.reload) {
-            if (_f==125) TV_Click(_m,"row",0,.72);
-            if (_f==132 && !TV_Playing("slider preview",4.287)) return;
+            if (_f==122) TV_Click(_m,"row",0,.58);
+            if (_f==128) {
+                _q.preview=_s.channel;
+                _q.pos=audio_sound_get_track_position(_s.channel);
+                TV_Click(_m,"row",0,.72);
+            }
+            if (_f==134 && (!TV_Playing("slider preview",4.287) ||
+                !TV_Check(_q.preview==_s.channel && audio_sound_get_track_position(_s.channel)>_q.pos,
+                    "nonzero volume change continues the same recording"))) return;
             if (_f==137) TV_Click(_m,"row",0,0);
             if (_f==142 && !TV_Check(_m.values[0]==0 && _s.channel==-1,"setting zero cancels playback")) return;
             if (_f==146) TV_Click(_m,"row",0,.72);
@@ -94,11 +126,15 @@ OnModUpdate(function(){
     }
     var _p=MY_PLAYER;
     if (!instance_exists(_p) || !MINIMAP.initialized || _p.netRegion!=WORLD.currentRegion) return;
+    if (!is_undefined(_q.track)) TV_Finish(_q,_s);
+    if ((_q.tick==320 || _q.tick==410) && (!is_undefined(_q.track) || get_timer()<_q.ended+1050000)) return;
+    if ((_q.tick==514 || _q.tick==625) && !is_undefined(_q.track)) return;
     _q.tick++;
     var _t=_q.tick;
     _p.inputAllowed=true;
     if (_t==60) {
         var _bag=variable_global_get("__INVENTORY");
+        TV_Fn("npc_set_amity")(_s.index,0);
         Container.Clear(_bag);
         TV_Fn("container_item_add_position")(0,0,"TrailCompanion@bell",_bag,1);
         _p.x=1480;_p.y=1752;_p.phyX=_p.x;_p.phyY=_p.y;
@@ -139,7 +175,29 @@ OnModUpdate(function(){
             "owner reply follows the introduction with chat disabled")) return;
         _q.shot="second-conversation";
     }
-    if (_t==385) {show_debug_message("QOLPROBE_DONE");game_end();}
+    if (_t==385 || _t==386) variable_global_set("__K_CANCEL_PRESSED",_t==385);
+    if (_t==432) _s.actor.interact(_p);
+    if (_t==466) {
+        if (!TV_Playing("deep sleep",13.96)) return;
+        var _d=instance_find(asset_get_index("objGUINPCController"),0);
+        if (!TV_Check(instance_exists(_d) && string_pos("深度睡眠",_d.text)>0,"sleep line during the third conversation")) return;
+        _q.sleepChannel=_s.channel;
+    }
+    TV_Tactics(_t);
+    if (_t==514) {
+        var _d=instance_find(asset_get_index("objGUINPCController"),0);
+        if (!TV_Check(_s.channel==_q.sleepChannel && audio_is_playing(_q.sleepChannel) &&
+            instance_exists(_d) && string_pos("治疗模式",_d.text)>0,"tactic changes while sleep line keeps playing"))return;
+    }
+    if (_t==534) {
+        if (!TV_Check(!_s.quiet && get_timer()-_q.ended<900000 &&
+            (_s.channel==-1 || !audio_is_playing(_s.channel)),"return to guard in the one-second gap stays silent"))return;
+    }
+    if (_t==594 && !TV_Check(_s.channel==-1 || !audio_is_playing(_s.channel),"no stale voice queued"))return;
+    if (_t==620 && !TV_Playing("heal only",2.431))return;
+    if (_t==626) {
+        show_debug_message("QOLPROBE_DONE");game_end();
+    }
 });
 OnModDrawGUIEnd(function(){
     var _q=global.TV;

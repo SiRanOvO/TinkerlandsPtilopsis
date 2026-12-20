@@ -35,6 +35,7 @@ function TrailCompanion_LoadVoice(_s,_key) {
 function TrailCompanion_StopVoice(_s) {
     if (_s.channel!=-1 && audio_is_playing(_s.channel)) audio_stop_sound(_s.channel);
     _s.channel=-1;
+    _s.speaking=false;
 }
 
 function TrailCompanion_ReleaseVoice(_s) {
@@ -47,19 +48,35 @@ function TrailCompanion_ReleaseVoice(_s) {
     }
     _s.voiceBank={};
     _s.voiceAt=0;
+    _s.releasePending=false;
+}
+
+function TrailCompanion_VoiceGain(_s) {
+    return variable_global_get("__USER_OPTIONS").volumeSFX*_s.volume/100;
+}
+
+function TrailCompanion_LineBusy(_s) {
+    return _s.speaking && (get_timer()<_s.voiceAt || audio_is_playing(_s.channel));
 }
 
 function TrailCompanion_Voice(_s,_key,_manual=false) {
     if (!audio_system_is_available()) return;
-    if (_manual) TrailCompanion_StopVoice(_s);
+    // A new interaction may replace a short cue. Never replace a recording
+    // or queue a response that would play after its context has gone.
+    if (_s.speaking) {
+        if (TrailCompanion_LineBusy(_s)) return;
+    } else if (_manual) TrailCompanion_StopVoice(_s);
     else if (get_timer()<_s.voiceAt || (_s.channel!=-1 && audio_is_playing(_s.channel))) return;
-    var _gain=variable_global_get("__USER_OPTIONS").volumeSFX*_s.volume/100;
+    var _gain=TrailCompanion_VoiceGain(_s);
     if (_gain<=0) return;
     var _clip=variable_struct_get(_s.voiceBank,_key);
     var _sound=is_undefined(_clip) ? TrailCompanion_LoadVoice(_s,_key) : _clip[0];
     if (_sound==-1) return;
     _s.channel=audio_play_sound(_sound,1,false,_gain);
-    _s.voiceAt=get_timer()+1000000;
+    _s.speaking=_s.channel!=-1 && variable_struct_get(_s.voiceTable,_key)[3];
+    // Give every recorded line its full duration and one second of silence.
+    var _seconds=_s.speaking ? audio_sound_length(_s.channel) : 0;
+    _s.voiceAt=get_timer()+ceil((_seconds+1)*1000000);
 }
 
 function TrailCompanion_TalkVoice(_s,_topic) {

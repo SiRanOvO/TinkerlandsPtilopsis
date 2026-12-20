@@ -109,9 +109,9 @@ def clips(directory):
             pcm = recording.readframes(frames)
             if not frames or len(pcm) != 2 * frames:
                 raise ValueError(f'{path.name} is empty or truncated')
-            yield key, recording.getframerate(), pcm
+            yield key, recording.getframerate(), pcm, True
     for key, pcm in zip(('hum','ack','doze','zither'), render(), strict=True):
-        yield key, RATE, pcm
+        yield key, RATE, pcm, False
 
 
 if __name__ == '__main__':

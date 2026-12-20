@@ -103,6 +103,17 @@ function TCP_Measure(_q,_p,_name) {
         if (_edge==74) {
             var _want=1-((_t div 82) mod 2);
             if (!TCP_Require(TCP_Count()==_want,"cycle "+string(_t)+" actor count")) return;
+            if (_q.audio) {
+                var _channel=global.TrailCompanion.channel;
+                if (_want && _channel!=-1 && _channel!=_q.playing && audio_is_playing(_channel)) {
+                    _q.playing=_channel;
+                    _q.greetings++;
+                }
+                if (!_want && _q.playing!=-1 && audio_is_playing(_q.playing)) {
+                    if (!TCP_Require(_channel==_q.playing,"dismissal replaced a playing line")) return;
+                    _q.carried++;
+                }
+            }
             _q.edges++;
         }
     }
@@ -112,6 +123,10 @@ function TCP_End(_q,_p,_name) {
     var _actors=TCP_Count(), _hp=TCP_Total(_q);
     var _expected=_q.present && array_get_index(["call","idle","walk","one","blocked","crowd","care"],_name)>=0;
     if (!TCP_Require(_actors==(_expected ? 1 : 0),"actor count in "+_name+" got "+string(_actors))) return;
+    if (_q.present && _q.audio && _name=="idle") {
+        var _channel=global.TrailCompanion.channel;
+        if (!TCP_Require(_channel!=-1 && audio_is_playing(_channel),"introduction playback during idle")) return;
+    }
     if (!TCP_Require(!variable_global_get("__PAUSE_ENTITIES") && !_p.isDead && _hp>=0,"uninterrupted "+_name)) return;
     if (_name=="walk" && !TCP_Require(_q.moved>490,"incomplete walk "+string(_q.moved))) return;
     if (_name=="blocked" && !TCP_Require(_hp==_q.hp,"wall was bypassed")) return;
@@ -127,6 +142,14 @@ function TCP_End(_q,_p,_name) {
     _q.phase++;
     if (_q.phase==array_length(_q.plan)) {
         if (_q.present && !TCP_Require(_q.edges==_q.cycles*2 && TCP_Fn("container_count_item")(variable_global_get("__INVENTORY"),"TrailCompanion@bell")==1,"stable call/dismiss lifecycle")) return;
+        if (_q.present && _q.audio) {
+            if (!TCP_Require(_q.greetings>0 && _q.carried>0,"no full-length greeting across a dismissal")) return;
+            var _s=global.TrailCompanion;
+            if (!TCP_Require(_s.channel==-1 && array_length(variable_struct_get_names(_s.voiceBank))==0,
+                "voice or its cached audio survived the final rest")) return;
+            show_debug_message("QOLPROBE_PASS "+string(_q.greetings)+" distinct greetings, still playing after "+string(_q.carried)+" dismissals");
+            show_debug_message("QOLPROBE_PASS no channel or cached clips after the last line");
+        }
         show_debug_message("QOLPROBE_PASS complete performance replay");
         show_debug_message("QOLPROBE_DONE");
         game_end();
@@ -140,7 +163,8 @@ OnModLoad(function() {
     repeat (_cycles) array_push(_plan,["cycle",164,0]);
     array_push(_plan,["rest",360,60]);
     global.TCP={frame:0,tick:-1,phase:0,entered:0,last:0,rows:[],times:array_create(9,0),plan:_plan,
-        present:false,foes:[],edges:0,cycles:_cycles,ritual:false};
+        present:false,foes:[],edges:0,cycles:_cycles,ritual:false,
+        audio:environment_get_variable("TC_PERF_AUDIO")=="1",playing:-1,greetings:0,carried:0};
 });
 
 OnModUpdate(function() {

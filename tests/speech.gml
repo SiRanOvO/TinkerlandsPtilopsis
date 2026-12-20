@@ -40,7 +40,15 @@ function TS_Ring(_press) {
     variable_global_set("__K_USE_ITEM",_press);
     variable_global_set("__K_USE_ITEM_RELEASED",!_press);
 }
-OnModLoad(function(){global.TS={frame:0,tick:0,shot:"",hits:0,messages:[],latest:undefined};});
+function TS_Playing(_label,_length) {
+    var _channel=global.TrailCompanion.channel;
+    if (!TS_Check(_channel!=-1 && audio_is_playing(_channel),_label+" live sound instance")) return false;
+    var _pos=audio_sound_get_track_position(_channel), _actual=audio_sound_length(_channel);
+    show_debug_message("PLAYBACK "+_label+" "+string([_pos,_actual]));
+    global.TS.recording={id:_channel,label:_label,length:_length,pos:_pos};
+    return TS_Check(_pos>0 && _pos<_length && abs(_actual-_length)<.025,_label+" correct recording and playhead");
+}
+OnModLoad(function(){global.TS={frame:0,tick:0,shot:"",hits:0,messages:[],latest:undefined,recording:undefined,finished:0};});
 OnModUpdate(function(){
     var _q=global.TS; _q.frame++;
     if (_q.frame==24) {
@@ -50,13 +58,28 @@ OnModUpdate(function(){
     }
     var _p=MY_PLAYER;
     if (!instance_exists(_p) || !MINIMAP.initialized || _p.netRegion!=WORLD.currentRegion) return;
+    var _playing=_q.recording;
+    if (!is_undefined(_playing)) {
+        if (audio_is_playing(_playing.id)) {
+            if (_playing.id!=global.TrailCompanion.channel){TS_Check(false,"overlapping voice");return;}
+            _playing.pos=max(_playing.pos,audio_sound_get_track_position(_playing.id));
+        } else {
+            show_debug_message("LAST_POSITION "+_playing.label+" "+string([_playing.pos,_playing.length]));
+            if (!TS_Check(_playing.pos>_playing.length-.15,_playing.label+" reaches the end"))return;
+            _q.recording=undefined;
+            _q.finished++;
+        }
+    }
     _q.tick++;
-    var _t=_q.tick;
+    // Give the complete 10.9-second introduction time to finish before combat.
+    if (_q.tick>205 && _q.tick<=525) return;
+    var _t=_q.tick<=205 ? _q.tick : _q.tick-320;
     if (_t<50) return;
     TS_Record(_q);
     _p.inputAllowed=true;
     _p.canBeDamaged=false;
     if (_t==50) {
+        if (!TS_Check(audio_system_is_available() && global.TrailCompanion.channel==-1,"audio enabled, no voice before summon")) return;
         TS_Fn("npc_set_amity")(global.TrailCompanion.index,60);
         var _bag=variable_global_get("__INVENTORY");
         Container.Clear(_bag);
@@ -67,6 +90,7 @@ OnModUpdate(function(){
         _t==1320 || _t==1321) TS_Ring(_t==110 || _t==1010 || _t==1105 || _t==1200 || _t==1320);
     if (_t==205) {
         if (!TS_Check(TS_Chat("白面鸮：")==1 && TS_Chat("数据维护员")==1,"one greeting after using the manual")) return;
+        if (!TS_Playing("onboarding after the arrival effect",10.936)) return;
         _q.shot="summon";
     }
     if (_t==255) {
@@ -88,17 +112,29 @@ OnModUpdate(function(){
         }
     }
     if (_t>=548 && _t<=990) method(_p,asset_get_index("entity_regen_stop_all"))();
-    if (_t==580) _q.shot="first-aid";
+    if (_t==580) {
+        if (!TS_Playing("treatment",2.365)) return;
+        _q.shot="first-aid";
+    }
     if (_t==981) {
         if (!TS_Check(_p.hp==28 && _p.mp==6 && TS_Chat("医疗进程开始")==1 && TS_Chat("白面鸮：")==3,
             "one treatment line across all twelve notes")) return;
         _p.hp=_p.hpMax; _p.mp=_p.mpMax;
+        // Select a normal greeting for this voice check, without an aside roll.
+        TS_Fn("npc_set_amity")(global.TrailCompanion.index,0);
     }
     if (_t==1044) _q.shot="departure";
     if (_t==1090 && !TS_Check(TS_Count("系统进入睡眠模式")==1 && TS_Chat("白面鸮：")==3 && !instance_exists(global.TrailCompanion.actor),
         "dismissal message and no actor")) return;
-    if (_t==1175 && !TS_Check((TS_Count("术思染")==1 || TS_Aside()==1) && TS_Count("数据维护员")==1,"return greeting varies")) return;
+    if (_t==1175) {
+        if (!TS_Check(TS_Count("术思染")==1 && TS_Count("数据维护员")==1,"return greeting without repeated introduction")) return;
+        if (!TS_Playing("return greeting",8.415)) return;
+        _q.previous=global.TrailCompanion.channel;
+        TS_Fn("npc_set_amity")(global.TrailCompanion.index,60);
+    }
     if (_t==1285) {
+        if (!TS_Check(audio_is_playing(_q.previous) && global.TrailCompanion.channel==_q.previous,
+            "dismissing preserves the return greeting")) return;
         if (!TS_Check(!instance_exists(global.TrailCompanion.actor) && TS_Count("白面鸮：")==5,
             "a second quick dismissal does not flood the chat")) return;
         TS_Fn("change_language")(0);
@@ -121,6 +157,7 @@ OnModUpdate(function(){
         _q.toad.canMove=false;_q.toad.aiUpdateEnabled=false;
     }
     if (_t==3020) {
+        if (!TS_Playing("arts activation",2.565)) return;
         if (!TS_Check(TS_Chat("法术单元启动")==1 && TS_Count("白面鸮：")==6 && TS_Chat("白面鸮：")<=3 && TS_Chat("Ptilopsis: ")==0,
             "Traditional Chinese uses a new Simplified Chinese combat line")) return;
         _q.shot="traditional";
@@ -132,6 +169,7 @@ OnModUpdate(function(){
         _q.shot="idle";
     }
     if (_t==5700) {
+        if (!TS_Check(_q.finished==4,"all four automatic recordings finished"))return;
         if (!TS_Check(array_length(_q.messages)==_q.before,"no idle repeat while stationary")) return;
         show_debug_message("QOLPROBE_DONE");game_end();
     }

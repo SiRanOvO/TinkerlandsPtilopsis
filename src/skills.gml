@@ -34,21 +34,34 @@ function TrailCompanion_RecoveryText(_s,_skill) {
     return string_replace(_line,"{mp}",_mp);
 }
 
-function TrailCompanion_StudyFrame() {
-    var _z=min(GUI_SCALE,display_get_gui_height()/224,display_get_gui_width()/640);
-    var _x=round(display_get_gui_width()/2-118*_z), _y=round(display_get_gui_height()/2-88*_z);
-    return {x:_x,y:_y,z:_z,back:[_x+173*_z,_y+149*_z,72*_z,17*_z]};
+function TrailCompanion_StudyFrame(_s) {
+    if (!is_undefined(_s.study)) return _s.study;
+    var _z=min(_s.dialogueScale,_s.centerY/112,_s.centerX/320);
+    var _x=round(_s.centerX-118*_z), _y=round(_s.centerY-88*_z);
+    var _rows=[], _w=_s.words;
+    for (var _i=0;_i<2;_i++) {
+        var _skill=_s.treatments[_i==0?0:1+_s.mastery];
+        var _text=TrailCompanion_RecoveryText(_s,_skill);
+        var _size=TrailCompanion_FitLine(_s,_text,_z,174*_z);
+        var _status=_i==1 && _s.level==0 ? _w.unlockAt : _w.cooldown+string(_skill.cooldown)+_w.seconds;
+        array_push(_rows,{text:_text,size:_size,status:_status});
+    }
+    _s.study={x:_x,y:_y,z:_z,back:[_x+173*_z,_y+149*_z,72*_z,17*_z],
+        preview:[_x+13*_z,_y+100*_z,232*_z,45*_z],rows:_rows,
+        keys:["__K_MENU_LEFT_CLICK_PRESSED","__K_MENU_LEFT_CLICK","__K_MENU_LEFT_CLICK_RELEASED",
+            "__K_CANCEL_PRESSED","__K_INVENTORY_PICKUP_ITEM_PRESSED","__K_INVENTORY_PICKUP_ITEM_RELEASED"]};
+    return _s.study;
 }
 
 // Closing the book consumes the whole gesture, including the release.
 // The native dialogue becomes visible on the first following clean frame.
 function TrailCompanion_StudyInput(_s,_d) {
-    var _f=TrailCompanion_StudyFrame();
+    var _f=TrailCompanion_StudyFrame(_s);
     var _mx=variable_global_get("__MOUSE_WINDOW_X__"), _my=variable_global_get("__MOUSE_WINDOW_Y__");
     var _press=variable_global_get("__K_MENU_LEFT_CLICK_PRESSED"), _held=variable_global_get("__K_MENU_LEFT_CLICK");
     var _up=variable_global_get("__K_MENU_LEFT_CLICK_RELEASED"), _cancel=variable_global_get("__K_CANCEL_PRESSED");
     _s.hover=TrailCompanion_Hit(_mx,_my,_f.back) ? 2 : -1;
-    if (TrailCompanion_Hit(_mx,_my,[_f.x+13*_f.z,_f.y+100*_f.z,232*_f.z,45*_f.z])) _s.hover=1;
+    if (TrailCompanion_Hit(_mx,_my,_f.preview)) _s.hover=1;
     if (_s.returningToTalk && !_press && !_up && !_held && !_cancel) {
         _s.bookOpen=false;
         _s.returningToTalk=false;
@@ -60,15 +73,15 @@ function TrailCompanion_StudyInput(_s,_d) {
     if (_press) _s.pressed=_s.hover;
     if (_cancel || (_up && _s.pressed==2 && _s.hover==2)) _s.returningToTalk=true;
     if (_up) _s.pressed=-1;
-    TrailCompanion_ClearActions(["__K_MENU_LEFT_CLICK_PRESSED","__K_MENU_LEFT_CLICK","__K_MENU_LEFT_CLICK_RELEASED",
-        "__K_CANCEL_PRESSED","__K_INVENTORY_PICKUP_ITEM_PRESSED","__K_INVENTORY_PICKUP_ITEM_RELEASED"]);
+    if (_press || _held || _up || _cancel || variable_global_get("__K_INVENTORY_PICKUP_ITEM_PRESSED")
+        || variable_global_get("__K_INVENTORY_PICKUP_ITEM_RELEASED")) TrailCompanion_ClearActions(_f.keys);
 }
 
 // These are the two healing skills. Mastery improves Enkephalin in place.
 function TrailCompanion_StudyRow(_s,_f,_advanced) {
     var _z=_f.z, _x=_f.x+13*_z, _y=_f.y+(_advanced ? 100 : 51)*_z;
     var _w=_s.words, _current=(_advanced==(_s.level>0));
-    var _skill=_s.treatments[_advanced ? 1+_s.mastery : 0];
+    var _row=_f.rows[_advanced?1:0];
     var _name=_advanced ? _w.enkephalin : _w.basic;
     draw_sprite_stretched(_s.card,0,_x,_y,232*_z,45*_z);
     var _hot=_advanced && _s.hover==1 && _s.mastery<3;
@@ -84,12 +97,9 @@ function TrailCompanion_StudyRow(_s,_f,_advanced) {
     GUI.DrawText(_x+29*_z,_iy,_name,4,_current?_s.gold:c_white,1,1.08*_z);
     if (_current) draw_sprite_ext(_s.check,0,_x+87*_z,_iy,_z,_z,0,c_white,1);
     var _left=_current ? TrailCompanion_SecondsLeft(_s) : 0;
-    var _status=(_left>0?_w.remaining+string(_left):_w.cooldown+string(_skill.cooldown))+_w.seconds;
-    if (_advanced && !_current) _status=_w.unlockAt;
+    var _status=_left>0 ? _w.remaining+string(_left)+_w.seconds : _row.status;
     GUI.DrawText(_x+181*_z,_iy,_status,6,_s.ice,1,.94*_z);
-    var _line=TrailCompanion_RecoveryText(_s,_skill);
-    var _size=TrailCompanion_FitLine(_s,_line,_z,174*_z);
-    GUI.DrawText(_x+10*_z,_y+31*_z,_line,4,_s.ice,1,_size);
+    GUI.DrawText(_x+10*_z,_y+31*_z,_row.text,4,_s.ice,1,_row.size);
     if (_advanced) {
         var _scale=_z/1.5, _filter=gpu_get_texfilter();
         gpu_set_texfilter(_scale!=1);
@@ -100,7 +110,7 @@ function TrailCompanion_StudyRow(_s,_f,_advanced) {
 }
 
 function TrailCompanion_DrawStudy(_s) {
-    var _f=TrailCompanion_StudyFrame(), _z=_f.z, _x=_f.x, _y=_f.y, _w=_s.words;
+    var _f=TrailCompanion_StudyFrame(_s), _z=_f.z, _x=_f.x, _y=_f.y, _w=_s.words;
     draw_sprite_stretched(_s.titleBar,0,_x+8*_z,_y+7*_z,242*_z,43*_z);
     draw_sprite_stretched(_s.frame,0,_x,_y+40*_z,258*_z,136*_z);
     draw_sprite_stretched(_s.art.portrait,0,_x+8*_z,_y,43*_z,43*_z);

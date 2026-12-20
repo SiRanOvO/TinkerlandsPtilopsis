@@ -28,7 +28,10 @@ function TrailCompanion_WriteVolume(_value) {
     ini_write_real("companion","volume",_value);
     ini_close();
     _s.volume=_value;
-    TrailCompanion_Voice(_s,"hello",true);
+    if (_value==0) TrailCompanion_ReleaseVoice(_s);
+    else if (_s.channel!=-1 && audio_is_playing(_s.channel))
+        audio_sound_gain(_s.channel,TrailCompanion_VoiceGain(_s),0);
+    else TrailCompanion_Voice(_s,"hello",true);
 }
 
 function TrailCompanion_WriteChat(_value) {

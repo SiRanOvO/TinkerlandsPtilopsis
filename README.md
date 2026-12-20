@@ -8,12 +8,12 @@
 
 退出游戏，将 [Ptilopsis_Among_the_Clouds_1.0.0.zip](Ptilopsis_Among_the_Clouds_1.0.0.zip) 原样放入游戏安装目录的 `mods` 文件夹。如果用过早期试玩包，先移出旧的 `TrailCompanion` 或 `Ptilopsis_Among_the_Clouds`，同一时间只加载一个。
 
-1. 在普通工作台用 **2 个铜锭和 1 根绳** 制作「白面鸮的信物」（Ptilopsis's Token）。
+1. 在**普通工作台**制作「白面鸮的信物」（Ptilopsis's Token）。需要一摞书 ×1、矿丝 ×4、金锭 ×2、符文碎片 ×3、生力药水 ×3、魔能药水 ×3。使用个人汉化时，两种药水分别叫「治疗药水」和「魔力药水」。
 2. 把书放到快捷栏，选中并使用一次。白面鸮不占居民住房，换回武器后仍会跟随。再次使用信物让她离队，信物会保留。
 3. 走近白面鸮，使用原版 NPC 交互键。选择「并肩作战」让她攻击附近视线内的敌人，或选择「专心治疗」让她停火。两种战术都会自动治疗。战术和跟随状态随角色保存。
 4. 点「技能」查看急救和脑啡肽。勾号标出当前技能，脑啡肽右侧的三角图标表示专精等级。悬停脑啡肽可查看下一阶材料。点「返回」或按 Esc 回到原对话。
 
-旧试玩角色可沿用信物、跟随和战术。从未送过礼物的角色从急救开始，按实际好感度解锁脑啡肽。
+一摞书可以向木匠或图书管理员购买，矿丝来自迷你蜘蛛，符文碎片可从宝箱怪取得。旧试玩角色可沿用已有信物、跟随和战术，无需重新制作。治疗技能按实际好感度确定。
 
 ## 送礼与图鉴
 
@@ -63,15 +63,19 @@
 
 **好感度达到 60% 后**，普通当面闲聊、聊天栏里的重新召唤问候和安静待机发言各有 10% 的机会触发一段彩蛋。四段彩蛋对所有账号开放，两个渠道共享上一次抽到的内容，连续两次抽中会换一段。首次报到、场景对白、战斗、治疗和送礼不会被彩蛋替换。
 
-中英文对白选自玩家提供的[白面鸮语音记录](https://prts.wiki/w/白面鸮/语音记录)截图，长句按对话框宽度换行或截取完整语句。少量问候保留作者账号称呼。四段彩蛋为模组原创。短音和琴曲为独立合成，包内没有原作配音。
+中英文对白选自玩家提供的[白面鸮语音记录](https://prts.wiki/w/白面鸮/语音记录)截图，长句按对话框宽度换行或截取完整语句。四段彩蛋为模组原创。
+
+包内收录了玩家提供的七段日语配音，分别用于报到、助理问候、深度睡眠、重新召唤问候、医疗进程开始、治疗模式和法术单元启动。个人称呼只替换文字，录音保留原称呼。其他对话沿用短音，琴曲为独立合成。
+
+**每句录音播完后再留 1 秒**。其间交谈、切换战术或让白面鸮离队会立即生效，当前台词继续播完，新语音和提示音跳过，之后不补播。调整音量会直接改变当前声音，调到 0 立即静音。
 
 模组可以独立运行。安装 SiRan’s QoL 后，在**主菜单 → 模组设置 → 白面鸮**中可调「对话音量」（默认 45，0 为静音）和「聊天栏对白」（默认开）。音量滑杆需要 QoL 1.6.0 或更新版本。两项偏好保存在本机 `Ptilopsis.ini`。两种中文设置均显示简体中文，其他语言显示英文。
 
 ## 本地开发
 
-在本目录运行 `python3 -B -X utf8 build.py`。构建需要 Windows PowerShell、System.Drawing 和本地素材。保留 `assets/` 下的 `standing.jpg`、`playing.jpg`、`illustration.png` 以及 `mastery-0.png` 至 `mastery-3.png`。玩家只需安装 ZIP。发布前统一使用 1.0.0，开发进度由本地 Git 管理。素材和游戏截图不提交。
+在本目录运行 `python3 -B -X utf8 build.py`。构建需要 Windows PowerShell、System.Drawing 和本地素材。保留 `assets/` 下的 `standing.jpg`、`playing.jpg`、`illustration.png`、`first-aid.png`、`enkephalin.png`、`mastery-0.png` 至 `mastery-3.png`，以及 `assets/voice/` 中的七段 WAV。玩家只需安装原样 ZIP，重新压缩会改变配音读取位置。首次发布前统一使用 1.0.0，开发进度由本地 Git 管理。素材和游戏截图不提交。
 
-- [构建](build.py) · [角色与头像](assets/TrailTextures.cs) · [短音与琴曲](assets/voice.py) · [法阵](assets/Seal.cs)
+- [构建](build.py) · [角色与头像](assets/TrailTextures.cs) · [音频素材](assets/voice.py) · [配音播放](src/voice.gml) · [法阵](assets/Seal.cs)
 - [角色注册](src/main.gml) · [礼物与图鉴](src/bond.gml) · [技能](src/care.gml) · [跟随](src/travel.gml) · [战斗](src/combat.gml)
 - [对白](src/dialogue.json) · [对话框](src/dialogue.gml) · [技能页](src/skills.gml) · [聊天栏](src/speech.gml) · [设置](src/settings.gml)
-- [项目交接](HANDOFF.md) · [实机验证](verification/amity/README.md) · [SiRanLib](../SiRanLib/README.md)
+- [项目交接](HANDOFF.md) · [实机验证](verification/ui-performance-27515571/README.md) · [SiRanLib](../SiRanLib/README.md)

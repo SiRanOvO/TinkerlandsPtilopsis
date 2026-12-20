@@ -45,33 +45,34 @@ function TrailCompanion_Topic(_s) {
 // Keep the stock gift widget and its callback on the far right.
 function TrailCompanion_Actions(_s) {
     var _z=GUI_SCALE, _x=display_get_gui_width()/2, _y=display_get_gui_height()/2;
+    // All measured strings belong to this conversation, language, mastery
+    // and GUI geometry. Rebuild on their next use, never on every draw.
+    _s.centerX=_x; _s.centerY=_y; _s.dialogueScale=_z;
+    _s.study=undefined; _s.materials=undefined;
     var _cn=TrailCompanion_Chinese();
-    var _right=_x+142.5*_z, _top=_y-1.5*_z;
-    var _layout=[], _cost=TrailCompanion_Offering(_s);
-    if (!is_undefined(_cost)) {
-        var _w=(_cn?56.5:61)*_z;
-        _layout[2]=[round(_right-_w),round(_top),round(_w),round(12*_z)];
-        _right-=_w+3*_z;
-    } else {
-        _layout[2]=undefined;
-        if (!_s.full) _right-=(_cn?42.5:40)*_z;
-    }
-    var _widths=_cn ? [56.5,56.5,0,39.5] : [54,60,0,47];
-    var _indices=[3,1,0];
-    for (var _i=0;_i<3;_i++) {
+    var _right=_x+142.5*_z, _top=round(_y-1.5*_z), _h=round(12*_z);
+    var _buttons=array_create(4,undefined), _cost=TrailCompanion_Offering(_s);
+    if (!_s.full) _right-=(_cn?42.5:40)*_z;
+    var _widths=_cn ? [56.5,56.5,56.5,39.5] : [54,60,61,47];
+    var _indices=is_undefined(_cost) ? [3,1,0] : [2,3,1,0];
+    for (var _i=0;_i<array_length(_indices);_i++) {
         var _k=_indices[_i], _w=_widths[_k]*_z;
-        _layout[_k]=[round(_right-_w),round(_top),round(_w),round(12*_z)];
+        var _left=round(_right-_w), _end=_left+round(_w);
+        _buttons[_k]={x:_left,endX:_end,w:round(_w),textX:_left+3*_z,iconX:round(_end-8*_z)};
         _right-=_w+3*_z;
     }
-    return _layout;
+    return {top:_top,h:_h,mid:round(_top+_h/2),buttons:_buttons,cost:_cost};
 }
 
 function TrailCompanion_OrdersInput(_s,_d) {
     var _mx=variable_global_get("__MOUSE_WINDOW_X__"), _my=variable_global_get("__MOUSE_WINDOW_Y__");
     _s.hover=-1;
-    for (var _i=0;_i<4;_i++) {
-        var _rect=_s.actions[_i];
-        if (!is_undefined(_rect) && TrailCompanion_Hit(_mx,_my,_rect)) _s.hover=_i;
+    var _row=_s.actions;
+    if (_my>=_row.top && _my<_row.top+_row.h) {
+        for (var _i=0;_i<4;_i++) {
+            var _b=_row.buttons[_i];
+            if (!is_undefined(_b) && _mx>=_b.x && _mx<_b.endX) {_s.hover=_i;break;}
+        }
     }
     if (variable_global_get("__K_MENU_LEFT_CLICK_PRESSED")) _s.pressed=_s.hover;
     if (!variable_global_get("__K_MENU_LEFT_CLICK_RELEASED")) return;
@@ -110,7 +111,8 @@ OnModDrawEnd(function() {
     var _s=global.TrailCompanion;
     if (!_s.active || (_s.dialogue==noone && !instance_exists(_s.npcUI))) return;
     var _d=TrailCompanion_TalkTo(_s);
-    if (_s.dialogue!=_d || _s.dialogueLanguage!=_s.locale) {
+    if (_s.dialogue!=_d || _s.dialogueLanguage!=_s.locale ||
+        (instance_exists(_d) && (_s.dialogueScale!=GUI_SCALE || _s.centerX!=display_get_gui_width()/2 || _s.centerY!=display_get_gui_height()/2))) {
         if (_s.dialogue!=_d) {
             _s.bookOpen=false;
             _s.returningToTalk=false;
@@ -137,34 +139,54 @@ OnModDrawEnd(function() {
 });
 
 function TrailCompanion_OrderButton(_s,_index,_label,_icon) {
-    var _z=GUI_SCALE, _r=_s.actions[_index];
+    var _z=_s.dialogueScale, _row=_s.actions, _b=_row.buttons[_index];
     var _hot=_s.hover==_index, _down=_hot && _s.pressed==_index;
-    var _mid=round(_r[1]+_r[3]/2)+(_down?1:0);
-    draw_sprite_stretched(_s.button,_down?2:(_hot?1:0),_r[0],_r[1],_r[2],_r[3]);
-    GUI.DrawText(_r[0]+3*_z,_mid,_label,4,_hot?_s.gold:c_white,1,_z);
-    draw_sprite_ext(_icon,0,round(_r[0]+_r[2]-8*_z),_mid,_z,_z,0,c_white,1);
+    var _mid=_row.mid+(_down?1:0);
+    draw_sprite_stretched(_s.button,_down?2:(_hot?1:0),_b.x,_row.top,_b.w,_row.h);
+    GUI.DrawText(_b.textX,_mid,_label,4,_hot?_s.gold:c_white,1,_z);
+    draw_sprite_ext(_icon,0,_b.iconX,_mid,_z,_z,0,c_white,1);
+}
+
+function TrailCompanion_PrepareMaterials(_s,_cost,_w,_z) {
+    var _next=_s.treatments[_s.mastery+2], _words=_s.words;
+    var _text=TrailCompanion_RecoveryText(_s,_next);
+    var _labels=[];
+    for (var _i=0;_i<array_length(_cost);_i++) {
+        var _item=_cost[_i][0];
+        var _size=TrailCompanion_FitLine(_s,_item.label,_z,_w-95*_z);
+        array_push(_labels,{item:_item,need:_cost[_i][1],size:_size,count:-1});
+    }
+    var _type=TrailCompanion_FitLine(_s,_text,_z,_w-18*_z);
+    return {z:_z,rows:_labels,h:round((38+18*array_length(_cost))*_z),red:make_color_rgb(255,150,127),
+        title:_words.rank+string(_s.mastery+1),cooldown:_words.cooldown+string(_next.cooldown)+_words.seconds,
+        text:_text,size:_type};
 }
 
 function TrailCompanion_MaterialList(_s,_cost,_x,_y,_w,_z) {
-    var _h=round((38+18*array_length(_cost))*_z);
-    var _red=make_color_rgb(255,150,127), _next=_s.treatments[_s.mastery+2], _wds=_s.words;
-    draw_sprite_stretched(_s.card,0,_x,_y,_w,_h);
+    var _tip=_s.materials;
+    if (is_undefined(_tip)||_tip.z!=_z) {
+        _tip=TrailCompanion_PrepareMaterials(_s,_cost,_w,_z);
+        _s.materials=_tip;
+    }
+    draw_sprite_stretched(_s.card,0,_x,_y,_w,_tip.h);
     var _warn=get_timer()<_s.noticeUntil;
-    var _title=_warn ? variable_struct_get(_wds,_s.notice) : _wds.rank+string(_s.mastery+1);
-    var _time=_wds.cooldown+string(_next.cooldown)+_wds.seconds;
-    GUI.DrawText(_x+9*_z,_y+11*_z,_title,4,_warn?_red:_s.gold,1,_z);
-    if (!_warn) GUI.DrawText(_x+_w-9*_z,_y+11*_z,_time,6,_s.ice,1,.94*_z);
-    var _summary=TrailCompanion_RecoveryText(_s,_next);
-    var _size=TrailCompanion_FitLine(_s,_summary,_z,_w-18*_z);
-    GUI.DrawText(_x+9*_z,_y+25*_z,_summary,4,c_white,1,_size);
-    for (var _i=0;_i<array_length(_cost);_i++) {
-        var _item=_cost[_i][0], _amount=_cost[_i][1], _count=TrailCompanion_BagCount(_item.id);
+    var _title=_warn ? variable_struct_get(_s.words,_s.notice) : _tip.title;
+    GUI.DrawText(_x+9*_z,_y+11*_z,_title,4,_warn?_tip.red:_s.gold,1,_z);
+    if (!_warn) GUI.DrawText(_x+_w-9*_z,_y+11*_z,_tip.cooldown,6,_s.ice,1,.94*_z);
+    GUI.DrawText(_x+9*_z,_y+25*_z,_tip.text,4,c_white,1,_tip.size);
+    // The inventory can change while a tooltip is visible. Only cache the
+    // layout and formatted labels, never the decision to spend materials.
+    var _bag=variable_global_get("__INVENTORY");
+    for (var _i=0;_i<array_length(_tip.rows);_i++) {
+        var _row=_tip.rows[_i], _item=_row.item, _count=_s.countItem(_bag,_item.id);
+        if (_count!=_row.count) {
+            _row.count=_count;
+            _row.have=string(_count)+" / "+string(_row.need);
+        }
         var _cy=round(_y+(42+18*_i)*_z);
-        var _have=string(_count)+" / "+string(_amount);
         draw_sprite_ext(_item.icon,0,round(_x+15*_z),_cy,_z,_z,0,c_white,1);
-        var _nameSize=TrailCompanion_FitLine(_s,_item.label,_z,_w-95*_z);
-        GUI.DrawText(_x+28*_z,_cy,_item.label,4,c_white,1,_nameSize);
-        GUI.DrawText(_x+_w-9*_z,_cy,_have,6,_count>=_amount?_s.mint:_red,1,_z);
+        GUI.DrawText(_x+28*_z,_cy,_item.label,4,c_white,1,_row.size);
+        GUI.DrawText(_x+_w-9*_z,_cy,_row.have,6,_count>=_row.need?_s.mint:_tip.red,1,_z);
     }
 }
 
@@ -176,8 +198,8 @@ OnModDrawGUIEnd(function() {
     if (_s.bookOpen) {
         TrailCompanion_DrawStudy(_s);
     } else {
-        var _cx=display_get_gui_width()/2, _cy=display_get_gui_height()/2, _z=GUI_SCALE;
-        var _words=_s.words, _gift=TrailCompanion_Offering(_s);
+        var _cx=_s.centerX, _cy=_s.centerY, _z=_s.dialogueScale;
+        var _words=_s.words, _gift=_s.actions.cost;
         _d.text=variable_struct_get(_words,_s.topic);
         TrailCompanion_Portrait(_s,_cx-106*_z,_cy-65*_z,_z,39);
         TrailCompanion_PrintTalk(_s,_d.text,_cx,_cy,_z);

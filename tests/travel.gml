@@ -102,6 +102,10 @@ OnModUpdate(function() {
             break;
         case 2:
             if (!TCT_Companion("main island summon")) return;
+            _q.voice=global.TrailCompanion.channel;
+            if (!TCT_Check(_q.voice!=-1 && audio_is_playing(_q.voice) &&
+                abs(audio_sound_length(_q.voice)-10.936)<.025,"arrival line started on the surface")) return;
+            _q.position=audio_sound_get_track_position(_q.voice);
             _p.x=1472; _p.y=1744; _p.phyX=_p.x; _p.phyY=_p.y;
             _q.stage=3; _q.wait=110;
             break;
@@ -111,6 +115,8 @@ OnModUpdate(function() {
         case 4:
             if (_region!=2) return;
             if (!TCT_Companion("caves")) return;
+            if (!TCT_Check(global.TrailCompanion.channel==_q.voice && audio_is_playing(_q.voice) &&
+                audio_sound_get_track_position(_q.voice)>_q.position,"same arrival recording continues underground")) return;
             _q.shot="caves";
             _q.stage=5; _q.wait=120; break;
         case 5:

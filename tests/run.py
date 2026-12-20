@@ -6,6 +6,7 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 from pathlib import Path
 import sys
+from active_audio import muted_audio
 
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT.parent / 'SiRanLib'))
@@ -36,29 +37,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('case', choices=('field', 'travel', 'workbench', 'locale', 'boundaries', 'art_probe',
                                          'support', 'orders', 'recovery', 'identity', 'identity_other', 'speech', 'voice', 'range',
-                                         'bond', 'levels', 'tastes', 'skills', 'asides'))
+                                         'bond', 'levels', 'tastes', 'skills', 'asides', 'jei'))
     parser.add_argument('output', type=Path)
     parser.add_argument('--package', type=Path, required=True)
     parser.add_argument('--world', type=Path, required=True)
     parser.add_argument('--player', type=Path, required=True)
     parser.add_argument('--installed', action='store_true')
     args = parser.parse_args()
+    if args.case == 'jei' and not args.installed:
+        parser.error('The JEI inventory check requires --installed')
     packages = [args.package]
     if args.installed:
         packages.extend(sorted(path for path in (native.GAME / 'mods').glob('*.zip')
                                if not path.name.startswith((PREFIX + '_', ARCHIVE_PREFIX + '_'))))
     launch = native.launch_background_game
 
-    def muted_audio(command, game, env):
-        # Only the background test process needs a real audio engine and a silent output.
-        options, = (game.parent / 'localappdata').glob('*/useroptions.conf')
-        data = json.loads(options.read_text(encoding='utf-8'))
-        data.update(volumeMaster=0, volumeMusic=0, volumeAmbience=0, volumeSFX=1)
-        options.write_text(json.dumps(data), encoding='utf-8')
-        return launch([arg for arg in command if arg != '-noaudio'], game, env)
-
-    if args.case == 'voice':
-        native.launch_background_game = muted_audio
+    if args.case in ('voice', 'speech', 'travel'):
+        native.launch_background_game = muted_audio(launch)
     try:
         if args.case == 'identity_other':
             os.environ['PTILOPSIS_ACCOUNT_CASE'] = 'different'

@@ -45,6 +45,10 @@ function TB_Input(_q){
     TB_Click(_t,590,674,276);
     TB_Click(_t,645,510,222);
     TB_Click(_t,686,636,274);
+    if (_t>=693 && _t<=720) {
+        variable_global_set("__MOUSE_WINDOW_X__",636);
+        variable_global_set("__MOUSE_WINDOW_Y__",274);
+    }
     TB_Click(_t,728,637,275,true);
     TB_Click(_t,757,636,274);
     TB_Click(_t,800,636,274);
@@ -197,9 +201,12 @@ OnModUpdate(function(){
         if (!TB_Check(instance_exists(_dialog)&&string_pos("满值",_dialog.text)>0&&!instance_exists(_gift)&&
             _q.stock==Container.Export(_bag),"one missing potion leaves all slots and the original dialogue intact"))return;
         _q.shot="missing";
+    }
+    if (_t==710) {
         _add(3,0,2779,_bag,2);_add(4,0,1228,_bag,9);_add(5,0,1945,_bag,7);
         _add(6,0,1327,_bag,2);_add(7,0,1232,_bag,2);_add(8,0,1233,_bag,2);_add(9,0,1234,_bag,2);
     }
+    if (_t==718) _q.shot="restocked";
     if (_t==745 && !TB_Check(TB_Stock([7,4,9,7,2,2,2,2]),"dragging away before release consumes no gift"))return;
     if (_t==782) {
         if (!TB_Check(TB_Stock([1,1,9,7,2,2,2,2]) && string_pos("新数据",_dialog.text)>0,"mastery I takes six circuitry pieces and three potions across two stacks"))return;

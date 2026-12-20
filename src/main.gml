@@ -7,7 +7,7 @@ OnModLoad(function() {
         actor:noone, player:noone, active:false, locale:-1, index:-1, cooldown:0,
         region:-1, island:"", recover:0, attack:0, art:undefined,
         settingsReady:false, voiceBank:{}, voiceFile:undefined, voiceTable:json_parse(@VOICE_TABLE@),
-        channel:-1, voiceAt:0,
+        channel:-1, voiceAt:0, speaking:false, releasePending:false,
         treatments:TrailCompanion_Treatments(), manaRate:.05, mastery:0,
         amity:TrailCompanion_Native("npc_get_amity"), giftIcon:asset_get_index("sprGUIIngameIconGiftNPC"),
         quiet:false, readyAt:0, ritual:undefined, chime:0, pluck:0, pulses:0, triage:0,
@@ -22,6 +22,7 @@ OnModLoad(function() {
         frame:asset_get_index("sprGUI9SliceWoodPaper"), card:asset_get_index("sprGUI9SliceSmallWood"),
         titleBar:asset_get_index("sprGUIIngameContainer9Slice"), measure:TrailCompanion_Native("scribble"),
         textScale:TrailCompanion_Native("draw_get_text_scale"),
+        countItem:TrailCompanion_Native("container_count_item"),
         create:TrailCompanion_Native("create_npc"),
         dismiss:TrailCompanion_Native("npc_despawn"),
         online:TrailCompanion_Native("net_is_connected")
@@ -74,7 +75,9 @@ function TrailCompanion_Register(_s,_content) {
 }
 
 function TrailCompanion_Leave(_s) {
-    TrailCompanion_ReleaseVoice(_s);
+    // Despawn immediately, but keep the PCM alive through the last syllable.
+    if (TrailCompanion_LineBusy(_s)) _s.releasePending=true;
+    else TrailCompanion_ReleaseVoice(_s);
     if (instance_exists(_s.actor)) _s.dismiss(_s.index);
     _s.actor=noone;
     _s.cover=[];
@@ -102,6 +105,7 @@ function TrailCompanion_Arrive(_s,_p) {
     _s.prevX=_n.x;
     _s.prevY=_n.y;
     _s.actor=_n;
+    _s.releasePending=false;
     _s.walk=method(_n,asset_get_index("entity_goto"));
     _s.stop=method(_n,asset_get_index("entity_goto_stop"));
     _s.region=_p.netRegion;
@@ -120,34 +124,9 @@ function TrailCompanion_Arrive(_s,_p) {
     return true;
 }
 
-function TrailCompanion_Ring(_player,_item) {
-    var _s=global.TrailCompanion;
-    if (_player!=MY_PLAYER || !TrailCompanion_SessionReady() || _s.cooldown>0) return false;
-    var _enable=!_s.active;
-    if (_enable && !TrailCompanion_Arrive(_s,_player)) return false;
-    var _report=_enable && !_s.met && _s.chatEnabled;
-    if (!TrailCompanion_SaveOrders(_s,_enable,_s.quiet,_s.readyAt,_report)) {
-        if (_enable) TrailCompanion_Leave(_s);
-        return false;
-    }
-    _s.cooldown=50;
-    TrailCompanion_PageTurn(_s,_enable);
-    if (_enable) {
-        TrailCompanion_Discover(_s);
-        var _duet=_s.personal && !_s.welcomed;
-        _s.welcomed=true;
-        _s.ritual.duet=_duet;
-        if (_report) _s.replyPending=true;
-        TrailCompanion_Say(_s,_report ? "onboard" : (_s.personal ? "ownerJoin" : "join"),10);
-    } else {
-        TrailCompanion_Say(_s,"leave",10);
-        TrailCompanion_Leave(_s);
-    }
-    return true;
-}
-
 OnModUpdate(function() {
     var _s=global.TrailCompanion;
+    if (_s.releasePending && !TrailCompanion_LineBusy(_s)) TrailCompanion_ReleaseVoice(_s);
     if (!_s.settingsReady) TrailCompanion_RegisterSettings(_s);
     var _content=variable_global_get("__TrailCompanion_Content");
     if (_content.status!="ok" || is_undefined(_s.art)) return;

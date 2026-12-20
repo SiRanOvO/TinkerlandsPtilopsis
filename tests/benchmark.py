@@ -10,6 +10,7 @@ import statistics
 import sys
 import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
+from active_audio import muted_audio
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT.parent / 'SiRanLib'))
@@ -47,31 +48,35 @@ def instrument(package, target):
         return f"function {fn}() {{{body}\n}}\n{event}(function() {{{measurement(key, fn+'()')}}});"
 
     wrap_event.counter = 0
+    targets = dict(DrawActor='actor', Follow='follow', Assist='assist',
+                   Care='care', Ring='use', Register='register')
     with ZipFile(package) as base, ZipFile(target, 'w', ZIP_DEFLATED) as zip_out:
         zip_out.comment = base.comment
         for entry in base.namelist():
             raw = base.read(entry)
-            if entry == 'scripts/TrailCompanion@main.json':
+            if entry.startswith('scripts/') and entry.endswith('.json'):
                 row = json.loads(raw)
                 code = row['code'].replace('#$#', ',').replace('%$%', '"')
                 code = re.sub(r'^(OnMod(?:Update|DrawEnd|DrawGUIEnd))\(function\(\) \{(.*?)^\}\);',
                               wrap_event, code, flags=re.M | re.S)
-                if wrap_event.counter != 6:
-                    raise ValueError(f'Check event coverage: {wrap_event.counter}')
-                for fn, key in [('DrawActor','actor'),('Follow','follow'),('Assist','assist'),
-                                ('Care','care'),('Ring','use'),('Register','register')]:
+                for fn, key in list(targets.items()):
                     name = 'TrailCompanion_' + fn
                     signature = re.search(r'^function '+name+r'\((.*?)\) \{', code, flags=re.M)
+                    if signature is None:
+                        continue
+                    del targets[fn]
                     args = signature[1]
                     real = 'TCP_Real' + fn
                     code = code.replace(signature[0], f'function {real}({args}) {{', 1)
                     timer = measurement(key, real+'('+args+')', fn=='Ring')
                     code += f'\nfunction {name}({args}) {{{timer}}}\n'
                 raw = json.dumps(script_record(row['key'], row['id'], code)).encode()
-            zip_out.writestr(entry, raw)
+            zip_out.writestr(entry, raw, compress_type=base.getinfo(entry).compress_type)
+    if wrap_event.counter != 6 or targets:
+        raise ValueError(f'Check profiler coverage: {wrap_event.counter} events, missing {list(targets)}')
 
 
-def summarize(folder, original, profile, cycles):
+def summarize(folder, original, profile, cycles, interface=False, audio=False):
     report = json.loads((folder/'diagnosis.json').read_text(encoding='utf-8'))
     log, = folder.glob('*/start.log')
     lines = log.read_text(encoding='utf-8',errors='replace').splitlines()
@@ -79,11 +84,13 @@ def summarize(folder, original, profile, cycles):
     plan = [('absent', 300), ('call', 64), ('idle', 360), ('walk', 720), ('one', 360),
             ('blocked', 360), ('crowd', 360), ('care', 150), ('depart', 82)]
     plan += [('cycle', 164)] * cycles + [('rest', 360)]
+    if interface:
+        plan = [(name, 360) for name in ('field', 'dialogue', 'study', 'materials', 'training', 'return')]
     if [(p['name'], len(p['rows'])) for p in phases] != plan or report['issues']:
         raise ValueError('Incomplete scenario')
     if any(p['staged'] != 48 for p in phases if p['name'] in ('blocked', 'crowd')):
         raise ValueError('Missing staged mobs')
-    if phases[-1]['edges'] != (2 * cycles if original else 0):
+    if not interface and phases[-1]['edges'] != (2 * cycles if original else 0):
         raise ValueError('Unexpected count of summon/dismiss checks')
     grouped = defaultdict(list)
     for phase in phases:
@@ -101,6 +108,7 @@ def summarize(folder, original, profile, cycles):
         phase.pop('rows')
         phase['private_mib'] = round(statistics.median(samples),2) if samples else None
     result = dict(source_sha256=sha256(original.read_bytes()).hexdigest() if original else None,
+                  audio=audio,
                   profile=profile, build=report['steam_build'], cycles=cycles, phases=phases,
                   peak_working_mib=report['runs'][0]['peak_working_set_mib'],
                   peak_private_mib=round(max(r['private_bytes'] for r in memory)/mib,2),
@@ -118,7 +126,7 @@ def summarize(folder, original, profile, cycles):
         result['samples'][name]=stats
         print(name,len(rows),'frame p50/p95/p99',*(stats['frame'][k] for k in ('p50','p95','p99')),
               'over25',stats['over25'],'script mean/p95',stats.get('script',{}).get('mean'),stats.get('script',{}).get('p95'))
-    if profile and result['samples']['idle']['script']['mean'] == 0:
+    if profile and result['samples'][plan[0][0]]['script']['mean'] == 0:
         raise ValueError('No callback samples')
     (folder/'timing.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
 
@@ -129,16 +137,19 @@ def main():
         ap.add_argument('--'+field,type=Path,required=True)
     ap.add_argument('--package',type=Path)
     ap.add_argument('--profile',action='store_true')
+    ap.add_argument('--audio',action='store_true',help='Enable audio playback with the isolated game master volume at zero')
+    ap.add_argument('--interface',action='store_true',help='Time live conversations, the skills page and material previews')
     ap.add_argument('--alone',action='store_true',help='Omit the six daily mods in the isolated copy')
     ap.add_argument('--cycles',type=int,default=6)
     args=ap.parse_args()
-    if args.profile and not args.package:
-        ap.error('profiling requires a package')
+    if (args.profile or args.interface) and not args.package:
+        ap.error('profiling and interface measurements require a package')
     if args.cycles < 1:
         ap.error('at least one cycle is required')
     packages=[] if args.alone else [p for p in sorted((native.GAME/'mods').glob('*.zip'))
               if not p.name.startswith((PREFIX + '_', ARCHIVE_PREFIX + '_'))]
     os.environ['TC_PERF_CYCLES']=str(args.cycles)
+    os.environ['TC_PERF_AUDIO']='1' if args.audio else '0'
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.output.parent) as temp:
         if args.package:
@@ -147,8 +158,15 @@ def main():
                 pack=Path(temp)/pack.name
                 instrument(args.package,pack)
             packages.append(pack)
-        run(packages,args.output,ROOT/'tests/performance.gml',args.world,args.player)
-    summarize(args.output,args.package,args.profile,args.cycles)
+        script='ui_performance.gml' if args.interface else 'performance.gml'
+        launch=native.launch_background_game
+        if args.audio:
+            native.launch_background_game=muted_audio(launch)
+        try:
+            run(packages,args.output,ROOT/'tests'/script,args.world,args.player)
+        finally:
+            native.launch_background_game=launch
+    summarize(args.output,args.package,args.profile,0 if args.interface else args.cycles,args.interface,args.audio)
 
 
 if __name__=='__main__':

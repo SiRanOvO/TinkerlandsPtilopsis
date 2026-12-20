@@ -17,9 +17,11 @@ VERSION = '1.0.0'
 TITLE = '白面鸮·抚云间'
 ARCHIVE_PREFIX = 'Ptilopsis_Among_the_Clouds'
 SCRIPT_ID = 64530
+SUMMON_ID = 64531
 CONFIG = json.loads((ROOT / 'siranlib.json').read_text(encoding='utf-8'))
 PREFIX = CONFIG['prefix']
 KEY = PREFIX + '@main'
+SUMMON_KEY = PREFIX + '_Ring'
 
 
 def voice_archive():
@@ -27,8 +29,8 @@ def voice_archive():
     # voice line with buffer_load_partial and never parse samples as GML.
     audio = bytearray()
     table = {}
-    for key, rate, pcm in voice.clips(ROOT / 'assets/voice'):
-        table[key] = [len(audio), len(pcm), rate]
+    for key, rate, pcm, spoken in voice.clips(ROOT / 'assets/voice'):
+        table[key] = [len(audio), len(pcm), rate, spoken]
         audio.extend(pcm)
     member = ZipInfo('ptilopsis-' + sha256(audio).hexdigest()[:16] + '.pcm')
     # A stored, non-ZIP64 local header with an ASCII name and no extra fields.
@@ -71,7 +73,6 @@ def build(destination):
              'appearance.gml', 'effects.gml', 'voice.gml', 'settings.gml', 'speech.gml', 'skills.gml',
              'dialogue.gml', 'main.gml']
     content, registration = compile_content(ROOT, PREFIX, SCRIPT_ID)
-    use_key = PREFIX + '_Ring'
     item_path = f'items/{PREFIX}@bell.json'
     item = json.loads(content[item_path])
     # Vanilla use_item applies potion multipliers whenever either bar is low,
@@ -79,12 +80,11 @@ def build(destination):
     item.update(type='Usable', action=10, auto_swing=0, speed=100, damage=1,
                 hp_recover=0, mp_recover=0,
                 aim_range=1, actions_per_second=1, swing_arc=180, consume_duration=20,
-                ingame_sprite=item['icon'], cs_onitemuse=use_key, consumable=0)
+                ingame_sprite=item['icon'], cs_onitemuse=SUMMON_KEY, consumable=0)
     content[item_path] = json.dumps(item, ensure_ascii=False).encode('utf-8')
     source = '\n'.join((ROOT / 'src' / n).read_text(encoding='utf-8') for n in names)
     entries = {lang: b'{}' for lang in LANGUAGES}
     entries.update(content)
-    member = f'scripts/{KEY}.json'
     # Dialogue and chat use the same bilingual transcripts. Preserve the
     # doctor's title in names such as "Dr. Silence".
     lines = json.loads((ROOT / 'src/dialogue.json').read_text(encoding='utf-8'))
@@ -109,7 +109,14 @@ def build(destination):
     source = source.replace('@VOICE_TABLE@', json.dumps(json.dumps(layout)))
     source = source.replace('@VOICE_MEMBER@', audio_member.filename).replace('@ZIP_NAME@', output_name())
     code = registration + '\n' + source.replace('@TRAIL_SPRITES@', model_textures())
-    entries[member] = json.dumps(script_record(KEY, SCRIPT_ID, code), ensure_ascii=False).encode('utf-8')
+    # JEI checks the key of the script record when deciding if an item can be
+    # used. Register the real item callback under its callable name.
+    summon = (ROOT / 'src/summon.gml').read_text(encoding='utf-8')
+    scripts = {}
+    for key, ident, body in ((KEY, SCRIPT_ID, code), (SUMMON_KEY, SUMMON_ID, summon)):
+        member = f'scripts/{key}.json'
+        entries[member] = json.dumps(script_record(key, ident, body), ensure_ascii=False).encode('utf-8')
+        scripts[member] = body
     destination.mkdir(parents=True, exist_ok=True)
     output = destination / output_name()
     with ZipFile(output, 'w') as archive:
@@ -120,7 +127,7 @@ def build(destination):
         for name, payload in entries.items():
             archive.writestr(ZipInfo(name), payload, compress_type=ZIP_DEFLATED)
     with ZipFile(output) as archive:
-        verify_package(archive, {member: code})
+        verify_package(archive, scripts)
         if archive.read(audio_member.filename) != audio:
             raise ValueError("Invalid PCM bank")
     with output.open('rb') as f:

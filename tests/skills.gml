@@ -30,8 +30,8 @@ function TSQ_Input(_t){
         variable_global_set("__K_CANCEL_PRESSED",_t==478);
     }
     if(_t>=294&&_t<=363) {
-        variable_global_set("__MOUSE_WINDOW_X__",493);
-        variable_global_set("__MOUSE_WINDOW_Y__",329);
+        variable_global_set("__MOUSE_WINDOW_X__",display_get_gui_width()/2+13);
+        variable_global_set("__MOUSE_WINDOW_Y__",display_get_gui_height()/2+59);
     }
 }
 OnModLoad(function(){
@@ -76,8 +76,10 @@ OnModUpdate(function(){
         _q.shot="skills";
     }
     if(_t==309)_q.shot="materials";
+    if(_t==311)window_set_size(1280,720);
     if(_t==320)TSQ_Fn("change_language")(0);
     if(_t==346)_q.shot="english";
+    if(_t==350)window_set_size(960,540);
     if(_t==363)TSQ_Fn("change_language")(7);
     if(_t==382)_q.shot="traditional";
     if(_t==420){
