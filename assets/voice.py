@@ -7,11 +7,12 @@ import sys
 import wave
 
 RATE = 16000
-# Seconds, pitch contour (Hz), articulation, breath component.
+# Seconds, pitch contour (Hz), articulation, breath and peak amplitude.
+# Keep the brief cues near the zither's loudness, just below spoken lines.
 CUES = (
-    (.415, (209, 222, 213, 219, 279, 304, 280), .48, .095),   # looking up
-    (.355, (231, 257, 266, 239, 202, 185), .42, .082),   # acknowledgment
-    (.64, (189, 205, 203, 178, 170, 163), .78, .28),   # drifting off
+    (.415, (209, 222, 213, 219, 279, 304, 280), .48, .095, .34),  # looking up
+    (.355, (231, 257, 266, 239, 202, 185), .42, .082, .38),       # acknowledgment
+    (.64, (189, 205, 203, 178, 170, 163), .78, .28, .37),          # drifting off
 )
 
 
@@ -35,7 +36,7 @@ def resonator(samples, hz, bandwidth):
 
 
 def cue(index):
-    seconds, pitches, openness, air = CUES[index]
+    seconds, pitches, openness, air, peak = CUES[index]
     count = round(seconds*RATE)
     random = Random(831 + index)
     phase = 0.
@@ -69,7 +70,7 @@ def cue(index):
         fall = min(1., max(0., (.81-t)/.16))
         env = sin(pi*t)**.62
         samples.append(env * (voice*onset*fall*(1-.43*t) + air*breath[i]*(.2+3.6*t*t)))
-    scale = (.68 if index != 2 else .50) * 32767 / max(map(abs,samples))
+    scale = peak * 32767 / max(map(abs,samples))
     pcm = array('h',(round(x*scale) for x in samples))
     if sys.byteorder != 'little':
         pcm.byteswap()
