@@ -8,9 +8,13 @@
 
 **1.0.0 · 仅支持单人模式。** 适用于 Tinkerlands 的 Steam 正式版，在 0.4.2.1 上验证。联机时不能通过信物召唤白面鸮。模组可独立使用，JEI 和 SiRan’s QoL 都是可选项。
 
+<p align="center">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/summon-token.gif" width="720" alt="使用白面鸮的信物，书页展开，白面鸮从蓝色光阵中现身">
+</p>
+
 ## 安装与第一次召唤
 
-1. 退出游戏，从 [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) 下载 `Ptilopsis_Among_the_Clouds_1.0.0.zip`，原样放入游戏安装目录下的 `mods` 文件夹。解压后重新压缩会影响配音读取。
+1. 退出游戏，从 [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) 下载 [`Ptilopsis_Among_the_Clouds_1.0.0.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/Ptilopsis_Among_the_Clouds_1.0.0.zip)，原样放入游戏安装目录下的 `mods` 文件夹。解压后重新压缩会影响配音读取。
 2. 在**普通工作台**制作「白面鸮的信物」。安装了 JEI 时，在普通模式搜索「白面鸮」即可查看配方。
 3. 把信物放进快捷栏，选中并使用一次。白面鸮不占居民住房，换回武器后仍会跟随。再次使用同一本信物让她离队，信物不会消耗。
 
@@ -29,6 +33,10 @@
 
 走近白面鸮，用原版 NPC 交互键对话。选择「并肩作战」，她会攻击附近视线内的敌人。选择「专心治疗」，她会停火。两种战术都会自动治疗。
 
+<p align="center">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/screenshot-conversation-zh.png" width="840" alt="与白面鸮交谈，可选择并肩作战或专心治疗，也可查看技能和赠送礼物">
+</p>
+
 生命降至 **50% 或以下**，白面鸮在范围内且没有墙壁遮挡时，第一声琴音立即生效。她会根据好感度使用当前最强的技能。「技能」页的勾号标示当前技能，脑啡肽右侧的三角图标标示专精等级。
 
 | 好感度与技能 | 范围 | 琴音 | 整轮生命恢复 | 整轮魔力恢复 | 冷却 |
@@ -42,6 +50,10 @@
 表中比例分别按生命和魔力上限计算。生命恢复总量取整后分配到各声。急救每声、脑啡肽每三声恢复一次魔力，每次取上限的 5% 并取整，至少 1 点。实际恢复不超过剩余空间。
 
 冷却从第一声起算。离队、切区、超出距离或墙壁阻挡会中断余下琴音。重召、读档或训练都不会重置已有冷却。治疗中升阶，下次施放才采用新效果。
+
+<p align="center">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/screenshot-skills-zh.png" width="840" alt="技能页显示急救与脑啡肽，当前已达到专精三">
+</p>
 
 ## 图鉴、送礼与专精训练
 
@@ -58,6 +70,10 @@
 使用个人汉化时，「受咒的布」和「可疑食物」分别显示为「诅咒布匹」和「黑暗料理」。开启 SiRan’s QoL 的「NPC送礼简化」后，普通送礼每次增加 20 点。
 
 **好感度达到 100% 后**，「赠送」变为「专精训练」。将材料放在角色背包中，悬停按钮查看持有量和需求量，点击送出该阶整套材料。刚好达到满好感的那份礼物不抵扣训练材料。三次训练可在同一天完成，专三后按钮消失。
+
+<p align="center">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/screenshot-training-zh.png" width="840" alt="满好感后悬停专精训练，查看专精二的治疗效果与材料数量">
+</p>
 
 | 等级 | 材料 | 获取提示 |
 | --- | --- | --- |

@@ -8,9 +8,13 @@ Ptilopsis travels with you through caves, aboard ships and across islands. She c
 
 **Version 1.0.0 · Single-player only.** Tested on Tinkerlands 0.4.2.1, Steam public build. You cannot summon Ptilopsis in multiplayer. The mod runs on its own. JEI and SiRan’s QoL are optional.
 
+<p align="center">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/summon-token.gif" width="720" alt="Using Ptilopsis's Token opens the book and summons Ptilopsis in a ring of blue light">
+</p>
+
 ## Installation and first summon
 
-1. Close Tinkerlands, download `Ptilopsis_Among_the_Clouds_1.0.0.zip` from [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) and put it in the game's `mods` folder. Keep the ZIP intact. Repacking can break voice playback.
+1. Close Tinkerlands, download [`Ptilopsis_Among_the_Clouds_1.0.0.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/Ptilopsis_Among_the_Clouds_1.0.0.zip) from [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) and put it in the game's `mods` folder. Keep the ZIP intact. Repacking can break voice playback.
 2. Craft **Ptilopsis's Token** at a **Working Table**. With JEI installed, search for `Ptilopsis` to view the recipe.
 3. Put the book on your hotbar, select it and use it once. Ptilopsis follows you even when you switch to a weapon. She needs no housing. Use the same book again to dismiss her. The token stays in your inventory.
 
@@ -29,6 +33,10 @@ If you used a test build, remove the old `TrailCompanion` or `Ptilopsis_Among_th
 
 Walk up to Ptilopsis and use the normal NPC interaction key. Choose **Engage** to let her attack nearby enemies in sight or **Heal only** to hold fire. Both modes heal automatically.
 
+<p align="center">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/screenshot-conversation-en.png" width="840" alt="Ptilopsis's dialogue with the Engage, Heal only, Skills and Gift options">
+</p>
+
 When you are at **50% HP or less**, within range and in line of sight, the first note takes effect immediately. **Skills** shows both abilities. A check mark identifies the active one and the triangle beside Enkephalin shows its mastery rank.
 
 | Amity and skill | Range | Notes | Total HP | Total MP | Cooldown |
@@ -42,6 +50,10 @@ When you are at **50% HP or less**, within range and in line of sight, the first
 Percentages apply to your maximum HP and MP. Healing is rounded once, then spread across the notes. First aid restores MP on every note. Enkephalin restores it every third note. Each MP pulse restores 5% of your maximum MP, rounded to at least one point. Neither bar can exceed its maximum.
 
 The cooldown starts on the first note. Dismissing Ptilopsis, changing areas, moving out of range or breaking line of sight interrupts the remaining notes. Resummoning her, reloading a save or training a skill keeps its existing cooldown. Training during a performance affects the next cast.
+
+<p align="center">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/screenshot-skills-en.png" width="840" alt="The Skills page shows First aid and the active Enkephalin skill at Mastery 3">
+</p>
 
 ## Gifts, the Codex and training
 
@@ -58,6 +70,10 @@ Select **Gift** during a conversation, put one item in the gift box and confirm.
 If you enable **Five Gift Amity** in SiRan’s QoL, each accepted regular gift adds 20 points.
 
 At **100% amity**, **Training** replaces **Gift**. The gift that reaches 100% does not count as a training session. Put the materials in your character's inventory. Hover over Training to compare the amounts you have with the amounts required. Each click spends the full cost of one rank. All three sessions can take place on the same day. The button disappears at M3.
+
+<p align="center">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/screenshot-training-en.png" width="840" alt="At full amity, hovering over Training previews the effects and materials for Mastery 2">
+</p>
 
 | Rank | Materials | Where to look |
 | --- | --- | --- |
