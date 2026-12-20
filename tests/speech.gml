@@ -117,7 +117,7 @@ OnModUpdate(function(){
         _q.shot="first-aid";
     }
     if (_t==981) {
-        if (!TS_Check(_p.hp==28 && _p.mp==6 && TS_Chat("医疗进程开始")==1 && TS_Chat("白面鸮：")==3,
+        if (!TS_Check(_p.hp==32 && _p.mp==7 && TS_Chat("医疗进程开始")==1 && TS_Chat("白面鸮：")==3,
             "one treatment line across all twelve notes")) return;
         _p.hp=_p.hpMax; _p.mp=_p.mpMax;
         // Select a normal greeting for this voice check, without an aside roll.

@@ -7,6 +7,6 @@
 | 日语配音 / Japanese voice | 金元寿子 / Hisako Kanemoto。[官方声优名单 / Official cast](https://ak.hypergryph.com/cvintro)。使用干员报到、任命助理、交谈 1、问候、作战中 1、3、4 共七段录音。Seven recordings cover onboarding, appointment as assistant, Talk 1, greeting and battle lines 1, 3 and 4. |
 | 台词 / Dialogue | 中英文台词选自项目提供的 [PRTS 语音记录 / Voice records](https://prts.wiki/w/白面鸮/语音记录)截图。部分台词调整换行、称呼或取其中的完整语句。Selected Chinese and English lines have been adapted for line breaks, forms of address and scene length. |
 | 技能与图标 / Skills and icons | [白面鸮技能 / Operator reference](https://prts.wiki/w/白面鸮#技能)。急救使用「治疗强化·γ型」图标，脑啡肽使用对应图标，专精三角使用提供的四张等级图。First aid uses the Healing Up γ icon. Enkephalin and its four mastery states use the supplied skill and rank artwork. |
-| 模组制作 / Mod work | SiRanOvO。信物书封、召唤法阵、四段随机彩蛋、合成提示音和琴声、Tinkerlands 玩法与脚本。Book cover, summoning seal, four extra lines, synthesized cues and zither, gameplay and scripting. |
+| 模组制作 / Mod work | SiRanOvO。信物书封、召唤法阵、四段随机彩蛋、Tinkerlands 玩法与脚本。Book cover, summoning seal, four extra lines, gameplay and scripting. |
 
 [简体中文说明](../README.md) · [English guide](README.en.md)

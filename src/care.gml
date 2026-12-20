@@ -1,16 +1,18 @@
-// First aid is the three-note rescue from the original companion.
-// Enkephalin follows Lv.7 / M1 / M2 / M3. Each extra second of the
-// original duration adds half a second here. Only M3 speeds up the beat.
+// First aid, then Enkephalin and its three mastery ranks. HP and MP are
+// whole-cast percentages shared by the live effects and the skill previews.
 function TrailCompanion_Treatments() {
-    var _list=[{range:120,beat:45,notes:3,cooldown:20,health:.15,manaEvery:1}];
-    var _duration=[36,37,38,40], _initial=[75,78,82,85];
-    for (var _i=0;_i<4;_i++) {
-        var _beat=_i==3 ? 24 : 30;
-        var _notes=(360+30*(_duration[_i]-36)) div _beat;
-        array_push(_list,{range:160,beat:_beat,notes:_notes,cooldown:30-(_initial[_i]-75),
-            health:_notes/40,manaEvery:3});
-    }
-    return _list;
+    return [
+        {range:120,beat:45,notes:3, cooldown:20,health:25,mana:20,manaEvery:1},
+        {range:160,beat:30,notes:12,cooldown:30,health:40,mana:25,manaEvery:3},
+        {range:160,beat:30,notes:13,cooldown:27,health:45,mana:30,manaEvery:3},
+        {range:160,beat:30,notes:14,cooldown:23,health:50,mana:35,manaEvery:3},
+        {range:160,beat:24,notes:20,cooldown:20,health:60,mana:40,manaEvery:3}
+    ];
+}
+
+function TrailCompanion_NoteAmount(_maximum,_percent,_index,_count) {
+    var _total=round(_maximum*_percent/100);
+    return round(_total*_index/_count)-round(_total*(_index-1)/_count);
 }
 
 function TrailCompanion_LoadOrders(_s) {
@@ -88,13 +90,13 @@ function TrailCompanion_Care(_s,_n,_p) {
     _s.pulses--;
     var _note=_skill.notes-_s.pulses;
     if (_p.hp<_p.hpMax) {
-        var _total=round(_p.hpMax*_skill.health);
-        var _amount=round(_total*_note/_skill.notes)-round(_total*(_note-1)/_skill.notes);
+        var _amount=TrailCompanion_NoteAmount(_p.hpMax,_skill.health,_note,_skill.notes);
         if (_amount>0) method(_p,asset_get_index("entity_hp_recover"))(min(_p.hpMax-_p.hp,_amount));
     }
     if (_note mod _skill.manaEvery==0 && _p.mp<_p.mpMax) {
-        var _mana=method(_p,asset_get_index("entity_mp_recover"));
-        _mana(min(_p.mpMax-_p.mp,max(1,round(_p.mpMax*_s.manaRate))));
+        var _restore=TrailCompanion_NoteAmount(_p.mpMax,_skill.mana,_note div _skill.manaEvery,
+            _skill.notes div _skill.manaEvery);
+        if (_restore>0) method(_p,asset_get_index("entity_mp_recover"))(min(_p.mpMax-_p.mp,_restore));
     }
     // Keep the original downbeat even when a frame straddles a note.
     // Never emit two healing events in the same update.

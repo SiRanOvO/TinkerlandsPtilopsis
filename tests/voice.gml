@@ -89,7 +89,7 @@ OnModUpdate(function(){
                 if (!TV_Check(_m.values[0]==72 && !_m.values[1],"all preferences restored after restart")) return;
                 _q.shot="settings-restored";
             } else {
-                if (!TV_Check(_m.values[0]==45 && _m.values[1],"defaults 45 and chat on")) return;
+                if (!TV_Check(_m.values[0]==70 && _m.values[1],"defaults 70 and chat on")) return;
                 _q.shot="settings";
             }
         }
@@ -147,7 +147,7 @@ OnModUpdate(function(){
         variable_global_set("__K_USE_ITEM_RELEASED",_t==131);
     }
     if (_t==198) {
-        if (!TV_Playing("personal zither",1)) return;
+        if (!TV_Check(_s.channel==-1,"arrival without spoken greeting adds no synthetic cue")) return;
         var _rows=instance_find(asset_get_index("objGUIIngameController"),0).chat.data;
         for (var _i=0;_i<array_length(_rows);_i++) if (string_pos("白面鸮：",_rows[_i].text)==1) {
             TV_Check(false,"suppressed chat was shown");return;

@@ -37,7 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('case', choices=('field', 'travel', 'workbench', 'locale', 'boundaries', 'art_probe',
                                          'support', 'orders', 'recovery', 'identity', 'identity_other', 'speech', 'voice', 'range',
-                                         'bond', 'levels', 'tastes', 'skills', 'asides', 'jei', 'backup'))
+                                         'bond', 'levels', 'tastes', 'skills', 'asides', 'jei', 'backup', 'mix', 'combat'))
     parser.add_argument('output', type=Path)
     parser.add_argument('--package', type=Path, required=True)
     parser.add_argument('--world', type=Path, required=True)
@@ -50,11 +50,7 @@ def main():
     if args.installed:
         packages.extend(sorted(path for path in (native.GAME / 'mods').glob('*.zip')
                                if not path.name.startswith((PREFIX + '_', ARCHIVE_PREFIX + '_'))))
-    launch = native.launch_background_game
-
-    if args.case in ('voice', 'speech', 'travel'):
-        native.launch_background_game = muted_audio(launch)
-    try:
+    with muted_audio(native, args.case in ('voice', 'speech', 'travel', 'mix')):
         if args.case == 'identity_other':
             os.environ['PTILOPSIS_ACCOUNT_CASE'] = 'different'
             args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -69,8 +65,6 @@ def main():
                 os.environ['TC_FIVE_GIFTS'] = '1' if args.installed else '0'
             run(packages, args.output, PROJECT / 'tests' / (args.case + '.gml'),
                 args.world, args.player, restart=args.case in ('field', 'support', 'voice', 'bond', 'backup'))
-    finally:
-        native.launch_background_game = launch
 
 
 if __name__ == '__main__':

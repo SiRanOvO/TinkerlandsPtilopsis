@@ -6,15 +6,15 @@
 
 白面鸮会陪你下洞穴、乘船和探岛。平时她会抚琴协战，当你的生命降到一半时，她会停下攻击，为你恢复生命和魔力。
 
-**1.0.0 · 仅支持单人模式。** 适用于 Tinkerlands 的 Steam 正式版，在 0.4.2.1 上验证。联机时不能通过信物召唤白面鸮。模组可独立使用，JEI 和 SiRan’s QoL 都是可选项。
+**1.0.1 · 仅支持单人模式。** 适用于 Tinkerlands 的 Steam 正式版，在 0.4.2.1 上验证。联机时不能通过信物召唤白面鸮。模组可独立使用，JEI 和 SiRan’s QoL 都是可选项。
 
 <p align="center">
-  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/summon-token.gif" width="720" alt="使用白面鸮的信物，书页展开，白面鸮从蓝色光阵中现身">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/summon-token.gif" width="720" alt="使用白面鸮的信物，书页展开，白面鸮从蓝色光阵中现身">
 </p>
 
 ## 安装与第一次召唤
 
-1. 退出游戏，从 [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) 下载 [`Ptilopsis_Among_the_Clouds_1.0.0.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/Ptilopsis_Among_the_Clouds_1.0.0.zip)，原样放入游戏安装目录下的 `mods` 文件夹。解压后重新压缩会影响配音读取。
+1. 退出游戏，从 [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) 下载 [`Ptilopsis_Among_the_Clouds_1.0.1.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/Ptilopsis_Among_the_Clouds_1.0.1.zip)，原样放入游戏安装目录下的 `mods` 文件夹。解压后重新压缩会影响配音读取。
 2. 在**普通工作台**制作「白面鸮的信物」。安装了 JEI 时，在普通模式搜索「白面鸮」即可查看配方。
 3. 把信物放进快捷栏，选中并使用一次。白面鸮不占居民住房，换回武器后仍会跟随。再次使用同一本信物让她离队，信物不会消耗。
 
@@ -27,32 +27,34 @@
 | 生力药水 | 3 | 个人汉化中显示为「治疗药水」 |
 | 魔能药水 | 3 | 个人汉化中显示为「魔力药水」 |
 
-使用过早期试玩包的玩家，请先移出旧的 `TrailCompanion` 或 `Ptilopsis_Among_the_Clouds` ZIP，只加载一份。已有的信物仍能使用，无需重新制作。
+升级时先移出旧的 `TrailCompanion` 或 `Ptilopsis_Among_the_Clouds` ZIP，只加载一份。已有的正常信物仍能使用，无需重新制作。旧版误制的问号物品不会自动转换为信物。
 
 ## 战术与治疗
 
 走近白面鸮，用原版 NPC 交互键对话。选择「并肩作战」，她会攻击附近视线内的敌人。选择「专心治疗」，她会停火。两种战术都会自动治疗。
 
+普攻的基础伤害为 10 加上角色生命上限的 14%。解锁脑啡肽后提高 10%，此后每升一级专精再增加 10 个百分点，最后取整。以 500 生命上限为例，初始为 80，专三为 112。实际伤害受游戏中的加成、暴击和敌人防御影响。
+
 <p align="center">
-  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/screenshot-conversation-zh.png" width="840" alt="与白面鸮交谈，可选择并肩作战或专心治疗，也可查看技能和赠送礼物">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/screenshot-conversation-zh.png" width="840" alt="与白面鸮交谈，可选择并肩作战或专心治疗，也可查看技能和赠送礼物">
 </p>
 
 生命降至 **50% 或以下**，白面鸮在范围内且没有墙壁遮挡时，第一声琴音立即生效。她会根据好感度使用当前最强的技能。「技能」页的勾号标示当前技能，脑啡肽右侧的三角图标标示专精等级。
 
 | 好感度与技能 | 范围 | 琴音 | 整轮生命恢复 | 整轮魔力恢复 | 冷却 |
 | --- | ---: | --- | ---: | ---: | ---: |
-| 低于 60% · 急救 | 7.5 格 | 3 声，每 0.75 秒一声 | 15% | 15% | 20 秒 |
-| 达到 60% · 脑啡肽 | 10 格 | 12 声，每 0.5 秒一声 | 30% | 20% | 30 秒 |
-| 脑啡肽 · 专精一 | 10 格 | 13 声，每 0.5 秒一声 | 32.5% | 20% | 27 秒 |
-| 脑啡肽 · 专精二 | 10 格 | 14 声，每 0.5 秒一声 | 35% | 20% | 23 秒 |
-| 脑啡肽 · 专精三 | 10 格 | 20 声，每 0.4 秒一声 | 50% | 30% | 20 秒 |
+| 低于 60% · 急救 | 7.5 格 | 3 声，每 0.75 秒一声 | 25% | 20% | 20 秒 |
+| 达到 60% · 脑啡肽 | 10 格 | 12 声，每 0.5 秒一声 | 40% | 25% | 30 秒 |
+| 脑啡肽 · 专精一 | 10 格 | 13 声，每 0.5 秒一声 | 45% | 30% | 27 秒 |
+| 脑啡肽 · 专精二 | 10 格 | 14 声，每 0.5 秒一声 | 50% | 35% | 23 秒 |
+| 脑啡肽 · 专精三 | 10 格 | 20 声，每 0.4 秒一声 | 60% | 40% | 20 秒 |
 
-表中比例分别按生命和魔力上限计算。生命恢复总量取整后分配到各声。急救每声、脑啡肽每三声恢复一次魔力，每次取上限的 5% 并取整，至少 1 点。实际恢复不超过剩余空间。
+生命和魔力分别按各自上限计算，整轮总量取整后分配到各次恢复。每声恢复生命，急救每声、脑啡肽每三声恢复一次魔力。实际恢复不超过剩余空间。
 
 冷却从第一声起算。离队、切区、超出距离或墙壁阻挡会中断余下琴音。重召、读档或训练都不会重置已有冷却。治疗中升阶，下次施放才采用新效果。
 
 <p align="center">
-  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/screenshot-skills-zh.png" width="840" alt="技能页显示急救与脑啡肽，当前已达到专精三">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/screenshot-skills-zh.png" width="840" alt="技能页显示急救与脑啡肽，当前已达到专精三">
 </p>
 
 ## 图鉴、送礼与专精训练
@@ -72,7 +74,7 @@
 **好感度达到 100% 后**，「赠送」变为「专精训练」。将材料放在角色背包中，悬停按钮查看持有量和需求量，点击送出该阶整套材料。刚好达到满好感的那份礼物不抵扣训练材料。三次训练可在同一天完成，专三后按钮消失。
 
 <p align="center">
-  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.0/screenshot-training-zh.png" width="840" alt="满好感后悬停专精训练，查看专精二的治疗效果与材料数量">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/screenshot-training-zh.png" width="840" alt="满好感后悬停专精训练，查看专精二的治疗效果与材料数量">
 </p>
 
 | 等级 | 材料 | 获取提示 |
@@ -89,9 +91,9 @@
 
 好感度达到 60% 后，普通闲聊、重召问候和安静待机发言各有 10% 的机会触发彩蛋。四段彩蛋对所有玩家开放，两处共用最近一次彩蛋记录。首次报到、旅行、战斗、治疗和送礼等事件的专用台词保持原样。
 
-七段日语配音用于报到、助理问候、深度睡眠、重新召唤问候、医疗进程开始、治疗模式和法术单元启动。其余场景使用短音。录音会完整播放，结束后再留 1 秒。期间切换战术、离队或重新交谈照常生效，新触发的声音跳过，不会延后补播。
+七段日语配音用于报到、助理问候、深度睡眠、重新召唤问候、医疗进程开始、治疗模式和法术单元启动。没有录音的对白仅显示文字。白面鸮跟随时不发出脚步声。说话时背景音乐自动减弱，话音结束后逐渐恢复。录音结束后留 1 秒间隔。期间切换战术、离队或重新交谈照常生效，新触发的声音跳过，不会延后补播。
 
-安装 SiRan’s QoL 后，打开**主菜单 → 模组设置 → 白面鸮**。对话音量默认为 45，调到 0 立即静音。聊天栏对白开关不影响当面对话。音量滑杆需要 QoL 1.6.0 或更新版本。偏好保存在本机 `Ptilopsis.ini`。简繁中文设置都显示简体中文，其他语言显示英文。
+安装 SiRan’s QoL 后，打开**主菜单 → 模组设置 → 白面鸮**。对话音量默认为 70，已有设置会保留，调到 0 立即静音。聊天栏对白开关不影响当面对话。音量滑杆需要 QoL 1.6.0 或更新版本。偏好保存在本机 `Ptilopsis.ini`。简繁中文设置都显示简体中文，其他语言显示英文。
 
 ## 存档与恢复
 

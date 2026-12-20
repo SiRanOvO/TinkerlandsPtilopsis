@@ -159,13 +159,8 @@ def main():
                 instrument(args.package,pack)
             packages.append(pack)
         script='ui_performance.gml' if args.interface else 'performance.gml'
-        launch=native.launch_background_game
-        if args.audio:
-            native.launch_background_game=muted_audio(launch)
-        try:
+        with muted_audio(native, args.audio):
             run(packages,args.output,ROOT/'tests'/script,args.world,args.player)
-        finally:
-            native.launch_background_game=launch
     summarize(args.output,args.package,args.profile,0 if args.interface else args.cycles,args.interface,args.audio)
 
 

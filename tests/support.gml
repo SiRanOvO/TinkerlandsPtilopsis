@@ -103,7 +103,7 @@ OnModUpdate(function() {
         if (_t==236 || _t==275 || _t==321) _q.shot="care-"+string(_t);
     }
     if (_t==635) {
-        if (!GQA_Check(_q.heals==12 && _p.hp==32 && _p.mp==9,"twelve notes restore 12 HP and 4 MP")) return;
+        if (!GQA_Check(_q.heals==12 && _p.hp==36 && _p.mp==10,"twelve notes restore 16 HP and 5 MP")) return;
         _p.x=_n.x+14; _p.y=_n.y+8; _p.phyX=_p.x; _p.phyY=_p.y;
     }
     if (_t==650) _n.interact(_p);

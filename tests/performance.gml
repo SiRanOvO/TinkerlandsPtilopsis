@@ -132,9 +132,7 @@ function TCP_End(_q,_p,_name) {
     if (_name=="blocked" && !TCP_Require(_hp==_q.hp,"wall was bypassed")) return;
     if (_q.present && (_name=="crowd" || _name=="one") && !TCP_Require(_hp<_q.hp,"no enemy damage in "+_name)) return;
     if (_q.present && _name=="care") {
-        // Same 150 gameplay frames as the original benchmark. The new skill continues beyond this sample.
-        var _healed=(_p.hp==22 && _p.mp==7) || (_p.hp==21 && _p.mp==5) || (_p.hp==22 && _p.mp==6);
-        if (!TCP_Require(_healed,"healing in first 2.5 seconds: "+string([_p.hp,_p.mp]))) return;
+        if (!TCP_Require(_p.hp==26 && _p.mp==8,"first aid in 2.5 seconds: "+string([_p.hp,_p.mp]))) return;
     }
     show_debug_message("TC_PERF "+json_stringify({name:_name,start:_q.start,finish:get_timer(),actors:_actors,
         mobs:instance_number(objMob),staged:array_length(_q.foes),distance:_q.moved,damage:_q.hp-_hp,
@@ -181,6 +179,7 @@ OnModUpdate(function() {
     if (!instance_exists(_p) || !MINIMAP.initialized || WORLD.currentRegion!=_p.netRegion) return;
     if (!_q.entered) {
         _q.entered=_now;
+        if (_q.present) TCP_Fn("npc_set_amity")(global.TrailCompanion.index,0);
         _p.x=1480; _p.y=1752; _p.phyX=_p.x; _p.phyY=_p.y;
         _p.canBeDamaged=false;
         show_debug_message("TC_READY "+string(_now));

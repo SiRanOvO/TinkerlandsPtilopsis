@@ -13,7 +13,7 @@ from content import compile_content
 from assets import voice
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 TITLE = '白面鸮·抚云间'
 ARCHIVE_PREFIX = 'Ptilopsis_Among_the_Clouds'
 SCRIPT_ID = 64530
@@ -29,8 +29,8 @@ def voice_archive():
     # voice line with buffer_load_partial and never parse samples as GML.
     audio = bytearray()
     table = {}
-    for key, rate, pcm, spoken in voice.clips(ROOT / 'assets/voice'):
-        table[key] = [len(audio), len(pcm), rate, spoken]
+    for key, rate, pcm in voice.clips(ROOT / 'assets/voice'):
+        table[key] = [len(audio), len(pcm), rate]
         audio.extend(pcm)
     member = ZipInfo('ptilopsis-' + sha256(audio).hexdigest()[:16] + '.pcm')
     # A stored, non-ZIP64 local header with an ASCII name and no extra fields.

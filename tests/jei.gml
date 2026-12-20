@@ -51,6 +51,13 @@ OnModUpdate(function(){
     if (!_q.shot) {
         var _make=_api.getRecipes, _r=_make(_q.index);
         if (!TJB_Check(array_get_index(_s.filtered,_q.index)>=0 && array_length(_r)==1 && array_length(_r[0].groups)==6,"name search and six-group recipe")) return;
+        var _uses=_api.getUses, _keys=["top_book02","mineral_silk","gold_ingot","rune_shard","potion_hp_50","potion_mp_50"];
+        var _rows=variable_global_get("__DB_ITEM");
+        for (var _i=0;_i<array_length(_keys);_i++) {
+            var _matches=0, _group=_r[0].groups[_i], _id=_group.ids[0], _paths=_uses(_id);
+            for (var _j=0;_j<array_length(_paths);_j++) if (_paths[_j].item==_q.index) _matches++;
+            if (!TJB_Check(_rows[_id][1]==_keys[_i] && _matches==1,"one reverse use for "+_keys[_i])) return;
+        }
         _q.shot=1;
     }
     if (_q.shot==12) {

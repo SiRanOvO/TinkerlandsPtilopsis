@@ -4,12 +4,25 @@ function TCW_Check(_ok,_message) {
     if (!_ok) game_end();
     return _ok;
 }
-OnModLoad(function(){global.TCW={frame:0,tick:0,shot:""};});
+OnModLoad(function(){
+    global.TCW={frame:0,tick:0,shot:""};
+    // An earlier ZIP in ModList's history makes it compact the spare rows.
+    if (variable_global_exists("__ML_UPDATE__")) {
+        ini_open("modlist.ini");
+        if (!ini_key_exists("items","_list")) {
+            ini_write_string("items","_list","OldWorkshop");
+            ini_write_string("items","OldWorkshop","OldWorkshop@removed");
+        }
+        ini_close();
+    }
+});
 function TCW_Input() {
     var _t=global.TCW.tick;
-    if (_t<166 || _t>189) return;
-    variable_global_set("__MOUSE_WINDOW_X__",649);
-    variable_global_set("__MOUSE_WINDOW_Y__",244);
+    if (_t<166 || (_t>189 && _t<211)) return;
+    var _hover=_t>=211, _z=GUI_SCALE/1.5;
+    variable_global_set("__MOUSE_WINDOW_X__",round(display_get_gui_width()/2+(_hover?-150:169)*_z));
+    variable_global_set("__MOUSE_WINDOW_Y__",round(display_get_gui_height()/2+(_hover?59:-26)*_z));
+    if (_hover) return;
     variable_global_set("__K_MENU_LEFT_CLICK_PRESSED",_t==177);
     variable_global_set("__K_MENU_LEFT_CLICK",_t>=177 && _t<180);
     variable_global_set("__K_MENU_LEFT_CLICK_RELEASED",_t==180);
@@ -58,6 +71,9 @@ OnModUpdate(function(){
         for (var _i=0;_i<array_length(_gui.recipes);_i++) {
             var _r=_gui.recipes[_i];
             if (_rows[_r][1]!="TrailCompanion@make_bell") continue;
+            var _name=TCW_Call("db_item")(_rows[_r][2],E_ITEM_DATA.name);
+            show_debug_message("BENCH product "+string([_rows[_r][2],_name,display_get_gui_width(),display_get_gui_height(),GUI_SCALE]));
+            if (!TCW_Check(_name=="白面鸮的信物","workbench preview resolves to the named token")) return;
             _gui.selectedItem=_i;
             show_debug_message("BENCH selected "+string([_i,_r,TCW_Call("recipe_is_unlocked")(_r),TCW_Call("craft_can_craft_item")(_r)]));
             var _available=_rows[_r][6] || TCW_Call("recipe_is_unlocked")(_r);
@@ -67,10 +83,19 @@ OnModUpdate(function(){
         TCW_Check(false,"missing manual in workbench list");
     }
     if (_q.tick==173) _q.shot="recipe";
-    if (_q.tick==206) _q.shot="crafted";
-    if (_q.tick==217) {
+    if (_q.tick==206) {
+        _q.shot="crafted";
         var _count=TCW_Call("container_count_item")(_bag,"TrailCompanion@bell");
         if (!TCW_Check(_count==1,"native craft button delivers one manual")) return;
+    }
+    if (_q.tick==262) {
+        // The native tooltip draws after OnModDrawGUIEnd. Capture the finished frame.
+        screen_save("@QA_GAME@hover.png");
+        var _item=Container.GetItem(_bag,0,0);
+        if (!TCW_Check(Item.GetProperty(_item,E_ITEM_DATA.id)=="TrailCompanion@bell" &&
+            Item.GetProperty(_item,E_ITEM_DATA.name)=="白面鸮的信物" &&
+            Item.GetProperty(_item,E_ITEM_DATA.description)=="召唤白面鸮或让她离队。",
+            "hovering the crafted token for 50 frames preserves its name and description")) return;
         show_debug_message("QOLPROBE_DONE");game_end();
     }
 });

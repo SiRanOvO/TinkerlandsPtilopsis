@@ -54,7 +54,7 @@ OnModUpdate(function() {
         if (!TCR_Require(instance_exists(_dialogue) && string_pos("治疗模式",_dialogue.text)>0,"heal-only selection confirmed on screen")) return;
     }
     if (_t==300) {
-        _p.hp=6;
+        _p.hp=4;
         _p.mp=_p.mpMax-0.5;
         _q.lastHP=_p.hp;
         _q.start=get_timer();
@@ -67,13 +67,14 @@ OnModUpdate(function() {
         show_debug_message("ENKEPHALIN "+string([_q.pulses,_elapsed,_q.lastHP,_p.hp,_p.mp]));
 
         var _mpExpected=_q.pulses<3 ? _p.mpMax-.5 : _p.mpMax;
-        if (!TCR_Require(_p.hp==_q.lastHP+1 && _p.mp==_mpExpected,"quiet healing and MP cap "+string(_q.pulses))) return;
+        var _pulse=(_q.pulses-1) mod 3;
+        if (!TCR_Require(_p.hp==_q.lastHP+(_pulse==1?2:1) && _p.mp==_mpExpected,"quiet healing and MP cap "+string(_q.pulses))) return;
         _q.lastHP=_p.hp;
         if (_q.pulses==1) _q.first=_elapsed;
-        if (_q.pulses==12 && !TCR_Require(_p.hp==18 && _elapsed-_q.first>5.2 && _elapsed-_q.first<6.1,"twelve notes spaced half a second apart")) return;
+        if (_q.pulses==12 && !TCR_Require(_p.hp==20 && _elapsed-_q.first>5.2 && _elapsed-_q.first<6.1,"twelve notes spaced half a second apart")) return;
         if (_q.pulses==13 && !TCR_Require(_elapsed-_q.first>=29.98 && _elapsed-_q.first<30.6,"30-second recharge between casts")) return;
         if (_q.pulses==24) {
-            if (!TCR_Require(_p.hp==30,"two complete phrases from 6 to 30 HP")) return;
+            if (!TCR_Require(_p.hp==36,"two complete phrases from 4 to 36 HP")) return;
             show_debug_message("QOLPROBE_DONE"); game_end();
         }
     }

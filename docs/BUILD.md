@@ -20,12 +20,12 @@ Use Python 3.10 or later, Windows PowerShell and System.Drawing on Windows. Play
 
 ```powershell
 python3 -B -X utf8 build.py --out-dir build
-Get-FileHash -Algorithm SHA256 -LiteralPath 'build/Ptilopsis_Among_the_Clouds_1.0.0.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath 'build/Ptilopsis_Among_the_Clouds_1.0.1.zip'
 ```
 
-[构建器](../build.py)只读取原始图片与声音。像素坐标由[贴图代码](../assets/TrailTextures.cs)决定。语音按原始采样率排列在 ZIP 首个未压缩成员中，另由[音频脚本](../assets/voice.py)合成三段短音和琴声。不要对产物再次压缩。玩家无需安装 FFmpeg、Python 或额外的游戏库。
+[构建器](../build.py)只读取原始图片与声音。像素坐标由[贴图代码](../assets/TrailTextures.cs)决定。[音频脚本](../assets/voice.py)将七段日语配音按原始采样率排列在 ZIP 首个未压缩成员中。不要对产物再次压缩。玩家无需安装 FFmpeg、Python 或额外的游戏库。
 
-[The builder](../build.py) reads the source media without modifying it. [Texture code](../assets/TrailTextures.cs) uses fixed coordinates. The first ZIP member stores uncompressed samples at their source rates. [The audio script](../assets/voice.py) also generates three cues and a zither passage. Do not repack the ZIP. Players need no FFmpeg, Python or separate runtime library.
+[The builder](../build.py) reads the source media without modifying it. [Texture code](../assets/TrailTextures.cs) uses fixed coordinates. [The audio script](../assets/voice.py) packs the seven Japanese recordings into the first ZIP member as uncompressed samples at their source rates. Do not repack the ZIP. Players need no FFmpeg, Python or separate runtime library.
 
 ## 存档验收 / Save checks
 

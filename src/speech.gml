@@ -64,7 +64,7 @@ function TrailCompanion_Say(_s,_cue,_interval,_ambient=false,_dx=0) {
     if (_cue=="onboard") TrailCompanion_Voice(_s,"onboard");
     if (_key=="join" && _i==0) TrailCompanion_Voice(_s,"greeting");
     if (_key=="ownerJoin") TrailCompanion_Voice(_s,_i==0?"greeting":"hello");
-    if (_cue=="idle") TrailCompanion_Voice(_s,_key=="idle"&&_i==0?"nap":"doze");
+    if (_key=="idle" && _i==0) TrailCompanion_Voice(_s,"nap");
     if (_cue=="heal") TrailCompanion_Voice(_s,_i==0?"care":"quiet");
     if (_cue=="fire" && _i==1) TrailCompanion_Voice(_s,"battle");
 }

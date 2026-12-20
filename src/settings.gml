@@ -11,11 +11,11 @@ function TrailCompanion_Personal() {
 
 function TrailCompanion_Preferences(_s) {
     _s.chatEnabled=true;
-    _s.volume=45;
+    _s.volume=70;
     if (!file_exists("Ptilopsis.ini")) return;
     ini_open("Ptilopsis.ini");
     _s.chatEnabled=ini_read_real("companion","chat",1)!=0;
-    _s.volume=clamp(round(ini_read_real("companion","volume",45)),0,100);
+    _s.volume=clamp(round(ini_read_real("companion","volume",_s.volume)),0,100);
     ini_close();
 }
 
@@ -31,7 +31,7 @@ function TrailCompanion_WriteVolume(_value) {
     if (_value==0) TrailCompanion_ReleaseVoice(_s);
     else if (_s.channel!=-1 && audio_is_playing(_s.channel))
         audio_sound_gain(_s.channel,TrailCompanion_VoiceGain(_s),0);
-    else TrailCompanion_Voice(_s,"hello",true);
+    else TrailCompanion_Voice(_s,"hello");
 }
 
 function TrailCompanion_WriteChat(_value) {
@@ -53,7 +53,7 @@ function TrailCompanion_RegisterSettings(_s) {
     if (variable_struct_get(_api,"integerOptions")==true) {
         array_push(_options,{id:"volume",kind:"integer",minimum:0,maximum:100,
             name:TrailCompanion_Label("Voice volume","对话音量"),
-            description:TrailCompanion_Label("Includes zither cues.", "同时调节琴声。"),
+            description:TrailCompanion_Label("Music softens during speech.", "说话时背景音乐会自动降低。"),
             read:TrailCompanion_ReadVolume,write:TrailCompanion_WriteVolume});
     }
     array_push(_options,{id:"chat",name:TrailCompanion_Label("Chat messages","聊天栏对白"),

@@ -34,7 +34,8 @@ OnModUpdate(function() {
     var _recipes=variable_global_get("__DB_RECIPE"), _r=0;
     for (var _i=0;_i<array_length(_recipes);_i++) {
         var _v=_recipes[_i];
-        if (is_array(_v) && _v[1]=="TrailCompanion@make_bell" && _v[2]==_id) _r++;
+        if (is_array(_v) && _v[1]=="TrailCompanion@make_bell" && _v[2]=="TrailCompanion@bell" &&
+            ds_map_find_value(variable_global_get("__DICTIONARY_DB_ITEM__"),_v[2])==_id) _r++;
     }
     var _art=global.TrailCompanion.art;
     var _ok=_q.language==variable_global_get("__LANG_ENUM") && _n==1 && _b==1 && _r==1 &&

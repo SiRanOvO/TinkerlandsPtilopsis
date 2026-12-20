@@ -28,9 +28,11 @@ function TrailCompanion_Assist(_s,_n,_p) {
     _s.playTime=68;
     _s.pluck=18;
     _s.facing=_target.x<_n.x ? -1 : 1;
-    // The original speed left the bolt short of a target 145 px away.
+    // Scale with the player even when they switch to a tool or the token.
+    // Keep native magic bonuses, critical hits, defence and kill credit.
+    var _damage=round((10+.14*_p.hpMax)*(1+.10*_s.level));
     Combat.CreateAmmo(_n.x,_n.y-6,E_AMMOS.magic_fairy_straight,_dir,2,E_TEAMS.friendly,
-        _p,9,E_DAMAGE_TYPE.magic,false,false);
+        _p,_damage,E_DAMAGE_TYPE.magic,false,false);
     _s.attack=60;
     TrailCompanion_BattleLine(_s,_target.x-_p.x);
 }

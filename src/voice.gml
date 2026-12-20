@@ -32,14 +32,9 @@ function TrailCompanion_LoadVoice(_s,_key) {
     return _sound;
 }
 
-function TrailCompanion_StopVoice(_s) {
+function TrailCompanion_ReleaseVoice(_s) {
     if (_s.channel!=-1 && audio_is_playing(_s.channel)) audio_stop_sound(_s.channel);
     _s.channel=-1;
-    _s.speaking=false;
-}
-
-function TrailCompanion_ReleaseVoice(_s) {
-    TrailCompanion_StopVoice(_s);
     var _names=variable_struct_get_names(_s.voiceBank);
     for(var _i=0;_i<array_length(_names);_i++) {
         var _pair=variable_struct_get(_s.voiceBank,_names[_i]);
@@ -52,36 +47,65 @@ function TrailCompanion_ReleaseVoice(_s) {
 }
 
 function TrailCompanion_VoiceGain(_s) {
-    return variable_global_get("__USER_OPTIONS").volumeSFX*_s.volume/100;
+    var _options=variable_global_get("__USER_OPTIONS");
+    return _options.volumeMaster*_options.volumeSFX*_s.volume/100;
 }
 
 function TrailCompanion_LineBusy(_s) {
-    return _s.speaking && (get_timer()<_s.voiceAt || audio_is_playing(_s.channel));
+    return _s.channel!=-1 && (get_timer()<_s.voiceAt || audio_is_playing(_s.channel));
 }
 
-function TrailCompanion_Voice(_s,_key,_manual=false) {
-    if (!audio_system_is_available()) return;
-    // A new interaction may replace a short cue. Never replace a recording
-    // or queue a response that would play after its context has gone.
-    if (_s.speaking) {
-        if (TrailCompanion_LineBusy(_s)) return;
-    } else if (_manual) TrailCompanion_StopVoice(_s);
-    else if (get_timer()<_s.voiceAt || (_s.channel!=-1 && audio_is_playing(_s.channel))) return;
+// Native music fades are applied to mus* assets, including both sides of a
+// crossfade. Only lower audible music. The game continues its own fade to
+// the current target as soon as the line ends. Never change the music slider.
+function TrailCompanion_Mix(_s,_now) {
+    if (is_undefined(_s.music)) {
+        _s.music=[];
+        var _sounds=asset_get_ids(asset_sound);
+        for (var _i=0;_i<array_length(_sounds);_i++) {
+            if (string_pos("mus",audio_get_name(_sounds[_i]))==1) array_push(_s.music,_sounds[_i]);
+        }
+    }
+    var _options=variable_global_get("__USER_OPTIONS");
+    var _limit=.10*_options.volumeMaster*_options.volumeMusic;
+    for (var _i=0;_i<array_length(_s.music);_i++) {
+        var _song=_s.music[_i];
+        if (audio_is_playing(_song) && audio_sound_get_gain(_song)>_limit)
+            audio_sound_gain(_song,_limit,100);
+    }
+    _s.nextMix=_now+100000;
+}
+
+function TrailCompanion_UpdateVoice(_s) {
+    var _now=get_timer();
+    if (_now<_s.nextMix) return;
+    if (audio_is_playing(_s.channel)) {
+        var _gain=TrailCompanion_VoiceGain(_s);
+        if (_gain<=0) {TrailCompanion_ReleaseVoice(_s);return;}
+        if (abs(audio_sound_get_gain(_s.channel)-_gain)>.001) audio_sound_gain(_s.channel,_gain,50);
+        TrailCompanion_Mix(_s,_now);
+    } else if (_now>=_s.voiceAt) {
+        if (_s.releasePending) TrailCompanion_ReleaseVoice(_s);
+        else _s.channel=-1;
+    }
+}
+
+function TrailCompanion_Voice(_s,_key) {
+    if (!audio_system_is_available() || TrailCompanion_LineBusy(_s)) return;
     var _gain=TrailCompanion_VoiceGain(_s);
     if (_gain<=0) return;
     var _clip=variable_struct_get(_s.voiceBank,_key);
     var _sound=is_undefined(_clip) ? TrailCompanion_LoadVoice(_s,_key) : _clip[0];
     if (_sound==-1) return;
     _s.channel=audio_play_sound(_sound,1,false,_gain);
-    _s.speaking=_s.channel!=-1 && variable_struct_get(_s.voiceTable,_key)[3];
+    if (_s.channel==-1) return;
     // Give every recorded line its full duration and one second of silence.
-    var _seconds=_s.speaking ? audio_sound_length(_s.channel) : 0;
-    _s.voiceAt=get_timer()+ceil((_seconds+1)*1000000);
+    var _now=get_timer();
+    _s.voiceAt=_now+ceil((audio_sound_length(_s.channel)+1)*1000000);
+    TrailCompanion_Mix(_s,_now);
 }
 
 function TrailCompanion_TalkVoice(_s,_topic) {
     if (_topic=="ownerHello") _topic="hello";
-    if (_topic=="asideNap") _topic="doze";
-    if (!variable_struct_exists(_s.voiceTable,_topic)) _topic="hum";
-    TrailCompanion_Voice(_s,_topic,true);
+    if (variable_struct_exists(_s.voiceTable,_topic)) TrailCompanion_Voice(_s,_topic);
 }

@@ -1,29 +1,21 @@
-# 白面鸮·抚云间 1.0.0
+# 白面鸮·抚云间 1.0.1
 
 ## 简体中文
 
-本模组的灵感来自《明日方舟》中白面鸮的「抚云间」时装。
+修复了与 ModList 一起使用时的信物制作问题。工作台曾将「白面鸮的信物」显示为 `Missing item`，做出来的是问号物品，鼠标悬停时可能导致游戏崩溃。
 
-**仅支持单人模式。** 在工作台制作「白面鸮的信物」，把书放进快捷栏使用，白面鸮就会随你一起出发。再用一次可以让她离队，不消耗信物，也不占用居民住房。
+- **战斗与治疗**　普攻伤害随角色生命上限、脑啡肽解锁和专精等级提高。急救一轮可恢复生命上限的 25% 和魔力上限的 20%，脑啡肽从 40% 和 25% 起，专三达到 60% 和 40%。触发条件和冷却时间不变。
+- **声音**　白面鸮跟随时不再发出密集的脚步声。保留七段日语原声，移除合成短音和额外的合成琴声。说话时背景音乐自动减弱，结束后逐渐恢复。对话音量默认值从 45 调至 70，已有设置会保留。
 
-- **随行与战斗**　白面鸮能跟你下洞穴、上船和探索外岛。和她交谈，可以选择「并肩作战」或「专心治疗」。两种战术都会在生命降到一半时自动施救。
-- **好感与专精**　从 NPC 图鉴查看她的礼物喜好。好感达到 60% 时，急救升级为脑啡肽。满好感后可以用三组材料完成专精训练，专三可恢复生命上限的 50% 和魔力上限的 30%。
-- **对话与琴声**　包含七段日语语音。达到 60% 好感后，当面交谈和聊天栏中还可能出现额外对白。切换战术和离队都不会打断正在播放的台词。
-- **存档恢复**　跟随、战术及专精随角色保存。最新的同伴记录不可用时，自动恢复上一份有效的同版本记录。无法恢复时会在使用信物时提示，并保留原记录。
-
-退出游戏后，将 `Ptilopsis_Among_the_Clouds_1.0.0.zip` 原样放进游戏的 `mods` 文件夹。旧试玩玩家请先移出旧版 ZIP，已有信物仍能使用。JEI 可查询信物配方。安装 SiRan’s QoL 后可在主菜单调节音量和聊天栏对白。两者均为可选模组。
+**升级说明**　仅支持单人模式。退出游戏，用 `Ptilopsis_Among_the_Clouds_1.0.1.zip` 替换旧版 ZIP，只保留一份。已有的正常信物可继续使用。此前误制的问号物品不会自动变成信物。
 
 ## English
 
-This mod is inspired by Ptilopsis’s *Among the Clouds* outfit in *Arknights*.
+Fixed a conflict with ModList that could show Ptilopsis's Token as `Missing item` at the Working Table. Crafting could produce a question-mark item and hovering over it could crash the game.
 
-**Single-player only.** Craft **Ptilopsis's Token** at a Working Table and use it from your hotbar to call her to your side. Use the book again to dismiss her. The token is reusable and Ptilopsis needs no housing.
+- **Combat and healing**　Basic attack damage now scales with your maximum HP. Unlocking Enkephalin and training each mastery rank increase it further. A full First aid cast restores 25% of maximum HP and 20% of maximum MP. Enkephalin starts at 40% HP and 25% MP and reaches 60% HP and 40% MP at M3. The healing threshold and cooldowns are unchanged.
+- **Sound**　Ptilopsis now follows you without the rapid footsteps. All seven Japanese recordings remain. The synthesized cues and extra zither passage have been removed. Music softens while she speaks and fades back in afterwards. Voice volume now defaults to 70 instead of 45. Your saved setting carries over.
 
-- **Travel and combat**　Explore caves and islands together, on foot or aboard your ship. Talk to her to switch between **Engage** and **Heal only**. Both tactics provide automatic healing at half HP or less.
-- **Amity and mastery**　Check her gift preferences in the Codex. At 60% amity, Enkephalin replaces First aid. At full amity, bring three sets of materials to train Enkephalin. A complete M3 cast restores up to 50% of maximum HP and 30% of maximum MP.
-- **Voice and music**　Includes seven Japanese recordings. Extra lines can appear in conversation and chat at 60% amity or higher. Changing tactics or dismissing Ptilopsis lets the current recording finish.
-- **Save recovery**　Following, tactics and mastery are saved with your character. If the latest companion record is unreadable, the mod restores the previous valid record of the same format. If recovery is unavailable, using the token displays a warning and preserves your data.
-
-Close the game and place the original `Ptilopsis_Among_the_Clouds_1.0.0.zip` in the game's `mods` folder. Remove earlier test ZIPs first. Your existing token still works. Optional integrations include recipe lookup in JEI and volume and chat settings in SiRan’s QoL.
+**Upgrading**　Single-player only. Close the game and replace the previous ZIP with `Ptilopsis_Among_the_Clouds_1.0.1.zip`. Keep only one copy. Existing tokens still work. Previously crafted question-mark items are not converted into tokens.
 
 [简体中文说明](../README.md) · [English guide](README.en.md) · [素材与署名 / Credits](CREDITS.md)

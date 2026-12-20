@@ -101,7 +101,7 @@ function TrailCompanion_OrdersInput(_s,_d) {
     if (_s.quiet==(_choice==1)) return;
     if (TrailCompanion_SaveOrders(_s,true,_choice==1,_s.readyAt)) {
         _s.topic=_s.quiet ? "quiet" : "cover";
-        TrailCompanion_Voice(_s,_s.quiet?"quiet":"ack",true);
+        if (_s.quiet) TrailCompanion_Voice(_s,"quiet");
         _s.pluck=0;
         if (_s.chime<=0) _s.playTime=0;
     }

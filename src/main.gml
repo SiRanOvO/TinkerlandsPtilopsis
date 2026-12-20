@@ -7,8 +7,8 @@ OnModLoad(function() {
         actor:noone, player:noone, active:false, locale:-1, index:-1, cooldown:0, orderIssue:"",
         region:-1, island:"", recover:0, attack:0, art:undefined,
         settingsReady:false, voiceBank:{}, voiceFile:undefined, voiceTable:json_parse(@VOICE_TABLE@),
-        channel:-1, voiceAt:0, speaking:false, releasePending:false,
-        treatments:TrailCompanion_Treatments(), manaRate:.05, mastery:0,
+        channel:-1, voiceAt:0, releasePending:false, music:undefined, nextMix:0,
+        treatments:TrailCompanion_Treatments(), mastery:0,
         amity:TrailCompanion_Native("npc_get_amity"), giftIcon:asset_get_index("sprGUIIngameIconGiftNPC"),
         quiet:false, readyAt:0, ritual:undefined, chime:0, pluck:0, pulses:0, triage:0,
         dialogue:noone, printed:"", printScale:0, dialogueLanguage:-1, visits:0, pressed:-1, hover:-1, npcUI:asset_get_index("objGUINPCController"),
@@ -96,6 +96,7 @@ function TrailCompanion_Arrive(_s,_p) {
     var _n=_s.create(_at[0],_at[1],_s.index,_p.netRegion);
     if (!instance_exists(_n)) return false;
     _n.despawnEnabled=false;
+    _n.sndDoesStepSound=false;
     _n.draw="TrailCompanion_DrawActor";
     _s.facing=(_n.x>_p.x ? -1 : 1);
     _s.playTime=0;
@@ -126,7 +127,7 @@ function TrailCompanion_Arrive(_s,_p) {
 
 OnModUpdate(function() {
     var _s=global.TrailCompanion;
-    if (_s.releasePending && !TrailCompanion_LineBusy(_s)) TrailCompanion_ReleaseVoice(_s);
+    if (_s.channel!=-1) TrailCompanion_UpdateVoice(_s);
     if (!_s.settingsReady) TrailCompanion_RegisterSettings(_s);
     var _content=variable_global_get("__TrailCompanion_Content");
     if (_content.status!="ok" || is_undefined(_s.art)) return;
@@ -172,7 +173,6 @@ OnModUpdate(function() {
                 _s.facing=_p.x<_s.actor.x ? -1 : 1;
                 _s.playTime=68;
                 _s.pluck=18;
-                TrailCompanion_Voice(_s,"zither");
             }
             _s.ritual=undefined;
         }

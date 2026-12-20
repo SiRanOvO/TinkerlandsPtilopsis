@@ -23,15 +23,9 @@ function TrailCompanion_PrintTalk(_s,_text,_cx,_cy,_z) {
     }
 }
 
-function TrailCompanion_Number(_number) {
-    return string_format(_number,0,frac(_number)==0?0:1);
-}
-
 function TrailCompanion_RecoveryText(_s,_skill) {
-    var _hp=TrailCompanion_Number(_skill.health*100);
-    var _mp=TrailCompanion_Number(_s.manaRate*100*(_skill.notes div _skill.manaEvery));
-    var _line=string_replace(_s.words.recovery,"{hp}",_hp);
-    return string_replace(_line,"{mp}",_mp);
+    var _line=string_replace(_s.words.recovery,"{hp}",string(_skill.health));
+    return string_replace(_line,"{mp}",string(_skill.mana));
 }
 
 function TrailCompanion_StudyFrame(_s) {
