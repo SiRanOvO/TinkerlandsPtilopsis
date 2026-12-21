@@ -6,7 +6,7 @@ This mod is inspired by Ptilopsis’s *Among the Clouds* outfit in *Arknights*.
 
 Ptilopsis travels with you through caves, aboard ships and across islands. She can attack nearby enemies with her zither. When you drop to half health, she stops attacking to heal you.
 
-**Version 1.0.1 · Single-player only.** Tested on Tinkerlands 0.4.2.1, Steam public build. You cannot summon Ptilopsis in multiplayer. The mod runs on its own. JEI and SiRan’s QoL are optional.
+**Version 1.0.2 · Single-player only.** Tested on the Steam public release of Tinkerlands 0.4.2.1. You cannot summon Ptilopsis in multiplayer. The mod runs on its own. JEI and SiRan’s QoL are optional.
 
 <p align="center">
   <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/summon-token.gif" width="720" alt="Using Ptilopsis's Token opens the book and summons Ptilopsis in a ring of blue light">
@@ -14,7 +14,7 @@ Ptilopsis travels with you through caves, aboard ships and across islands. She c
 
 ## Installation and first summon
 
-1. Close Tinkerlands, download [`Ptilopsis_Among_the_Clouds_1.0.1.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/Ptilopsis_Among_the_Clouds_1.0.1.zip) from [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) and put it in the game's `mods` folder. Keep the ZIP intact. Repacking can break voice playback.
+1. Close Tinkerlands, download [`Ptilopsis_Among_the_Clouds_1.0.2.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.2/Ptilopsis_Among_the_Clouds_1.0.2.zip) from [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) and put it in the game's `mods` folder. Keep the ZIP intact. Repacking can break voice playback.
 2. Craft **Ptilopsis's Token** at a **Working Table**. With JEI installed, search for `Ptilopsis` to view the recipe.
 3. Put the book on your hotbar, select it and use it once. Ptilopsis follows you even when you switch to a weapon. She needs no housing. Use the same book again to dismiss her. The token stays in your inventory.
 
@@ -33,7 +33,9 @@ When upgrading, remove the old `TrailCompanion` or `Ptilopsis_Among_the_Clouds` 
 
 Walk up to Ptilopsis and use the normal NPC interaction key. Choose **Engage** to let her attack nearby enemies in sight or **Heal only** to hold fire. Both modes heal automatically.
 
-Base damage is 10 plus 14% of your maximum HP. Unlocking Enkephalin adds 10%, then each mastery rank adds another 10 percentage points. Round the result to the nearest integer. At 500 maximum HP, this gives 80 initially and 112 at M3. Bonuses, critical hits and enemy defence affect the damage dealt.
+Ptilopsis takes no enemy damage while following you. She targets the closest visible enemy less than 15 tiles from you and at most 18 tiles from her. With a steady target she fires a magic bolt about every 0.6 seconds.
+
+Base damage is 20 plus 66% of your maximum HP. Unlocking Enkephalin adds 10%, then each mastery rank adds another 10 percentage points. Round the result to the nearest integer. At 500 maximum HP, this gives 350 initially, 385 when Enkephalin unlocks and 490 at M3. Bonuses, critical hits and enemy defence affect the damage dealt.
 
 <p align="center">
   <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/screenshot-conversation-en.png" width="840" alt="Ptilopsis's dialogue with the Engage, Heal only, Skills and Gift options">
@@ -43,19 +45,21 @@ When you are at **50% HP or less**, within range and in line of sight, the first
 
 | Amity and skill | Range | Notes | Total HP | Total MP | Cooldown |
 | --- | ---: | --- | ---: | ---: | ---: |
-| Below 60% · First aid | 7.5 tiles | 3 at 0.75 s intervals | 25% | 20% | 20 s |
-| At least 60% · Enkephalin | 10 tiles | 12 at 0.5 s intervals | 40% | 25% | 30 s |
-| Enkephalin M1 | 10 tiles | 13 at 0.5 s intervals | 45% | 30% | 27 s |
-| Enkephalin M2 | 10 tiles | 14 at 0.5 s intervals | 50% | 35% | 23 s |
-| Enkephalin M3 | 10 tiles | 20 at 0.4 s intervals | 60% | 40% | 20 s |
+| Below 60% · First aid | 7.5 tiles | 3 at 0.5 s intervals | 50% | 40% | 12 s |
+| At least 60% · Enkephalin | 10 tiles | 12 at 0.3 s intervals | 70% | 55% | 16 s |
+| Enkephalin M1 | 10 tiles | 13 at 0.3 s intervals | 80% | 65% | 14 s |
+| Enkephalin M2 | 10 tiles | 14 at 0.3 s intervals | 90% | 75% | 12 s |
+| Enkephalin M3 | 10 tiles | 20 at 0.25 s intervals | 100% | 90% | 10 s |
 
 Percentages apply to your maximum HP and MP. Each total is rounded once and spread across its recovery pulses. Every note restores HP. First aid restores MP on every note and Enkephalin every third note. Neither bar can exceed its maximum.
 
-The cooldown starts on the first note. Dismissing Ptilopsis, changing areas, moving out of range or breaking line of sight interrupts the remaining notes. Resummoning her, reloading a save or training a skill keeps its existing cooldown. Training during a performance affects the next cast.
+The first note locks on to you and starts the cooldown. You can dash, ride out of range or move behind a wall in the same area without losing the remaining notes. Dismissal, changing areas or player death interrupts the cast. Resummoning her, reloading a save or training a skill keeps its existing cooldown. Training during a performance affects the next cast.
 
 <p align="center">
   <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/screenshot-skills-en.png" width="840" alt="The Skills page shows First aid and the active Enkephalin skill at Mastery 3">
 </p>
+
+The skill and training screenshots are from 1.0.1. See the table above for current recovery amounts and cooldowns.
 
 ## Gifts, the Codex and training
 

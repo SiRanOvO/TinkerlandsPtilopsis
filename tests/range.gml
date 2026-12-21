@@ -57,16 +57,16 @@ OnModUpdate(function(){
     }
     if (_t==239 && !TR_Check(_p.hp==16,"no treatment one pixel beyond ten tiles")) return;
     if (_t==250) {
-        if (!TR_Check(_p.hp==17 && point_distance(_p.x,_p.y,_n.x,_n.y)==160,"first note exactly ten tiles away")) return;
+        if (!TR_Check(_p.hp==18 && point_distance(_p.x,_p.y,_n.x,_n.y)==160,"first note exactly ten tiles away")) return;
         _q.shot="ten-tiles";
     }
     if (_t==255) TR_Wall(1);
     if (_t==287) {
-        if (!TR_Check(_p.hp==17,"adding a wall interrupts the next note")) return;
+        if (!TR_Check(_p.hp>18,"a new wall does not interrupt an acquired treatment")) return;
         TR_Wall(0);
     }
-    if (_t==369) {
-        if (!TR_Check(_p.hp==17 && _p.mp==4,"breaking the wall does not bypass cooldown")) return;
+    if (_t==500) {
+        if (!TR_Check(_p.hp==40 && _p.mp==15,"complete treatment after passing behind cover")) return;
         show_debug_message("QOLPROBE_DONE");game_end();
     }
 });

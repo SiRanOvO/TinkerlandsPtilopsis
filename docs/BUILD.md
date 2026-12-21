@@ -20,7 +20,7 @@ Use Python 3.10 or later, Windows PowerShell and System.Drawing on Windows. Play
 
 ```powershell
 python3 -B -X utf8 build.py --out-dir build
-Get-FileHash -Algorithm SHA256 -LiteralPath 'build/Ptilopsis_Among_the_Clouds_1.0.1.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath 'build/Ptilopsis_Among_the_Clouds_1.0.2.zip'
 ```
 
 [构建器](../build.py)只读取原始图片与声音。像素坐标由[贴图代码](../assets/TrailTextures.cs)决定。[音频脚本](../assets/voice.py)将七段日语配音按原始采样率排列在 ZIP 首个未压缩成员中。不要对产物再次压缩。玩家无需安装 FFmpeg、Python 或额外的游戏库。

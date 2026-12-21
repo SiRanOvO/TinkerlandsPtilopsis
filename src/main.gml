@@ -96,6 +96,9 @@ function TrailCompanion_Arrive(_s,_p) {
     var _n=_s.create(_at[0],_at[1],_s.index,_p.netRegion);
     if (!instance_exists(_n)) return false;
     _n.despawnEnabled=false;
+    // Native visitor HP persists across encounters. Only the summoned
+    // companion is exempt from enemy hits, never the player or other NPCs.
+    _n.canBeDamaged=false;
     _n.sndDoesStepSound=false;
     _n.draw="TrailCompanion_DrawActor";
     _s.facing=(_n.x>_p.x ? -1 : 1);
@@ -178,8 +181,11 @@ OnModUpdate(function() {
         }
         else if (_r.enter && _r.age<36) return;
     }
-    if (!_s.active || _p.isDead) return;
-    if (instance_exists(_s.actor) && (_s.region!=_p.netRegion || _s.island!=WORLD.name)) {
+    if (!_s.active) return;
+    var _changedArea=_s.region!=_p.netRegion || _s.island!=WORLD.name;
+    if (_p.isDead || _changedArea) _s.pulses=0;
+    if (_p.isDead) return;
+    if (_changedArea && instance_exists(_s.actor)) {
         _s.fromRegion=_s.region;
         _s.returning=_s.island!=WORLD.name && !WORLD.isRandomIsland;
         TrailCompanion_Leave(_s);
@@ -200,7 +206,6 @@ OnModUpdate(function() {
     var _n=_s.actor;
     if (_n.isDead || _n.hp<=0) {
         TrailCompanion_Leave(_s);
-        _s.recover=600;
         return;
     }
     // Closing a native dialogue re-enables the visitor AI. Keep this NPC's

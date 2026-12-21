@@ -68,13 +68,16 @@ OnModUpdate(function() {
 
         var _mpExpected=_q.pulses<3 ? _p.mpMax-.5 : _p.mpMax;
         var _pulse=(_q.pulses-1) mod 3;
-        if (!TCR_Require(_p.hp==_q.lastHP+(_pulse==1?2:1) && _p.mp==_mpExpected,"quiet healing and MP cap "+string(_q.pulses))) return;
+        if (!TCR_Require(_p.hp==_q.lastHP+(_pulse==1?3:2) && _p.mp==_mpExpected,"quiet healing and MP cap "+string(_q.pulses))) return;
         _q.lastHP=_p.hp;
         if (_q.pulses==1) _q.first=_elapsed;
-        if (_q.pulses==12 && !TCR_Require(_p.hp==20 && _elapsed-_q.first>5.2 && _elapsed-_q.first<6.1,"twelve notes spaced half a second apart")) return;
-        if (_q.pulses==13 && !TCR_Require(_elapsed-_q.first>=29.98 && _elapsed-_q.first<30.6,"30-second recharge between casts")) return;
+        if (_q.pulses==12) {
+            if (!TCR_Require(_p.hp==32 && _elapsed-_q.first>3 && _elapsed-_q.first<3.9,"twelve notes spaced 0.3 seconds apart")) return;
+            _p.hp=4;_q.lastHP=4;
+        }
+        if (_q.pulses==13 && !TCR_Require(_elapsed-_q.first>=15.98 && _elapsed-_q.first<16.6,"16-second recharge between casts")) return;
         if (_q.pulses==24) {
-            if (!TCR_Require(_p.hp==36,"two complete phrases from 4 to 36 HP")) return;
+            if (!TCR_Require(_p.hp==32,"two complete phrases, each from 4 to 32 HP")) return;
             show_debug_message("QOLPROBE_DONE"); game_end();
         }
     }

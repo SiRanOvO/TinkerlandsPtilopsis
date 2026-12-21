@@ -91,7 +91,7 @@ OnModUpdate(function() {
     if (_t==215) {
         show_debug_message("GUIDE baseline "+string([_p.hp,_p.mp,_p.hpMax,_p.mpMax]));
         if (!GQA_Check(_p.hp==21 && _p.hpMax==40,"no automatic aid above half HP")) return;
-        _p.hp=20; _p.mp=5;
+        _p.hp=12; _p.mp=5;
         _q.lastHP=_p.hp; _q.lastMP=_p.mp;
     }
     if (_t>215 && _t<=635) {
@@ -103,7 +103,7 @@ OnModUpdate(function() {
         if (_t==236 || _t==275 || _t==321) _q.shot="care-"+string(_t);
     }
     if (_t==635) {
-        if (!GQA_Check(_q.heals==12 && _p.hp==36 && _p.mp==10,"twelve notes restore 16 HP and 5 MP")) return;
+        if (!GQA_Check(_q.heals==12 && _p.hp==40 && _p.mp==16,"twelve notes restore 28 HP and 11 MP")) return;
         _p.x=_n.x+14; _p.y=_n.y+8; _p.phyX=_p.x; _p.phyY=_p.y;
     }
     if (_t==650) _n.interact(_p);

@@ -27,8 +27,8 @@ function TL_Offer(_q) {
 OnModDraw(function(){TL_Offer(global.TL);});
 OnModLoad(function(){
     global.TL={frame:0,tick:0,shot:"",rank:0,between:0,notes:0,prev:0,first:0,
-        names:["59","60","M1","M2","M3"],amounts:[10,16,18,20,24],mana:[4,5,6,7,8],
-        counts:[3,12,13,14,20],beats:[.75,.5,.5,.5,.4],cooldowns:[20,30,27,23,20]};
+        names:["59","60","M1","M2","M3"],amounts:[20,28,32,36,40],mana:[8,11,13,15,18],
+        counts:[3,12,13,14,20],beats:[.5,.3,.3,.3,.25],cooldowns:[12,16,14,12,10]};
 });
 OnModUpdate(function(){
     var _q=global.TL; _q.frame++;
@@ -60,7 +60,7 @@ OnModUpdate(function(){
     if (_t<220)return;
     if (_t==220) {
         if (!TL_Check(TL_Fn("npc_get_amity")(_id)==59&&_p.hpMax==40&&_p.mpMax==20,"59 amity, 40 HP and 20 MP fixture"))return;
-        _p.hp=10;_p.mp=2;_q.last=10;_q.start=_now;
+        _p.hp=1;_p.mp=2;_q.last=1;_q.start=_now;
     }
     if (_now-_q.start>142){TL_Check(false,"treatment sequence timeout at "+string(_rank));return;}
     method(_p,asset_get_index("entity_regen_stop_all"))();
@@ -92,7 +92,7 @@ OnModUpdate(function(){
         }
         if (_step==152) {
             _q.rank++;_q.between=0;_q.prev=_q.first;_q.first=0;_q.notes=0;
-            _p.hp=10;_p.mp=2;_q.last=10;
+            _p.hp=1;_p.mp=2;_q.last=1;
         } else _q.between++;
         return;
     }
@@ -108,10 +108,10 @@ OnModUpdate(function(){
             if (_rank==5){show_debug_message("QOLPROBE_DONE");game_end();return;}
         }
     }
-    if (_q.first>0&&_now-_q.first>10) {
+    if (_q.first>0&&_now-_q.first>6) {
         var _duration=_q.finalNote-_q.first;
         show_debug_message("LEVEL result "+string([_q.names[_rank],TL_Fn("npc_get_amity")(_id),_p.hp,_p.mp,_q.notes,_duration]));
-        if (!TL_Check(_p.hp==10+_q.amounts[_rank]&&_p.mp==2+_q.mana[_rank]&&_q.notes==_q.counts[_rank],
+        if (!TL_Check(_p.hp==min(40,1+_q.amounts[_rank])&&_p.mp==2+_q.mana[_rank]&&_q.notes==_q.counts[_rank],
             "complete treatment and mana at "+_q.names[_rank]))return;
         if (!TL_Check(abs(_duration-(_q.notes-1)*_q.beats[_rank])<.7,"observed note spacing at "+_q.names[_rank]))return;
         _p.hp=40;_q.between=1;

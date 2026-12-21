@@ -2,11 +2,11 @@
 // whole-cast percentages shared by the live effects and the skill previews.
 function TrailCompanion_Treatments() {
     return [
-        {range:120,beat:45,notes:3, cooldown:20,health:25,mana:20,manaEvery:1},
-        {range:160,beat:30,notes:12,cooldown:30,health:40,mana:25,manaEvery:3},
-        {range:160,beat:30,notes:13,cooldown:27,health:45,mana:30,manaEvery:3},
-        {range:160,beat:30,notes:14,cooldown:23,health:50,mana:35,manaEvery:3},
-        {range:160,beat:24,notes:20,cooldown:20,health:60,mana:40,manaEvery:3}
+        {range:120,beat:30,notes:3, cooldown:12,health:50, mana:40,manaEvery:1},
+        {range:160,beat:18,notes:12,cooldown:16,health:70, mana:55,manaEvery:3},
+        {range:160,beat:18,notes:13,cooldown:14,health:80, mana:65,manaEvery:3},
+        {range:160,beat:18,notes:14,cooldown:12,health:90, mana:75,manaEvery:3},
+        {range:160,beat:15,notes:20,cooldown:10,health:100,mana:90,manaEvery:3}
     ];
 }
 
@@ -76,11 +76,10 @@ function TrailCompanion_Care(_s,_n,_p) {
     if (_start && (_p.hp*2>_p.hpMax || get_timer()<_s.nextCast)) return;
     if (_start) TrailCompanion_RefreshBond(_s);
     var _skill=_start ? _s.skill : _s.phrase;
-    if (point_distance(_p.x,_p.y,_n.x,_n.y)>_skill.range || !TrailCompanion_Clear(_p.x,_p.y,_n.x,_n.y)) {
-        _s.pulses=0;
-        return;
-    }
     if (_start) {
+        // Acquire the player once. Later notes stay with that player even
+        // during a dash or while the follower catches up around a corner.
+        if (point_distance(_p.x,_p.y,_n.x,_n.y)>_skill.range || !TrailCompanion_Clear(_p.x,_p.y,_n.x,_n.y)) return;
         if (!TrailCompanion_SaveOrders(_s,true,_s.quiet,date_current_datetime()+_skill.cooldown/86400)) return;
         _s.phrase=_skill;
         _s.nextCast=get_timer()+_skill.cooldown*1000000;

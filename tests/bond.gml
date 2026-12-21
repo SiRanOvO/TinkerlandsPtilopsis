@@ -106,7 +106,7 @@ OnModUpdate(function(){
         if (_t==237 && !TB_Check(instance_exists(_dialog)&&_dialog.visible,"return from mastered list"))return;
         if (_t==275) {
             if(!TB_Check(!instance_exists(_dialog),"dialogue closed before checking healing")) return;
-            _p.hp=16;_p.mp=3;_q.first=0;_q.notes=0;_q.last=16;_q.ticks=0;_q.elapsed=0;
+            _p.hp=1;_p.mp=2;_q.first=0;_q.notes=0;_q.last=1;_q.ticks=0;_q.elapsed=0;
         }
         if (_t>=275) {
             method(_p,asset_get_index("entity_regen_stop_all"))();
@@ -123,7 +123,7 @@ OnModUpdate(function(){
             if (!_q.notes){TB_Check(false,"no healing after closing the conversation");return;}
             var _duration=(_q.lastNote-_q.first)/1000000;
             show_debug_message("BOND M3 "+string([_p.hp,_p.mp,_q.notes,_duration]));
-            if (!TB_Check(_q.notes==20&&_p.hp==40&&_p.mp==11&&_duration>=7.3&&_duration<8.4,"mastery III heals 24 HP and 8 MP over twenty notes"))return;
+            if (!TB_Check(_q.notes==20&&_p.hp==40&&_p.mp==20&&_duration>=4.3&&_duration<5.3,"mastery III reaches the HP and MP caps over twenty notes"))return;
             show_debug_message("QOLPROBE_DONE");game_end();
         }
         return;

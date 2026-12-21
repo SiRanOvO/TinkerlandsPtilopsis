@@ -66,19 +66,19 @@ OnModUpdate(function(){
             _q.enemy=TCA_Target(_p,_q.name);
             if (!TCA_Check(instance_exists(_q.enemy) && _q.enemy.defense==(_part==0?40:50),
                 "native target "+_q.name+" with original defence")) return;
-            _q.last=_q.enemy.hp; _q.hits=[];
+            _q.last=_q.enemy.hp; _q.defence=_q.enemy.defense; _q.hits=[];
         }
-        if (_q.enemy.hp<_q.last) {
+        if (instance_exists(_q.enemy) && _q.enemy.hp>0 && _q.enemy.hp<_q.last) {
             array_push(_q.hits,_q.last-_q.enemy.hp);
             _q.last=_q.enemy.hp;
             if (array_length(_q.hits)==2) _q.shot=_q.name;
         }
         if (_phase==359) {
-            show_debug_message("DAMAGE "+string([_q.name,_q.enemy.defense,_q.hits]));
+            show_debug_message("DAMAGE "+string([_q.name,_q.defence,_q.hits]));
             var _ok=array_length(_q.hits)>=4;
             for (var _i=0;_i<array_length(_q.hits);_i++) if (_q.hits[_i]<=1) _ok=false;
             if (!TCA_Check(_ok,"multiple hits above chip damage against "+_q.name))return;
-            instance_destroy(_q.enemy);
+            if (instance_exists(_q.enemy)) instance_destroy(_q.enemy);
         }
     }
     if (_t==990) {_p.hp=250;_p.mp=120;_q.last=250;_q.notes=0;}
@@ -91,7 +91,7 @@ OnModUpdate(function(){
         }
     }
     if (_t==1130) {
-        if (!TCA_Check(_q.notes==3 && _p.hp==375 && _p.mp==180,"first aid restores 125 HP and 60 MP in three pulses")) return;
+        if (!TCA_Check(_q.notes==3 && _p.hp==500 && _p.mp==240,"first aid restores 250 HP and 120 MP in three pulses")) return;
         show_debug_message("QOLPROBE_DONE");game_end();
     }
 });

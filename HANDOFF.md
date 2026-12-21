@@ -1,8 +1,10 @@
 # 《白面鸮·抚云间》开发交接
 
-已安装和发布 [1.0.1](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/tag/v1.0.1)，安装文件为 `Ptilopsis_Among_the_Clouds_1.0.1.zip`。仅支持单人模式，一次只加载一份同伴包。早期的 `TrailCompanion` 和 `1.2.0` 试玩包仅用于存档升级验证。
+当前版本为 [1.0.2](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/tag/v1.0.2)，安装文件为 `Ptilopsis_Among_the_Clouds_1.0.2.zip`。仅支持单人模式，一次只加载一份同伴包。早期的 `TrailCompanion` 和 `1.2.0` 试玩包仅用于存档升级验证。
 
-1.0.1 的 SHA-256 为 `1ad2a862ff4367884384d1b990df995300b33f85e5dbfe080bfca7bc50fdcf9e`。参阅[中英文使用说明](README.md)、[更新说明](docs/RELEASE-NOTES.md)、[素材署名](docs/CREDITS.md)和[构建说明](docs/BUILD.md)。
+1.0.2 的 SHA-256 为 `3516dbe683f8ae8aee6cee3102cd7a97f2817213581556ee9bbe3b40a236fee0`。参阅[中英文使用说明](README.md)、[更新说明](docs/RELEASE-NOTES.md)、[素材署名](docs/CREDITS.md)和[构建说明](docs/BUILD.md)。
+
+跟随时白面鸮不受敌人伤害。治疗只在第一声判定距离和视线。保留原记录、好感、专精和已开始的冷却。普攻按生命上限的 66% 加 20，再应用等级加成。本机保留圣诞岛伤害与发布记录 `verification/1.0.2-release/`，治疗与战斗跟随记录见 `verification/combat-1.0.2/`。
 
 本机保留[修复与验收记录](verification/follow-up-27515571/README.md)、[安装和发布核对](verification/1.0.1-release/README.md)及[上一版记录](verification/1.0.0-release/README.md)。复现旧版信物错位要带上 ModList 已移除物品的历史。`workbench` 在隔离配置中准备此条件。不要删除玩家的 `modlist.ini`，也不要把备用槽批量当成信物转换。
 
@@ -33,7 +35,7 @@
 使用 D 盘正式版单人隔离副本及后台桌面。只传入复制源的路径，测试入口会复制到独立目录。不要让探针在日常目录运行。按照包哈希分别记录结果。不同项目同时做测试时，计时先等机器空闲。
 
 ~~~powershell
-$Package = 'Ptilopsis_Among_the_Clouds_1.0.1.zip'
+$Package = 'Ptilopsis_Among_the_Clouds_1.0.2.zip'
 Get-FileHash -LiteralPath $Package
 python3 -B -X utf8 tests/run.py workbench verification/local-check/workbench --package $Package --world $World --player $Player --installed
 python3 -B -X utf8 tests/run.py mix verification/local-check/mix --package $Package --world $World --player $Player --installed
