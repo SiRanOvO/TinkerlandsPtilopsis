@@ -108,7 +108,6 @@ function TrailCompanion_DrawStudy(_s) {
     draw_sprite_stretched(_s.titleBar,0,_x+8*_z,_y+7*_z,242*_z,43*_z);
     draw_sprite_stretched(_s.frame,0,_x,_y+40*_z,258*_z,136*_z);
     draw_sprite_stretched(_s.art.portrait,0,_x+8*_z,_y,43*_z,43*_z);
-    TrailCompanion_Portrait(_s,_x+9*_z,_y+_z,_z,41);
     GUI.DrawText(_x+58*_z,_y+18*_z,_s.actor.name,4,_s.gold,1,1.1*_z);
     var _amity=_w.unlocks+string(_s.amity(_s.index))+"%";
     GUI.DrawText(_x+241*_z,_y+18*_z,_amity,6,_s.mint,1,.9*_z);

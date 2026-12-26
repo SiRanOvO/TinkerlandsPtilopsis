@@ -1,12 +1,12 @@
 # 白面鸮·抚云间
 
-**简体中文** · [English](docs/README.en.md) · [下载模组](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) · [更新说明](docs/RELEASE-NOTES.md) · [素材与署名](docs/CREDITS.md)
+**简体中文** · [English](docs/README.en.md) · [下载模组](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) · [更新说明](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases) · [素材与署名](docs/CREDITS.md)
 
 本模组的灵感来自《明日方舟》中白面鸮的「抚云间」时装。
 
 白面鸮会陪你下洞穴、乘船和探岛。平时她会抚琴协战，当你的生命降到一半时，她会停下攻击，为你恢复生命和魔力。
 
-**1.0.2 · 仅支持单人模式。** 适用于 Tinkerlands 的 Steam 正式版，在 0.4.2.1 上验证。联机时不能通过信物召唤白面鸮。模组可独立使用，JEI 和 SiRan’s QoL 都是可选项。
+**1.0.3 · 仅支持单人模式。** 适用于 Tinkerlands 的 Steam 正式版，在 0.4.2.1 上验证。联机时不能通过信物召唤白面鸮。模组可独立使用，JEI 和 SiRan’s QoL 都是可选项。
 
 <p align="center">
   <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/summon-token.gif" width="720" alt="使用白面鸮的信物，书页展开，白面鸮从蓝色光阵中现身">
@@ -14,7 +14,7 @@
 
 ## 安装与第一次召唤
 
-1. 退出游戏，从 [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) 下载 [`Ptilopsis_Among_the_Clouds_1.0.2.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.2/Ptilopsis_Among_the_Clouds_1.0.2.zip)，原样放入游戏安装目录下的 `mods` 文件夹。解压后重新压缩会影响配音读取。
+1. 退出游戏，从 [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) 下载 [`Ptilopsis_Among_the_Clouds_1.0.3.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.3/Ptilopsis_Among_the_Clouds_1.0.3.zip)，原样放入游戏安装目录下的 `mods` 文件夹。解压后重新压缩会影响配音读取。
 2. 在**普通工作台**制作「白面鸮的信物」。安装了 JEI 时，在普通模式搜索「白面鸮」即可查看配方。
 3. 把信物放进快捷栏，选中并使用一次。白面鸮不占居民住房，换回武器后仍会跟随。再次使用同一本信物让她离队，信物不会消耗。
 
@@ -38,7 +38,7 @@
 普攻的基础伤害为 20 加上角色生命上限的 66%。解锁脑啡肽后提高 10%，此后每升一级专精再增加 10 个百分点，最后取整。以 500 生命上限为例，初始为 350，解锁脑啡肽时为 385，专三为 490。实际伤害受角色加成、暴击和敌人防御影响。
 
 <p align="center">
-  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/screenshot-conversation-zh.png" width="840" alt="与白面鸮交谈，可选择并肩作战或专心治疗，也可查看技能和赠送礼物">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.3/screenshot-conversation-zh.png" width="840" alt="与白面鸮交谈，可选择并肩作战或专心治疗，也可查看技能和赠送礼物">
 </p>
 
 生命降至 **50% 或以下**，白面鸮在范围内且没有墙壁遮挡时，第一声琴音立即生效。她会根据好感度使用当前最强的技能。「技能」页的勾号标示当前技能，脑啡肽右侧的三角图标标示专精等级。
@@ -56,10 +56,8 @@
 第一声锁定角色并开始冷却。同一区域内冲刺、骑乘跑远或绕到墙后都能继续接受治疗。离队、切区或角色死亡会中断余下琴音。重召、读档或训练都不会重置已有冷却。治疗中升阶，下次施放才采用新效果。
 
 <p align="center">
-  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/screenshot-skills-zh.png" width="840" alt="技能页显示急救与脑啡肽，当前已达到专精三">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.3/screenshot-skills-zh.png" width="840" alt="技能页显示急救与脑啡肽，当前已达到专精三">
 </p>
-
-技能和训练截图沿用 1.0.1。当前恢复量和冷却见上表。
 
 ## 图鉴、送礼与专精训练
 
@@ -78,7 +76,7 @@
 **好感度达到 100% 后**，「赠送」变为「专精训练」。将材料放在角色背包中，悬停按钮查看持有量和需求量，点击送出该阶整套材料。刚好达到满好感的那份礼物不抵扣训练材料。三次训练可在同一天完成，专三后按钮消失。
 
 <p align="center">
-  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/screenshot-training-zh.png" width="840" alt="满好感后悬停专精训练，查看专精二的治疗效果与材料数量">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.3/screenshot-training-zh.png" width="840" alt="满好感后悬停专精训练，查看专精二的治疗效果与材料数量">
 </p>
 
 | 等级 | 材料 | 获取提示 |

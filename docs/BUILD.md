@@ -11,7 +11,7 @@ Use Python 3.10 or later, Windows PowerShell and System.Drawing on Windows. Play
 | 位置 / Location | 输入 / Files | 本次构建 / Reference inputs |
 | --- | --- | --- |
 | `assets/` | `standing.jpg`, `playing.jpg` | 1280 × 824 |
-| `assets/` | `illustration.png` | 1920 × 1080 |
+| `assets/` | `portrait.png` | 43 × 43 |
 | `assets/` | `first-aid.png`, `enkephalin.png` | 128 × 128 |
 | `assets/` | `mastery-0.png` … `mastery-3.png` | 50 × 45 |
 | `assets/voice/` | `干员报到.wav`, `任命助理.wav`, `交谈1.wav`, `问候.wav`, `作战中1.wav`, `作战中3.wav`, `作战中4.wav` | 44.1 kHz, 16-bit mono PCM |
@@ -20,7 +20,7 @@ Use Python 3.10 or later, Windows PowerShell and System.Drawing on Windows. Play
 
 ```powershell
 python3 -B -X utf8 build.py --out-dir build
-Get-FileHash -Algorithm SHA256 -LiteralPath 'build/Ptilopsis_Among_the_Clouds_1.0.2.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath 'build/Ptilopsis_Among_the_Clouds_1.0.3.zip'
 ```
 
 [构建器](../build.py)只读取原始图片与声音。像素坐标由[贴图代码](../assets/TrailTextures.cs)决定。[音频脚本](../assets/voice.py)将七段日语配音按原始采样率排列在 ZIP 首个未压缩成员中。不要对产物再次压缩。玩家无需安装 FFmpeg、Python 或额外的游戏库。

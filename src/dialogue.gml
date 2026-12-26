@@ -201,7 +201,6 @@ OnModDrawGUIEnd(function() {
         var _cx=_s.centerX, _cy=_s.centerY, _z=_s.dialogueScale;
         var _words=_s.words, _gift=_s.actions.cost;
         _d.text=variable_struct_get(_words,_s.topic);
-        TrailCompanion_Portrait(_s,_cx-106*_z,_cy-65*_z,_z,39);
         TrailCompanion_PrintTalk(_s,_d.text,_cx,_cy,_z);
         TrailCompanion_OrderButton(_s,0,_words.guard,_s.quiet?_s.art.sword:_s.check);
         TrailCompanion_OrderButton(_s,1,_words.heal,_s.quiet?_s.check:_s.art.cross);

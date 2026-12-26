@@ -1,12 +1,12 @@
 # Ptilopsis: Among the Clouds
 
-[简体中文](../README.md) · **English** · [Download the mod](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) · [Release notes](RELEASE-NOTES.md) · [Credits](CREDITS.md)
+[简体中文](../README.md) · **English** · [Download the mod](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) · [Release notes](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases) · [Credits](CREDITS.md)
 
 This mod is inspired by Ptilopsis’s *Among the Clouds* outfit in *Arknights*.
 
 Ptilopsis travels with you through caves, aboard ships and across islands. She can attack nearby enemies with her zither. When you drop to half health, she stops attacking to heal you.
 
-**Version 1.0.2 · Single-player only.** Tested on the Steam public release of Tinkerlands 0.4.2.1. You cannot summon Ptilopsis in multiplayer. The mod runs on its own. JEI and SiRan’s QoL are optional.
+**Version 1.0.3 · Single-player only.** Tested on the Steam public release of Tinkerlands 0.4.2.1. You cannot summon Ptilopsis in multiplayer. The mod runs on its own. JEI and SiRan’s QoL are optional.
 
 <p align="center">
   <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/summon-token.gif" width="720" alt="Using Ptilopsis's Token opens the book and summons Ptilopsis in a ring of blue light">
@@ -14,7 +14,7 @@ Ptilopsis travels with you through caves, aboard ships and across islands. She c
 
 ## Installation and first summon
 
-1. Close Tinkerlands, download [`Ptilopsis_Among_the_Clouds_1.0.2.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.2/Ptilopsis_Among_the_Clouds_1.0.2.zip) from [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) and put it in the game's `mods` folder. Keep the ZIP intact. Repacking can break voice playback.
+1. Close Tinkerlands, download [`Ptilopsis_Among_the_Clouds_1.0.3.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.3/Ptilopsis_Among_the_Clouds_1.0.3.zip) from [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) and put it in the game's `mods` folder. Keep the ZIP intact. Repacking can break voice playback.
 2. Craft **Ptilopsis's Token** at a **Working Table**. With JEI installed, search for `Ptilopsis` to view the recipe.
 3. Put the book on your hotbar, select it and use it once. Ptilopsis follows you even when you switch to a weapon. She needs no housing. Use the same book again to dismiss her. The token stays in your inventory.
 
@@ -38,7 +38,7 @@ Ptilopsis takes no enemy damage while following you. She targets the closest vis
 Base damage is 20 plus 66% of your maximum HP. Unlocking Enkephalin adds 10%, then each mastery rank adds another 10 percentage points. Round the result to the nearest integer. At 500 maximum HP, this gives 350 initially, 385 when Enkephalin unlocks and 490 at M3. Bonuses, critical hits and enemy defence affect the damage dealt.
 
 <p align="center">
-  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/screenshot-conversation-en.png" width="840" alt="Ptilopsis's dialogue with the Engage, Heal only, Skills and Gift options">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.3/screenshot-conversation-en.png" width="840" alt="Ptilopsis's dialogue with the Engage, Heal only, Skills and Gift options">
 </p>
 
 When you are at **50% HP or less**, within range and in line of sight, the first note takes effect immediately. **Skills** shows both abilities. A check mark identifies the active one and the triangle beside Enkephalin shows its mastery rank.
@@ -56,10 +56,8 @@ Percentages apply to your maximum HP and MP. Each total is rounded once and spre
 The first note locks on to you and starts the cooldown. You can dash, ride out of range or move behind a wall in the same area without losing the remaining notes. Dismissal, changing areas or player death interrupts the cast. Resummoning her, reloading a save or training a skill keeps its existing cooldown. Training during a performance affects the next cast.
 
 <p align="center">
-  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/screenshot-skills-en.png" width="840" alt="The Skills page shows First aid and the active Enkephalin skill at Mastery 3">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.3/screenshot-skills-en.png" width="840" alt="The Skills page shows First aid and the active Enkephalin skill at Mastery 3">
 </p>
-
-The skill and training screenshots are from 1.0.1. See the table above for current recovery amounts and cooldowns.
 
 ## Gifts, the Codex and training
 
@@ -78,7 +76,7 @@ If you enable **Five Gift Amity** in SiRan’s QoL, each accepted regular gift a
 At **100% amity**, **Training** replaces **Gift**. The gift that reaches 100% does not count as a training session. Put the materials in your character's inventory. Hover over Training to compare the amounts you have with the amounts required. Each click spends the full cost of one rank. All three sessions can take place on the same day. The button disappears at M3.
 
 <p align="center">
-  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/screenshot-training-en.png" width="840" alt="At full amity, hovering over Training previews the effects and materials for Mastery 2">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.3/screenshot-training-en.png" width="840" alt="At full amity, hovering over Training previews the effects and materials for Mastery 2">
 </p>
 
 | Rank | Materials | Where to look |
