@@ -2,7 +2,7 @@
 
 **简体中文** · [English](docs/README.en.md) · [下载模组](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) · [更新说明](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases) · [素材与署名](docs/CREDITS.md)
 
-本模组的灵感来自《明日方舟》中白面鸮的「抚云间」时装。
+本模组以《明日方舟》中白面鸮的「抚云间」时装为原型。特别感谢 **Sheiny** 分享的像素画，它为白面鸮的头像设计提供了灵感。
 
 白面鸮会陪你下洞穴、乘船和探岛。平时她会抚琴协战，当你的生命降到一半时，她会停下攻击，为你恢复生命和魔力。
 

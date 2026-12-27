@@ -2,7 +2,7 @@
 
 [简体中文](../README.md) · **English** · [Download the mod](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) · [Release notes](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases) · [Credits](CREDITS.md)
 
-This mod is inspired by Ptilopsis’s *Among the Clouds* outfit in *Arknights*.
+This mod brings Ptilopsis to Tinkerlands in her *Among the Clouds* outfit from *Arknights*. Special thanks to **Sheiny** for sharing the pixel art that inspired Ptilopsis’s portrait.
 
 Ptilopsis travels with you through caves, aboard ships and across islands. She can attack nearby enemies with her zither. When you drop to half health, she stops attacking to heal you.
 
