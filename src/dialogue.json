@@ -65,6 +65,58 @@
     "cover": ["Tactical support system online.", "战术支援系统上线。"],
     "quiet": ["Healing Mode enabled.", "治疗模式。"],
     "care": ["Initiating healing process.", "医疗进程开始。"],
+    "critical": [
+      "Initiating healing process.\nDoctor, stay with me.",
+      "医疗进程开始。\n博士，请保持清醒。"
+    ],
+    "dawn": [
+      "Good morning, Doctor.\nAny changes to today's itinerary?",
+      "早上好，博士。\n今天的行程有变动吗？"
+    ],
+    "night": [
+      "Work log complete.\nNow for my diary.",
+      "工作记录整理完毕。\n接下来，是我自己的日记。"
+    ],
+    "dawnClose": [
+      "Doctor, what color is the sky?\nI'd like to compare observations.",
+      "博士，您看到的天空是什么颜色？\n我想核对一下自己的观察结果。"
+    ],
+    "nightClose": [
+      "Doctor, do you have time for chess?\nRangers recommended you.",
+      "博士，您有时间下一盘棋吗？\n巡林者先生向我推荐了您。"
+    ],
+    "revived": [
+      "Doctor, can you hear me?\nTry moving your fingers.",
+      "博士，能听见我的声音吗？\n请试着活动一下手指。"
+    ],
+    "revivedClose": [
+      "Please tell me your name.\n...Yes, I know it, Doctor.\nThis is part of the examination.",
+      "请说出您的姓名。\n……是的，博士，我知道。\n这是检查的一部分。"
+    ],
+    "victory": [
+      "First recorded victory over this target.\nWell done, Doctor.",
+      "首次击败该目标，记录完毕。\n博士，辛苦了。"
+    ],
+    "victoryClose": [
+      "Doctor, may I ask you something?\nAt what point did you know we could win?",
+      "博士，我想请教一个问题。\n您是从哪一步开始有把握的？"
+    ],
+    "tea": [
+      "Dr. Silence suggested I take up a hobby.\nI chose brewing tea. When she saw my notes,\nshe suggested I put the charts away, too.",
+      "赫默医生建议我培养一项爱好。\n我选了泡茶。她看过记录以后，\n又建议我把表格收起来。"
+    ],
+    "bookmark": [
+      "Doctor, could you make a note of\nwhere I stopped reading?\nI'm on page... Zzz...",
+      "博士，麻烦您帮我记一下页码。\n这本书，我读到第……Zzz……"
+    ],
+    "bookmarkResume": [
+      "...forty-seven. You didn't catch that?\nRetrieving our last conversation...\nI see. I never said the number.",
+      "……四十七页。您没听清？\n正在调阅上次的会话记录……\n抱歉，我只说到了“第”。"
+    ],
+    "tuning": [
+      "The pitch of this string was a little low.\n...What was I playing?\nDoctor, I was tuning the instrument.",
+      "这根弦的音偏低了一些。\n……您问刚才弹的是什么曲子？\n博士，我还在调弦。"
+    ],
     "charging": ["Arts Unit charging.", "法术单元充能中。"],
     "target": ["Target marked.", "目标设定。"],
     "battle": ["Activating Arts Unit.", "法术单元启动。"],
@@ -102,20 +154,20 @@
       "警告，开始将罗德岛数据库还原至两年前……\n这是一个玩笑，请放心。系统更新已完成。"
     ],
     "asideBook": [
-      "This book explains Originium Arts.\nI added one entry myself.\nHow to Wake Ptilopsis.",
-      "这本书讲的是如何识别源石技艺。\n白面鸮自己补了一条。\n……《如何叫醒白面鸮》。"
+      "Are you looking up Originium Arts,\nor how to wake Ptilopsis?\nThe latter isn't in the index.",
+      "您想查的是源石技艺，\n还是如何叫醒白面鸮？\n后一项，索引里没有。"
     ],
     "asideNap": [
-      "I sometimes fall asleep in the\nmiddle of a conver... Zzz...\n...sation. Just like that.",
-      "白面鸮偶尔会在谈话中突然睡着。\n醒来以后，我会从中断的地方……\n……接着说。您看，就是这样。"
+      "...Zzz... Transcript retrieved.\nPlease go on.\n...Oh. I was the one speaking.",
+      "……Zzz……会话记录已调阅。\n请接着说。\n……哦，刚才说话的是我。"
     ],
     "asideChess": [
-      "Would you play three games of chess?\nI've had one lesson. Why three?\nNo one agreed to a fourth.",
-      "愿意陪白面鸮下三局棋吗？\n我只学了二十分钟。……为什么三局？\n因为还没有人肯和我下第四局。"
+      "Rangers won two of our three games.\nHe insists he lost.\nDoctor, how should I record the result?",
+      "我和巡林者先生下了三局棋。\n他赢了两局，却坚持说自己输了。\n博士，比赛结果该怎么填？"
     ],
     "asideRecord": [
-      "I can replay our conversation.\nEvery word is there. Only...\nWhere do I put your laugh?",
-      "刚才的谈话，白面鸮可以重新调阅。\n文字记录很完整。只是……\n您笑的那一声，该记在哪一行呢？"
+      "My report says the sky was clear.\nMy diary says it was a lovely day.\nThere is a difference, Doctor.",
+      "报告里写的是“晴”。\n日记里写的是“天气很好”。\n……有区别的，博士。"
     ],
     "lore": [
       "A former data analyst at Rhine Lab. She can fall asleep mid-conversation and pick up right where she left off.",
@@ -137,7 +189,9 @@
     "training": ["Training", "专精训练"],
     "remaining": ["Left ", "剩余 "],
     "cooldown": ["CD ", "冷却 "],
-    "giftProtected": ["Protected item", "材料已受保护"],
+    "giftProtected": ["Store protected stacks first", "请先存放受保护的材料"],
+    "protectedStack": ["Protected", "受保护"],
+    "bonus": ["Basic attack +", "普攻伤害 +"],
     "giftMissing": ["Not enough materials", "材料不足"],
     "giftFailed": ["Could not save mastery", "未能保存专精进度"],
     "ordersVersion": ["Ptilopsis save version not supported. Data left unchanged.", "白面鸮存档版本不兼容，原记录已保留。"],
@@ -148,7 +202,16 @@
     "ownerJoin": ["ownerGreeting", "ownerHello"],
     "leave": ["idle"],
     "fire": ["target", "battle"],
-    "heal": ["care", "quiet"],
+    "heal": ["care"],
+    "critical": ["critical"],
+    "dawn": ["dawn"],
+    "night": ["night"],
+    "dawnClose": ["dawnClose"],
+    "nightClose": ["nightClose"],
+    "revived": ["revived"],
+    "revivedClose": ["revivedClose"],
+    "victory": ["victory"],
+    "victoryClose": ["victoryClose"],
     "cave": ["cave"],
     "ship": ["sea"],
     "shore": ["shore"],

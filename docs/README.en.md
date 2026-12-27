@@ -6,7 +6,7 @@ This mod is inspired by Ptilopsis’s *Among the Clouds* outfit in *Arknights*.
 
 Ptilopsis travels with you through caves, aboard ships and across islands. She can attack nearby enemies with her zither. When you drop to half health, she stops attacking to heal you.
 
-**Version 1.0.3 · Single-player only.** Tested on the Steam public release of Tinkerlands 0.4.2.1. You cannot summon Ptilopsis in multiplayer. The mod runs on its own. JEI and SiRan’s QoL are optional.
+**Version 1.1.0 · Single-player only.** Tested on the Steam public release of Tinkerlands 0.4.2.1. You cannot summon Ptilopsis in multiplayer. The mod runs on its own. Optional integrations let you look up training materials with [JEI](https://github.com/SiRanOvO/TinkerlandsJustEnoughItems/releases/latest) and adjust chat and voice settings with [SiRan’s QoL](https://github.com/SiRanOvO/TinkerlandsQualityOfLife/releases/latest).
 
 <p align="center">
   <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/summon-token.gif" width="720" alt="Using Ptilopsis's Token opens the book and summons Ptilopsis in a ring of blue light">
@@ -14,7 +14,7 @@ Ptilopsis travels with you through caves, aboard ships and across islands. She c
 
 ## Installation and first summon
 
-1. Close Tinkerlands, download [`Ptilopsis_Among_the_Clouds_1.0.3.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.3/Ptilopsis_Among_the_Clouds_1.0.3.zip) from [GitHub Releases](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/latest) and put it in the game's `mods` folder. Keep the ZIP intact. Repacking can break voice playback.
+1. Close Tinkerlands, download [`Ptilopsis_Among_the_Clouds_1.1.0.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.1.0/Ptilopsis_Among_the_Clouds_1.1.0.zip) and put it in the game's `mods` folder. Keep the ZIP intact. Repacking can break voice playback.
 2. Craft **Ptilopsis's Token** at a **Working Table**. With JEI installed, search for `Ptilopsis` to view the recipe.
 3. Put the book on your hotbar, select it and use it once. Ptilopsis follows you even when you switch to a weapon. She needs no housing. Use the same book again to dismiss her. The token stays in your inventory.
 
@@ -33,7 +33,7 @@ When upgrading, remove the old `TrailCompanion` or `Ptilopsis_Among_the_Clouds` 
 
 Walk up to Ptilopsis and use the normal NPC interaction key. Choose **Engage** to let her attack nearby enemies in sight or **Heal only** to hold fire. Both modes heal automatically.
 
-Ptilopsis takes no enemy damage while following you. She targets the closest visible enemy less than 15 tiles from you and at most 18 tiles from her. With a steady target she fires a magic bolt about every 0.6 seconds.
+Ptilopsis takes no enemy damage while following you. She targets enemies within three tiles of you first, then bosses, then other enemies. Within each group she picks the enemy closest to you. Targets must be in her line of sight, less than 15 tiles from you and at most 18 tiles from her. With a steady target she fires a magic bolt about every 0.6 seconds.
 
 Base damage is 20 plus 66% of your maximum HP. Unlocking Enkephalin adds 10%, then each mastery rank adds another 10 percentage points. Round the result to the nearest integer. At 500 maximum HP, this gives 350 initially, 385 when Enkephalin unlocks and 490 at M3. Bonuses, critical hits and enemy defence affect the damage dealt.
 
@@ -51,12 +51,12 @@ When you are at **50% HP or less**, within range and in line of sight, the first
 | Enkephalin M2 | 10 tiles | 14 at 0.3 s intervals | 90% | 75% | 12 s |
 | Enkephalin M3 | 10 tiles | 20 at 0.25 s intervals | 100% | 90% | 10 s |
 
-Percentages apply to your maximum HP and MP. Each total is rounded once and spread across its recovery pulses. Every note restores HP. First aid restores MP on every note and Enkephalin every third note. Neither bar can exceed its maximum.
+Percentages apply to your maximum HP and MP. Each total is rounded before it is split across the notes. **The first note of Enkephalin delivers a quarter of the cast’s total HP recovery.** The remaining notes share the rest. At 500 maximum HP, the first note at M3 restores up to 125 HP. First aid restores HP and MP on every note. Enkephalin restores MP every third note. Neither bar can exceed its maximum.
 
 The first note locks on to you and starts the cooldown. You can dash, ride out of range or move behind a wall in the same area without losing the remaining notes. Dismissal, changing areas or player death interrupts the cast. Resummoning her, reloading a save or training a skill keeps its existing cooldown. Training during a performance affects the next cast.
 
 <p align="center">
-  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.3/screenshot-skills-en.png" width="840" alt="The Skills page shows First aid and the active Enkephalin skill at Mastery 3">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.1.0/screenshot-skills-en.png" width="840" alt="Hovering over Enkephalin in Skills shows the effects and materials for Mastery 1">
 </p>
 
 ## Gifts, the Codex and training
@@ -73,10 +73,14 @@ Select **Gift** during a conversation, put one item in the gift box and confirm.
 
 If you enable **Five Gift Amity** in SiRan’s QoL, each accepted regular gift adds 20 points.
 
-At **100% amity**, **Training** replaces **Gift**. The gift that reaches 100% does not count as a training session. Put the materials in your character's inventory. Hover over Training to compare the amounts you have with the amounts required. Each click spends the full cost of one rank. All three sessions can take place on the same day. The button disappears at M3.
+Open **Skills** and hover over **Enkephalin** to preview the next rank’s healing, cooldown, basic attack bonus and materials. The bonus is relative to her initial attack damage.
+
+At **100% amity**, **Training** replaces **Gift**. The gift that reaches 100% does not count as a training session. Put the materials in your character’s inventory. Hover over **Training** for the same preview, then click the button to spend the full cost of one rank. All three sessions can take place on the same day. The button disappears at M3.
+
+With **JEI** installed, move the pointer onto a material in either preview and click the row to see its recipe or where to find it. Click an ingredient to look it up in turn. Press Esc or click outside the window to go back. Looking up a material costs nothing. Tested with JEI 1.11.0.
 
 <p align="center">
-  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.3/screenshot-training-en.png" width="840" alt="At full amity, hovering over Training previews the effects and materials for Mastery 2">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.1.0/screenshot-training-en.png" width="840" alt="Hovering over Training shows the healing, basic attack bonus and material counts for Mastery 2">
 </p>
 
 | Rank | Materials | Where to look |
@@ -85,21 +89,27 @@ At **100% amity**, **Training** replaces **Gift**. The gift that reaches 100% do
 | M2 | 8 Tricolor Crystals, 6 Spiritual Residues | Mine in the tricolor area or look for Rainbow Chests. Living Secrets, Biting Tomes and Living Enigmas can drop Spiritual Residue. |
 | M3 | 1 Music Box, 1 Fire Gem, 1 Frost Gem, 1 Sparking Gem | Buy the Music Box from the Carpenter. The Red, Blue and Yellow Trichroma Ghosts drop the three gems respectively. |
 
-If any matching material is marked as a favorite or carries extra item data, put that stack in storage first. Training will not take the remaining materials if anything is missing.
+The preview counts usable items only. A favorite stack or one with extra item data marks the whole row **Protected**. Put that stack in storage first. If any material is missing or protected, you keep all your materials.
 
 ## Dialogue and sound
 
-Ptilopsis introduces herself in chat when you first summon her. If chat messages are disabled, you will hear her introduction the first time you speak in person.
+Ptilopsis introduces herself in chat when you first summon her. If chat messages are disabled, she introduces herself the first time you speak in person.
 
-At 60% amity or higher, casual conversations, greetings on resummoning and idle remarks each have a 10% chance to draw from four extra lines. They are available to everyone. Chat and in-person conversations share the last selection to avoid repeats. The introduction, travel, combat, healing and gift reactions keep their dedicated lines.
+Ptilopsis may greet you at dawn or dusk. She also reacts when you defeat a boss for the first time, when she treats you at critical HP and when you meet again after respawning. With chat off, speak to her within a minute to catch her most recent greeting, victory remark or comment on your return.
+
+At 60% amity or higher, casual conversations, greetings on resummoning and idle remarks each have a 10% chance to draw from four extra lines. They are available to everyone. Chat and in-person conversations share the last selection to avoid repeats. At full amity, chat with her on the surface of your home island to hear about tea and tuning her zither. If she falls asleep mid-sentence, she may pick up where she left off the next time you talk.
 
 Seven Japanese recordings cover the introduction, assistant greeting, deep sleep, resummoning, healing, Heal only and Arts Unit activation. Other lines appear as text. Ptilopsis follows you silently. Background music softens while she speaks and fades back in afterwards. Each recorded line finishes and leaves a one-second gap. Commands still take effect immediately. Additional sounds during that interval are skipped.
 
-With SiRan’s QoL, open **Main menu → Mod Settings → Ptilopsis**. Voice volume defaults to 70. Existing settings carry over. Setting it to zero mutes playback immediately. Turning off chat messages keeps in-person dialogue available. The volume slider needs QoL 1.6.0 or later. Both preferences are saved locally in `Ptilopsis.ini`. The mod uses Simplified Chinese in either Chinese setting and English in all other languages.
+With SiRan’s QoL, open **Main menu → Mod Settings → Ptilopsis**. Preferences are saved locally in `Ptilopsis.ini`. The mod uses Simplified Chinese in either Chinese setting and English in all other languages.
+
+- **Voice volume** defaults to 70. Set it to zero to mute playback immediately. The slider needs QoL 1.6.0 or later.
+- Turn off **Chat messages** to hide Ptilopsis’s lines in chat. You can still speak to her in person.
+- **Companion voice** controls automatic voice lines while travelling, fighting and healing. Both switches default to on. When upgrading, Companion voice starts with your previous chat setting. You can change them independently.
 
 ## Saves and recovery
 
-Your character keeps the following state, tactics, introduction, mastery rank and healing cooldown. The game manages amity and daily gifts.
+Your character saves whether Ptilopsis is following you, her tactics, introduction, mastery rank, healing cooldown and progress in the bookmark conversation. The game manages amity and daily gifts.
 
 If the latest companion record is missing or damaged, the mod automatically recovers the previous valid record of the same format when loading the character. Progress returns to that point. The next normal game save writes the restored state to disk. If both records are unreadable or the format is incompatible, the token displays a warning and leaves the records untouched. Keep a copy of your character file before checking your backups or switching to a compatible mod version. The internal backup lives in the same character file and cannot recover the entire file if it is lost.
 

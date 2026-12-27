@@ -13,7 +13,7 @@ from content import compile_content
 from assets import voice
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '1.0.3'
+VERSION = '1.1.0'
 TITLE = '白面鸮·抚云间'
 ARCHIVE_PREFIX = 'Ptilopsis_Among_the_Clouds'
 SCRIPT_ID = 64530
@@ -71,7 +71,7 @@ def build(destination):
     names = ['widgets.gml', 'records.gml', 'panel.gml', 'items.gml', 'events.gml',
              'travel.gml', 'combat.gml', 'bond.gml', 'care.gml',
              'appearance.gml', 'effects.gml', 'voice.gml', 'settings.gml', 'speech.gml', 'skills.gml',
-             'dialogue.gml', 'main.gml']
+             'materials_jei.gml', 'dialogue.gml', 'main.gml']
     content, registration = compile_content(ROOT, PREFIX, SCRIPT_ID)
     item_path = f'items/{PREFIX}@bell.json'
     item = json.loads(content[item_path])

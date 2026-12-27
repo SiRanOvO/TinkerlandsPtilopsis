@@ -10,6 +10,7 @@ OnModLoad(function() {
         channel:-1, voiceAt:0, releasePending:false, music:undefined, nextMix:0,
         treatments:TrailCompanion_Treatments(), mastery:0,
         amity:TrailCompanion_Native("npc_get_amity"), giftIcon:asset_get_index("sprGUIIngameIconGiftNPC"),
+        isDay:TrailCompanion_Native("world_is_day"), recentTopic:"", afterDeath:false,
         quiet:false, readyAt:0, ritual:undefined, chime:0, pluck:0, pulses:0, triage:0,
         dialogue:noone, printed:"", printScale:0, dialogueLanguage:-1, visits:0, pressed:-1, hover:-1, npcUI:asset_get_index("objGUINPCController"),
         azure:make_color_rgb(84,211,255), ice:make_color_rgb(233,255,255),
@@ -18,14 +19,19 @@ OnModLoad(function() {
         hud:asset_get_index("objGUIIngameController"),
         button:asset_get_index("sprGUIIngameNPCButtonGeneral"), check:asset_get_index("sprGUIIngameIconCheck"),
         tunes:asset_get_index("sprGUIIngameIconBardMusic"), bookOpen:false, returningToTalk:false,
+        lookup:undefined, materialHover:-1, materialPress:-1,
         frame:asset_get_index("sprGUI9SliceWoodPaper"), card:asset_get_index("sprGUI9SliceSmallWood"),
         titleBar:asset_get_index("sprGUIIngameContainer9Slice"), measure:TrailCompanion_Native("scribble"),
         textScale:TrailCompanion_Native("draw_get_text_scale"),
-        countItem:TrailCompanion_Native("container_count_item"),
         create:TrailCompanion_Native("create_npc"),
         dismiss:TrailCompanion_Native("npc_despawn"),
         online:TrailCompanion_Native("net_is_connected")
     };
+    TrailCompanion_Listen("mob.death","victory",TrailCompanion_FirstWin);
+    TrailCompanion_Listen("player.death","reunion",function(_player) {
+        var _s=global.TrailCompanion;
+        _s.afterDeath=_s.active && _s.player==_player;
+    });
 });
 
 function TrailCompanion_Register(_s,_content) {
@@ -73,6 +79,34 @@ function TrailCompanion_Register(_s,_content) {
     if (instance_exists(_s.actor)) _s.actor.name=_name;
 }
 
+// A later update callback can change language and clear the item dictionary
+// before the native tooltip draws. Rebind the key in that same frame.
+OnModDrawGUIEnd(function() {
+    var _content=variable_global_get("__TrailCompanion_Content");
+    if (_content.status!="ok" || _content.locale==variable_global_get("__LANG_ENUM")) return;
+    _content.status=TrailCompanion_ContentLanguage(_content);
+    if (_content.status!="ok") show_debug_message("SIRAN_CONTENT_FAIL TrailCompanion "+_content.status);
+});
+
+// Inventory instances copy the item row on creation. A save can load before
+// ModList finishes and the tooltip can already show the updated database row.
+function TrailCompanion_RefreshTokens(_entry) {
+    var _bag=variable_global_get("__INVENTORY");
+    var _row=variable_global_get("__DB_ITEM")[_entry.id];
+    var _width=Container.GetWidth(_bag), _height=Container.GetHeight(_bag);
+    var _fields=[E_ITEM_DATA.name,E_ITEM_DATA.description,E_ITEM_DATA.icon,E_ITEM_DATA.ingame_sprite];
+    for (var _x=0; _x<_width; _x++) {
+        for (var _y=0; _y<_height; _y++) {
+            var _item=Container.GetItem(_bag,_x,_y);
+            if (is_undefined(_item) || Item.GetProperty(_item,E_ITEM_DATA.id)!=_entry.key) continue;
+            for (var _i=0; _i<array_length(_fields); _i++) {
+                var _field=_fields[_i];
+                if (Item.GetProperty(_item,_field)!=_row[_field]) Item.SetProperty(_item,_field,_row[_field]);
+            }
+        }
+    }
+}
+
 function TrailCompanion_Leave(_s) {
     // Despawn immediately, but keep the PCM alive through the last syllable.
     if (TrailCompanion_LineBusy(_s)) _s.releasePending=true;
@@ -86,6 +120,7 @@ function TrailCompanion_Leave(_s) {
     _s.pluck=0;
     _s.pulses=0;
     _s.dialogue=noone;
+    _s.lookup=undefined;
     _s.bookOpen=false;
     _s.returningToTalk=false;
 }
@@ -108,6 +143,7 @@ function TrailCompanion_Arrive(_s,_p) {
     _s.prevX=_n.x;
     _s.prevY=_n.y;
     _s.actor=_n;
+    _s.daylight=_s.isDay();
     _s.releasePending=false;
     _s.walk=method(_n,asset_get_index("entity_goto"));
     _s.stop=method(_n,asset_get_index("entity_goto_stop"));
@@ -133,18 +169,25 @@ OnModUpdate(function() {
     if (!_s.settingsReady) TrailCompanion_RegisterSettings(_s);
     var _content=variable_global_get("__TrailCompanion_Content");
     if (_content.status!="ok" || is_undefined(_s.art)) return;
-    if (_s.locale!=_content.locale) TrailCompanion_Register(_s,_content);
+    var _languageChanged=_s.locale!=_content.locale;
+    if (_languageChanged) TrailCompanion_Register(_s,_content);
     var _p=MY_PLAYER;
     if (!instance_exists(_p) || !MINIMAP.initialized || WORLD.currentRegion!=_p.netRegion) return;
-    if (_s.player!=_p) {
+    var _newPlayer=_s.player!=_p;
+    if (_newPlayer || _languageChanged) {
         // Do not cache an unavailable record as a new character during respawn.
         if (_p.isDead || _s.online()) return;
+        TrailCompanion_RefreshTokens(_content.items[0]);
+    }
+    if (_newPlayer) {
         TrailCompanion_Leave(_s);
         _s.player=_p;
         _s.visits=0;
         _s.talks=0;
         _s.lastAside="";
         _s.replyPending=false;
+        _s.recentTopic="";
+        _s.afterDeath=false;
         _s.cooldown=0;
         _s.recover=0;
         _s.ritual=undefined;
@@ -220,8 +263,15 @@ OnModUpdate(function() {
         _s.trackedY=_p.y;
     }
     TrailCompanion_MovePose(_s,_n,_dt);
+    if (_s.afterDeath && _p.hp>0) {
+        _s.afterDeath=false;
+        TrailCompanion_Moment(_s,"revived");
+    }
     _s.triage-=_s.pulses>0 ? _musicStep : _dt;
-    if (_s.triage<=0) TrailCompanion_Care(_s,_n,_p);
+    if (_s.triage<=0) {
+        TrailCompanion_Care(_s,_n,_p);
+        TrailCompanion_TimeGreeting(_s,_p);
+    }
     if (!_s.quiet && _s.chime<=0 && _s.pulses==0) {
         _s.attack-=_dt;
         if (_s.attack<=0) TrailCompanion_Assist(_s,_n,_p);

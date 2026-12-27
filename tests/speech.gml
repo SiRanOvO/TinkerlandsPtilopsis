@@ -21,7 +21,7 @@ function TS_Count(_part) {
     return _found;
 }
 function TS_Aside() {
-    return TS_Chat("如何叫醒")+TS_Chat("接着说")+TS_Chat("三局棋")+TS_Chat("哪一行");
+    return TS_Chat("如何叫醒")+TS_Chat("接着说")+TS_Chat("三局棋")+TS_Chat("天气很好");
 }
 function TS_Record(_q) {
     var _hud=instance_find(asset_get_index("objGUIIngameController"),0);
@@ -147,7 +147,7 @@ OnModUpdate(function(){
     }
     if (_t>=1410 && _t<=2810) method(_p,asset_get_index("entity_regen_stop_all"))();
     if (_t==2790) {
-        if (!TS_Check(TS_Count("Ptilopsis: ")==1 && TS_Chat("Healing Mode enabled")==1 && TS_Chat("白面鸮：")==0,"new treatment in English after language change")) return;
+        if (!TS_Check(TS_Count("Ptilopsis: ")==1 && TS_Chat("Initiating healing process")==1 && TS_Chat("白面鸮：")==0,"healing uses the medical line after language change")) return;
         _q.shot="english";
         _p.hp=_p.hpMax; _p.mp=_p.mpMax;
     }

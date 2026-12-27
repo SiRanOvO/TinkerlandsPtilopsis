@@ -57,12 +57,12 @@ OnModUpdate(function(){
     }
     if (_t==239 && !TR_Check(_p.hp==16,"no treatment one pixel beyond ten tiles")) return;
     if (_t==250) {
-        if (!TR_Check(_p.hp==18 && point_distance(_p.x,_p.y,_n.x,_n.y)==160,"first note exactly ten tiles away")) return;
+        if (!TR_Check(_p.hp==23 && point_distance(_p.x,_p.y,_n.x,_n.y)==160,"first note exactly ten tiles away")) return;
         _q.shot="ten-tiles";
     }
     if (_t==255) TR_Wall(1);
     if (_t==287) {
-        if (!TR_Check(_p.hp>18,"a new wall does not interrupt an acquired treatment")) return;
+        if (!TR_Check(_p.hp>23,"a new wall does not interrupt an acquired treatment")) return;
         TR_Wall(0);
     }
     if (_t==500) {

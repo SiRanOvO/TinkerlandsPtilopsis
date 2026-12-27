@@ -11,16 +11,20 @@ function TrailCompanion_Personal() {
 
 function TrailCompanion_Preferences(_s) {
     _s.chatEnabled=true;
+    _s.autoVoice=true;
     _s.volume=70;
     if (!file_exists("Ptilopsis.ini")) return;
     ini_open("Ptilopsis.ini");
     _s.chatEnabled=ini_read_real("companion","chat",1)!=0;
+    // Older versions muted automatic voice along with chat.
+    _s.autoVoice=ini_read_real("companion","autoVoice",_s.chatEnabled ? 1 : 0)!=0;
     _s.volume=clamp(round(ini_read_real("companion","volume",_s.volume)),0,100);
     ini_close();
 }
 
 function TrailCompanion_ReadVolume() { return global.TrailCompanion.volume; }
 function TrailCompanion_ReadChat() { return global.TrailCompanion.chatEnabled; }
+function TrailCompanion_ReadAutoVoice() { return global.TrailCompanion.autoVoice; }
 
 function TrailCompanion_WriteVolume(_value) {
     var _s=global.TrailCompanion;
@@ -37,8 +41,16 @@ function TrailCompanion_WriteVolume(_value) {
 function TrailCompanion_WriteChat(_value) {
     ini_open("Ptilopsis.ini");
     ini_write_real("companion","chat",_value ? 1 : 0);
+    ini_write_real("companion","autoVoice",global.TrailCompanion.autoVoice ? 1 : 0);
     ini_close();
     global.TrailCompanion.chatEnabled=_value;
+}
+
+function TrailCompanion_WriteAutoVoice(_value) {
+    ini_open("Ptilopsis.ini");
+    ini_write_real("companion","autoVoice",_value ? 1 : 0);
+    ini_close();
+    global.TrailCompanion.autoVoice=_value;
 }
 
 function TrailCompanion_Label(_en,_zh) { return [_en,_zh,_zh]; }
@@ -57,8 +69,11 @@ function TrailCompanion_RegisterSettings(_s) {
             read:TrailCompanion_ReadVolume,write:TrailCompanion_WriteVolume});
     }
     array_push(_options,{id:"chat",name:TrailCompanion_Label("Chat messages","聊天栏对白"),
-        description:TrailCompanion_Label("In-person dialogue stays available.", "关闭后仍可当面交谈。"),
+        description:TrailCompanion_Label("Show companion lines in chat.", "在聊天栏显示白面鸮的对白。"),
         read:TrailCompanion_ReadChat,write:TrailCompanion_WriteChat});
+    array_push(_options,{id:"autoVoice",name:TrailCompanion_Label("Companion voice","随行语音"),
+        description:TrailCompanion_Label("Play voice lines outside conversations.","随行、战斗和治疗时自动播放语音。"),
+        read:TrailCompanion_ReadAutoVoice,write:TrailCompanion_WriteAutoVoice});
     var _provider={id:"siran.ptilopsis",options:_options,
         name:TrailCompanion_Label("Ptilopsis: Among the Clouds","白面鸮·抚云间"),
         shortName:TrailCompanion_Label("Ptilopsis","白面鸮")};

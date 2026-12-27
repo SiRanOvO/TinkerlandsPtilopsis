@@ -67,8 +67,8 @@ OnModUpdate(function() {
         show_debug_message("ENKEPHALIN "+string([_q.pulses,_elapsed,_q.lastHP,_p.hp,_p.mp]));
 
         var _mpExpected=_q.pulses<3 ? _p.mpMax-.5 : _p.mpMax;
-        var _pulse=(_q.pulses-1) mod 3;
-        if (!TCR_Require(_p.hp==_q.lastHP+(_pulse==1?3:2) && _p.mp==_mpExpected,"quiet healing and MP cap "+string(_q.pulses))) return;
+        var _expected=[11,13,15,17,19,21,22,24,26,28,30,32];
+        if (!TCR_Require(_p.hp==_expected[(_q.pulses-1) mod 12] && _p.mp==_mpExpected,"quiet healing and MP cap "+string(_q.pulses))) return;
         _q.lastHP=_p.hp;
         if (_q.pulses==1) _q.first=_elapsed;
         if (_q.pulses==12) {

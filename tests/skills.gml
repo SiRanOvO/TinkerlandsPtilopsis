@@ -29,7 +29,7 @@ function TSQ_Input(_t){
         variable_global_set("__K_MENU_LEFT_CLICK_RELEASED",_t==486);
         variable_global_set("__K_CANCEL_PRESSED",_t==478);
     }
-    if(_t>=294&&_t<=363) {
+    if(_t>=294&&_t<=385) {
         variable_global_set("__MOUSE_WINDOW_X__",display_get_gui_width()/2+13);
         variable_global_set("__MOUSE_WINDOW_Y__",display_get_gui_height()/2+59);
     }

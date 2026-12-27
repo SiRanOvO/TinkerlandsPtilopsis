@@ -10,8 +10,16 @@ function TrailCompanion_Treatments() {
     ];
 }
 
-function TrailCompanion_NoteAmount(_maximum,_percent,_index,_count) {
+function TrailCompanion_NoteAmount(_maximum,_percent,_index,_count,_strongFirst=false) {
     var _total=round(_maximum*_percent/100);
+    // Enkephalin spends a quarter of its HP budget on the first note.
+    if (_strongFirst) {
+        var _first=round(_total/4);
+        if (_index==1) return _first;
+        _total-=_first;
+        _index--;
+        _count--;
+    }
     return round(_total*_index/_count)-round(_total*(_index-1)/_count);
 }
 
@@ -37,6 +45,7 @@ function TrailCompanion_LoadOrders(_s) {
     // Prototype saves carry just the active flag.
     _s.quiet=variable_struct_get(_data,"quiet") ?? false;
     _s.mastery=variable_struct_get(_data,"mastery") ?? 0;
+    _s.bookmark=variable_struct_get(_data,"bookmark") ?? 0;
     TrailCompanion_RefreshBond(_s);
     _s.readyAt=variable_struct_get(_data,"readyAt") ?? 0;
     // The save uses the old calendar deadline. Track sub-second precision in this process.
@@ -46,9 +55,9 @@ function TrailCompanion_LoadOrders(_s) {
     _s.phrase=_s.skill;
 }
 
-function TrailCompanion_SaveOrders(_s,_active,_quiet,_readyAt,_introduced=false,_mastery=undefined) {
+function TrailCompanion_SaveOrders(_s,_active,_quiet,_readyAt,_introduced=false,_mastery=undefined,_bookmark=undefined) {
     var _orders={active:_active,quiet:_quiet,readyAt:_readyAt,met:_s.met || _introduced,
-        mastery:_mastery ?? _s.mastery};
+        mastery:_mastery ?? _s.mastery,bookmark:_bookmark ?? _s.bookmark};
     var _status=TrailCompanion_WriteRecord("player","following",1,_orders);
     if (_status!="ok") {
         show_debug_message("TrailCompanion: unable to save orders "+_status);
@@ -56,6 +65,7 @@ function TrailCompanion_SaveOrders(_s,_active,_quiet,_readyAt,_introduced=false,
     }
     _s.met=_orders.met;
     _s.mastery=_orders.mastery;
+    _s.bookmark=_orders.bookmark;
     _s.active=_active;
     _s.quiet=_quiet;
     _s.readyAt=_readyAt;
@@ -84,12 +94,12 @@ function TrailCompanion_Care(_s,_n,_p) {
         _s.phrase=_skill;
         _s.nextCast=get_timer()+_skill.cooldown*1000000;
         _s.pulses=_skill.notes;
-        TrailCompanion_Say(_s,"heal",0);
+        TrailCompanion_Say(_s,_p.hp*5<=_p.hpMax ? "critical" : "heal",0);
     }
     _s.pulses--;
     var _note=_skill.notes-_s.pulses;
     if (_p.hp<_p.hpMax) {
-        var _amount=TrailCompanion_NoteAmount(_p.hpMax,_skill.health,_note,_skill.notes);
+        var _amount=TrailCompanion_NoteAmount(_p.hpMax,_skill.health,_note,_skill.notes,_skill!=_s.treatments[0]);
         if (_amount>0) method(_p,asset_get_index("entity_hp_recover"))(min(_p.hpMax-_p.hp,_amount));
     }
     if (_note mod _skill.manaEvery==0 && _p.mp<_p.mpMax) {

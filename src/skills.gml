@@ -41,9 +41,7 @@ function TrailCompanion_StudyFrame(_s) {
         array_push(_rows,{text:_text,size:_size,status:_status});
     }
     _s.study={x:_x,y:_y,z:_z,back:[_x+173*_z,_y+149*_z,72*_z,17*_z],
-        preview:[_x+13*_z,_y+100*_z,232*_z,45*_z],rows:_rows,
-        keys:["__K_MENU_LEFT_CLICK_PRESSED","__K_MENU_LEFT_CLICK","__K_MENU_LEFT_CLICK_RELEASED",
-            "__K_CANCEL_PRESSED","__K_INVENTORY_PICKUP_ITEM_PRESSED","__K_INVENTORY_PICKUP_ITEM_RELEASED"]};
+        preview:[_x+13*_z,_y+100*_z,232*_z,45*_z],rows:_rows};
     return _s.study;
 }
 
@@ -55,7 +53,7 @@ function TrailCompanion_StudyInput(_s,_d) {
     var _press=variable_global_get("__K_MENU_LEFT_CLICK_PRESSED"), _held=variable_global_get("__K_MENU_LEFT_CLICK");
     var _up=variable_global_get("__K_MENU_LEFT_CLICK_RELEASED"), _cancel=variable_global_get("__K_CANCEL_PRESSED");
     _s.hover=TrailCompanion_Hit(_mx,_my,_f.back) ? 2 : -1;
-    if (TrailCompanion_Hit(_mx,_my,_f.preview)) _s.hover=1;
+    if (_s.mastery<array_length(_s.gifts) && TrailCompanion_Hit(_mx,_my,_f.preview)) _s.hover=1;
     if (_s.returningToTalk && !_press && !_up && !_held && !_cancel) {
         _s.bookOpen=false;
         _s.returningToTalk=false;
@@ -68,7 +66,7 @@ function TrailCompanion_StudyInput(_s,_d) {
     if (_cancel || (_up && _s.pressed==2 && _s.hover==2)) _s.returningToTalk=true;
     if (_up) _s.pressed=-1;
     if (_press || _held || _up || _cancel || variable_global_get("__K_INVENTORY_PICKUP_ITEM_PRESSED")
-        || variable_global_get("__K_INVENTORY_PICKUP_ITEM_RELEASED")) TrailCompanion_ClearActions(_f.keys);
+        || variable_global_get("__K_INVENTORY_PICKUP_ITEM_RELEASED")) TrailCompanion_ClearActions(_s.actions.keys);
 }
 
 // These are the two healing skills. Mastery improves Enkephalin in place.
@@ -78,7 +76,7 @@ function TrailCompanion_StudyRow(_s,_f,_advanced) {
     var _row=_f.rows[_advanced?1:0];
     var _name=_advanced ? _w.enkephalin : _w.basic;
     draw_sprite_stretched(_s.card,0,_x,_y,232*_z,45*_z);
-    var _hot=_advanced && _s.hover==1 && _s.mastery<3;
+    var _hot=_advanced && _s.hover==1;
     if (_hot) TrailCompanion_UIFill([_x+2*_z,_y+2*_z,228*_z,41*_z],make_color_rgb(65,44,65));
     var _ix=round(_x+15*_z),_iy=round(_y+13*_z);
     // Both PNGs have a four-pixel outer frame and a blended edge. Sample
@@ -117,7 +115,7 @@ function TrailCompanion_DrawStudy(_s) {
     var _btn=_f.back;
     draw_sprite_stretched(_s.button,_s.hover==2?1:0,_btn[0],_btn[1],_btn[2],_btn[3]);
     GUI.DrawText(_btn[0]+_btn[2]/2,_btn[1]+_btn[3]/2,_w.back,5,c_white,1,_z);
-    if (_s.hover==1 && _s.mastery<3) {
-        TrailCompanion_MaterialList(_s,_s.gifts[_s.mastery],_x+260*_z,_y+79*_z,174*_z,_z);
+    if (_s.hover==1) {
+        TrailCompanion_MaterialList(_s,_x+260*_z,_y+70*_z,_z);
     }
 }

@@ -25,8 +25,10 @@ function TrailCompanion_Ring(_player,_item) {
         _s.welcomed=true;
         _s.ritual.duet=_duet;
         if (_report) _s.replyPending=true;
-        TrailCompanion_Say(_s,_report ? "onboard" : (_s.personal ? "ownerJoin" : "join"),10);
+        if (_s.met) TrailCompanion_Say(_s,_report ? "onboard" : (_s.personal ? "ownerJoin" : "join"),10);
     } else {
+        _s.recentTopic="";
+        _s.afterDeath=false;
         TrailCompanion_Say(_s,"leave",10);
         TrailCompanion_Leave(_s);
     }

@@ -69,7 +69,7 @@ OnModUpdate(function(){
         if (!instance_exists(_d)||_d.npc!=_n){IDT_Check(false,"missing dialogue "+string(_visit));return;}
         var _text=_d.text;
         var _original=["深度睡眠","种族特性","赫默博士","罗德岛","重构",_q.match?"您好，术思染":"您好，博士","说话方式"];
-        var _extras=["如何叫醒","接着说","三局棋","哪一行"], _extra=-1;
+        var _extras=["如何叫醒","接着说","三局棋","天气很好"], _extra=-1;
         for(var _i=0;_i<array_length(_extras);_i++)if(string_pos(_extras[_i],_text)>0)_extra=_i;
         if (_extra>=0) {
             if (_visit<=30 || _extra==_q.lastAside || string_pos("术思染",_text)>0) {

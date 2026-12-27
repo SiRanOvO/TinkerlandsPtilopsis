@@ -41,7 +41,10 @@ function TV_Finish(_q,_s) {
     var _track=_q.track;
     if (audio_is_playing(_track.id)) {
         var _pos=audio_sound_get_track_position(_track.id);
-        if (_s.channel!=_track.id || _pos+.05<_track.pos) TV_Check(false,"line interrupted or restarted: "+_track.label);
+        if (_s.channel!=_track.id || _pos+.05<_track.pos) {
+            show_debug_message("VOICE_POSITION "+string([_s.channel,_track.id,_track.pos,_pos,_track.length,audio_is_playing(_track.id)]));
+            TV_Check(false,"line interrupted or restarted: "+_track.label);
+        }
         _track.pos=max(_track.pos,_pos);
         return;
     }
@@ -84,12 +87,12 @@ OnModUpdate(function(){
             TV_Click(_m,"tab",_q.tab);
         }
         if (_f==113) {
-            if (!TV_Check(_m.selected==_q.tab && array_length(_m.values)==2,"volume and chat only, no private toggle")) return;
+            if (!TV_Check(_m.selected==_q.tab && array_length(_m.values)==3,"volume, chat and automatic voice")) return;
             if (_q.reload) {
-                if (!TV_Check(_m.values[0]==72 && !_m.values[1],"all preferences restored after restart")) return;
+                if (!TV_Check(_m.values[0]==72 && !_m.values[1] && !_m.values[2],"all preferences restored after restart")) return;
                 _q.shot="settings-restored";
             } else {
-                if (!TV_Check(_m.values[0]==70 && _m.values[1],"defaults 70 and chat on")) return;
+                if (!TV_Check(_m.values[0]==70 && _m.values[1] && _m.values[2],"defaults 70 with chat and voice on")) return;
                 _q.shot="settings";
             }
         }
@@ -107,13 +110,16 @@ OnModUpdate(function(){
             if (_f==142 && !TV_Check(_m.values[0]==0 && _s.channel==-1,"setting zero cancels playback")) return;
             if (_f==146) TV_Click(_m,"row",0,.72);
             if (_f==152) TV_Click(_m,"row",1);
+            if (_f==158) TV_Click(_m,"row",2);
             if (_f==169) {
-                if (!TV_Check(_m.values[0]==72 && !_m.values[1],"slider and chat switch applied")) return;
+                if (!TV_Check(_m.values[0]==72 && !_m.values[1] && !_m.values[2],"slider and both switches applied")) return;
                 _q.shot="settings-changed";
             }
             if (_f==175) TV_Fn("change_language")(0);
             if (_f==203) _q.shot="settings-en";
         }
+        if (_q.reload && _f==155) TV_Click(_m,"row",2);
+        if (_q.reload && _f==169) _q.shot="voice-only";
         if (_f==212) TV_Click(_m,"back",0);
         if (_f==228 && !TV_Check(_m.controller.currentMenuIndex==0,"settings return to title screen")) return;
         return;
@@ -133,6 +139,7 @@ OnModUpdate(function(){
     var _t=_q.tick;
     _p.inputAllowed=true;
     if (_t==60) {
+        WORLD.daytimeTime=.22; WORLD.daytimeTimeTo=.22;
         var _bag=variable_global_get("__INVENTORY");
         TV_Fn("npc_set_amity")(_s.index,0);
         Container.Clear(_bag);
@@ -195,7 +202,46 @@ OnModUpdate(function(){
     }
     if (_t==594 && !TV_Check(_s.channel==-1 || !audio_is_playing(_s.channel),"no stale voice queued"))return;
     if (_t==620 && !TV_Playing("heal only",2.431))return;
-    if (_t==626) {
+    if (_t==626 || _t==627) variable_global_set("__K_CANCEL_PRESSED",_t==626);
+    if (_t==720) _p.hp=16;
+    if (_t==746) {
+        if (!TV_Playing("automatic care without chat",2.365)) return;
+        var _hud=instance_find(asset_get_index("objGUIIngameController"),0);
+        if (!TV_Check(string_pos("医疗进程",string(_hud.chat.data))==0,"treatment text suppressed independently")) return;
+    }
+    if (_t==790) TV_Fn("npc_set_amity")(_s.index,60);
+    if (_t==920) {WORLD.daytimeTime=.72; WORLD.daytimeTimeTo=.72;}
+    if (_t==964) {
+        Entity.SetPosition(_p,_s.actor.x,_s.actor.y+16);
+        _s.actor.interact(_p);
+    }
+    if (_t==994) {
+        var _d=instance_find(asset_get_index("objGUINPCController"),0);
+        show_debug_message("EVENING TALK "+(instance_exists(_d)?_d.text:"closed"));
+        if (!TV_Check(instance_exists(_d) && string_pos("巡林者先生向我推荐",_d.text)>0,"evening remark reaches the next conversation with chat off")) return;
+        _q.shot="evening-talk";
+    }
+    if (_t==1001 || _t==1002) variable_global_set("__K_CANCEL_PRESSED",_t==1001);
+    if (_t==1040) TV_Fn("npc_set_amity")(_s.index,100);
+    if (_t>=1080 && get_timer()>=_s.nextCast) {
+        if (!variable_struct_exists(_q,"startVisits")) _q.startVisits=_t;
+        var _visit=(_t-_q.startVisits) div 60, _step=(_t-_q.startVisits) mod 60;
+        if (_step==0) _s.actor.interact(_p);
+        if (_step==27) {
+            var _d=instance_find(asset_get_index("objGUINPCController"),0);
+            if (!TV_Check(instance_exists(_d),"ordinary conversation "+string(_visit))) return;
+            if (string_pos("把表格收起来",_d.text)>0) {
+                _q.shot="tea";
+                _q.tea=true;
+            }
+        }
+        if (_step==42 || _step==43) variable_global_set("__K_CANCEL_PRESSED",_step==42);
+        if (_step!=50) return;
+        if (!variable_struct_exists(_q,"tea")) {
+            if (_visit>7) TV_Check(false,"full amity conversation missing");
+            return;
+        }
+        TV_Check(true,"tea conversation at full amity");
         show_debug_message("QOLPROBE_DONE");game_end();
     }
 });

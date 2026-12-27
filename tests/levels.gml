@@ -22,13 +22,18 @@ function TL_Offer(_q) {
         variable_global_set("__K_MENU_LEFT_CLICK",_t>=73&&_t<77);
         variable_global_set("__K_MENU_LEFT_CLICK_RELEASED",_t==77);
     }
+    // Hover Enkephalin after each training, including the final rank.
+    if (_t>=84 && _t<=96) {
+        variable_global_set("__MOUSE_WINDOW_X__",display_get_gui_width()/2+13);
+        variable_global_set("__MOUSE_WINDOW_Y__",display_get_gui_height()/2+59);
+    }
     if (_t==100||_t==101||_t==121||_t==122) variable_global_set("__K_CANCEL_PRESSED",_t==100||_t==121);
 }
 OnModDraw(function(){TL_Offer(global.TL);});
 OnModLoad(function(){
     global.TL={frame:0,tick:0,shot:"",rank:0,between:0,notes:0,prev:0,first:0,
         names:["59","60","M1","M2","M3"],amounts:[20,28,32,36,40],mana:[8,11,13,15,18],
-        counts:[3,12,13,14,20],beats:[.5,.3,.3,.3,.25],cooldowns:[12,16,14,12,10]};
+        firstHP:[7,7,8,9,10],counts:[3,12,13,14,20],beats:[.5,.3,.3,.3,.25],cooldowns:[12,16,14,12,10]};
 });
 OnModUpdate(function(){
     var _q=global.TL; _q.frame++;
@@ -106,6 +111,7 @@ OnModUpdate(function(){
                 if (!TL_Check(_gap>=_want-.05&&_gap<_want+.65,"previous cast keeps "+string(_want)+" s cooldown")) return;
             }
             if (_rank==5){show_debug_message("QOLPROBE_DONE");game_end();return;}
+            if (!TL_Check(_p.hp==1+_q.firstHP[_rank],"first note at "+_q.names[_rank]+" restores "+string(_p.hp-1))) return;
         }
     }
     if (_q.first>0&&_now-_q.first>6) {

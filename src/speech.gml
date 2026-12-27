@@ -1,3 +1,34 @@
+// Surface conversations follow the world's own day/night cycle. With chat
+// hidden, keep just the latest encounter for the next face-to-face visit.
+function TrailCompanion_Moment(_s,_event) {
+    var _close=TrailCompanion_HighAmity(_s.amity(_s.index),variable_global_get("__CONF__").npc.AmityMax);
+    var _key=_close ? _event+"Close" : _event;
+    if (_s.chatEnabled) TrailCompanion_Say(_s,_key,0);
+    else {
+        _s.recentTopic=_key;
+        _s.recentUntil=get_timer()+60000000;
+    }
+}
+
+function TrailCompanion_FirstWin(_mob) {
+    var _s=global.TrailCompanion;
+    if (!_s.active || !instance_exists(_s.actor) || !instance_exists(MY_PLAYER) || MY_PLAYER.isDead ||
+        _mob.netRegion!=MY_PLAYER.netRegion || !TrailCompanion_Boss(_mob)) return;
+    var _record=variable_struct_get(variable_global_get("__PLAYER_INFO").codex.mobDefeated,string(_mob.mobID));
+    if (is_struct(_record) && _record.defeated==1) TrailCompanion_Moment(_s,"victory");
+}
+
+function TrailCompanion_TimeGreeting(_s,_p) {
+    var _day=_s.isDay();
+    if (_day==_s.daylight) return;
+    _s.daylight=_day;
+    if (_p.netRegion!=0 || _s.pulses>0 || instance_exists(_s.npcUI) || _p.hp*2<=_p.hpMax) return;
+    var _now=get_timer()/1000000;
+    if (_now>=_s.nextAmbient && _now-_s.lastBolt>=8) {
+        TrailCompanion_Moment(_s,_day?"dawn":"night");
+    }
+}
+
 // Roll only for a new eligible line. Dialogue and chat share the last
 // aside so the two channels cannot echo the same one back to back.
 function TrailCompanion_Aside(_s) {
@@ -34,16 +65,22 @@ function TrailCompanion_TrimChat(_chat) {
     _chat.data=_rows;
 }
 
-// Send directly to the local HUD. The native chat owns history, wrap and fade.
-// Ambient lines can yield to recent events. Never replay a stale line later.
+function TrailCompanion_Post(_s,_key,_i,_color) {
+    var _hud=instance_find(_s.hud,0);
+    if (!instance_exists(_hud)) return;
+    TrailCompanion_TrimChat(_hud.chat);
+    var _write=variable_struct_get(_hud.chat,"write");
+    _write(_s.lines.prefix+variable_struct_get(_s.lines,_key)[_i],_color);
+    var _rows=_hud.chat.data;
+    variable_struct_set(_rows[array_length(_rows)-1],"TrailCompanion@voice",[_key,_i]);
+}
+
 function TrailCompanion_Say(_s,_cue,_interval,_ambient=false,_dx=0) {
-    if (!_s.chatEnabled) return;
+    if (!_s.chatEnabled && !_s.autoVoice) return;
     var _now=get_timer()/1000000;
     if (_ambient && _now<_s.nextAmbient) return;
     var _last=variable_struct_get(_s.spoken,_cue);
     if (!is_undefined(_last) && _now<_last.expires) return;
-    var _hud=instance_find(_s.hud,0);
-    if (!instance_exists(_hud)) return;
     var _key=_cue;
     if (_s.personal && _cue=="idle" && is_undefined(_last)) _key="ownerIdle";
     if (_cue=="join" || _cue=="ownerJoin" || _cue=="idle") {
@@ -52,20 +89,18 @@ function TrailCompanion_Say(_s,_cue,_interval,_ambient=false,_dx=0) {
     }
     var _choices=variable_struct_get(_s.lines,_key);
     var _i=is_undefined(_last) ? 0 : _last.next mod array_length(_choices);
-    TrailCompanion_TrimChat(_hud.chat);
-    var _write=variable_struct_get(_hud.chat,"write");
-    var _color=_cue=="heal" ? _s.mint : (string_pos("owner",_key)==1 ? _s.gold : _s.voiceColor);
+    var _treatment=_cue=="heal" || _cue=="critical";
+    var _color=_treatment ? _s.mint : (string_pos("owner",_key)==1 ? _s.gold : _s.voiceColor);
     if (_cue=="fire" && _i==0 && abs(_dx)>=16) _key=_dx<0 ? "leftFire" : "rightFire";
-    _write(_s.lines.prefix+variable_struct_get(_s.lines,_key)[_i],_color);
-    var _rows=_hud.chat.data;
-    variable_struct_set(_rows[array_length(_rows)-1],"TrailCompanion@voice",[_key,_i]);
+    if (_s.chatEnabled) TrailCompanion_Post(_s,_key,_i,_color);
     variable_struct_set(_s.spoken,_cue,{next:_i+1,expires:_now+_interval});
     _s.nextAmbient=_now+2;
+    if (!_s.autoVoice) return;
     if (_cue=="onboard") TrailCompanion_Voice(_s,"onboard");
     if (_key=="join" && _i==0) TrailCompanion_Voice(_s,"greeting");
     if (_key=="ownerJoin") TrailCompanion_Voice(_s,_i==0?"greeting":"hello");
     if (_key=="idle" && _i==0) TrailCompanion_Voice(_s,"nap");
-    if (_cue=="heal") TrailCompanion_Voice(_s,_i==0?"care":"quiet");
+    if (_treatment) TrailCompanion_Voice(_s,"care");
     if (_cue=="fire" && _i==1) TrailCompanion_Voice(_s,"battle");
 }
 

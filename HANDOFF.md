@@ -1,10 +1,10 @@
 # 《白面鸮·抚云间》开发交接
 
-[白面鸮 1.0.3](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/tag/v1.0.3) 的安装文件为 `Ptilopsis_Among_the_Clouds_1.0.3.zip`。仅支持单人模式，一次只加载一份同伴包。早期的 `TrailCompanion` 和 `1.2.0` 试玩包仅用于存档升级验证。
+[白面鸮 1.1.0](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/tag/v1.1.0) 的安装文件为 `Ptilopsis_Among_the_Clouds_1.1.0.zip`。仅支持单人模式，一次只加载一份同伴包。早期的 `TrailCompanion` 和 `1.2.0` 试玩包仅用于存档升级验证。
 
 参阅[中英文使用说明](README.md)、[更新说明](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases)、[素材署名](docs/CREDITS.md)和[构建说明](docs/BUILD.md)。
 
-跟随时白面鸮不受敌人伤害。治疗只在第一声判定距离和视线。保留原记录、好感、专精和已开始的冷却。普攻按生命上限的 66% 加 20，再应用等级加成。本机保留圣诞岛伤害与发布记录 `verification/1.0.2-release/`，治疗与战斗跟随记录见 `verification/combat-1.0.2/`。
+跟随时白面鸮不受敌人伤害。并肩作战按三格内威胁、Boss、其他敌人的顺序选择最近的可攻击目标。普攻按生命上限的 66% 加 20，再应用等级加成。治疗只在第一声判定距离和视线，脑啡肽将整轮生命恢复量的四分之一取整后分配给首音。本机的 1.1.0 验收说明位于 `verification/companion-1.1.0/README.md`，发布记录位于 `verification/1.1.0-release/`。圣诞岛伤害和治疗跟随记录见 `verification/1.0.2-release/` 和 `verification/combat-1.0.2/`。
 
 本机保留历次安装和发布记录，1.0.3 头像实机对照见 `verification/portrait-1.0.3-unframed/README.md` 的木框一栏。复现旧版信物错位要带上 ModList 已移除物品的历史。`workbench` 在隔离配置中准备此条件。不要删除玩家的 `modlist.ini`，也不要把备用槽批量当成信物转换。
 
@@ -22,11 +22,13 @@
 ## 界面与素材
 
 - [当面对话](src/dialogue.gml)按原版 NPC 底图和排列绘制新增选项。游戏的普通赠送按钮与输入保留。控制器直接重绑自定义点击方法的隔离试验失败，因此新增操作由模组处理按下和松开。[技能页](src/skills.gml)参照吟游诗人曲目页，只展示急救和当前等级的脑啡肽。退出技能页须等到手势结束再显示原对话。
-- 「专精训练」只在满好感且尚可升级时显示。没有常驻操作提示、专精已满字样或对话框内的绿色说明。技能说明用整轮恢复占各自上限的百分比。测试时检查中英文语义换行、技能大小和专精素材，并从实际入口核实点击区域。
+- 「专精训练」只在满好感且尚可升级时显示。技能页和专精训练共用下一阶预览，按普通堆叠计数，另标明受保护的材料。没有常驻操作提示、专精已满字样或对话框内的绿色说明。技能说明用整轮恢复占各自上限的百分比。测试时检查中英文语义换行、技能大小和专精素材，并从实际入口核实点击区域。
+- [材料查询](src/materials_jei.gml)复用 JEI 1.11.0 的目录和详情绘制，在对话内独立维护选中物品。关闭后等完整手势结束再返回。运行 [materials](tests/materials.gml) 时传入 `--installed` 验证八种来源及返回，省略该参数验证白面鸮独立运行。
 - [贴图构建](assets/TrailTextures.cs)使用两张小人截图、43 × 43 像素头像 `assets/portrait.png`、两张技能图和四张专精图标。图鉴详情、对话和技能页共用头像，原点 (21, 21)，木框画在人物后面。保留原有列表小头像。四张 `mastery-0.png` 至 `mastery-3.png` 为玩家上传的 50 × 45 透明图，按原始通道顺序打包。`portrait-reference.png` 与 `mastery-reference.png` 只用于核对。
 - 急救和脑啡肽分别使用 `first-aid.png` 和 `enkephalin.png`。两张 128 × 128 原图在技能页绘制时四边各去掉 5 像素，保留中心 118 × 118。技能页、操作按钮和训练浮窗在新对话、语言、窗口或专精变化时重新排版。库存数量和冷却照常刷新。实际训练仍复核整组材料。
-- [中英文对白](src/dialogue.json)来自本地 `assets/voice-lines-1.png` 至 `voice-lines-3.png`。中英文同一条分成两列，按完整语义换行。[聊天栏](src/speech.gml)和对话共用原句和四条公共彩蛋。高好感时按 10% 抽取。首次报到、送礼、战斗、治疗和指令不抽取。切换战术的回应只在当面对话显示。
-- [账号与设置](src/settings.gml)使用原生 int64 的完整十进制字符串判定原有专属称呼，不打印原始编号。只对作者账号的特定原句换称呼。四条改编彩蛋对所有账号开放。QoL 主菜单保留音量和聊天两项。
+- [中英文对白](src/dialogue.json)包含本地 `assets/voice-lines-1.png` 至 `voice-lines-3.png` 中的原句和模组原创对白。中英文同一条分成两列，按完整语义换行。[聊天栏](src/speech.gml)和对话共用原句和四条公共彩蛋。高好感时按 10% 抽取。首次报到、送礼、战斗、治疗和指令不抽取。切换战术的回应只在当面对话显示。
+- [书签](tests/bookmark.gml)使用角色的 `following` v1 可选字段 `bookmark`。缺失或 0 为未开始，1 为待续，2 为已完成。首次触发要求满好感且本次载入后普通闲聊至少两次，后半句可跨存档重载。治疗、训练和战术写入时保留进度。
+- [账号与设置](src/settings.gml)使用原生 int64 的完整十进制字符串判定原有专属称呼，不打印原始编号。只对作者账号的特定原句换称呼。四条改编彩蛋对所有账号开放。QoL 主菜单提供音量、聊天栏对白和随行语音。旧配置缺少 `autoVoice` 时沿用原聊天开关。
 - [音频构建](assets/voice.py)只将玩家提供的 `assets/voice/*.wav` 七条日语录音拼为 ZIP 首个未压缩成员。每段记录偏移、字节数和采样率。没有配音的对白只显示文字，保留信物原生使用音。额外测试包应保留首成员、压缩方法及偏移。
 - [配音播放](src/voice.gml)按需读取片段，手动和自动触发都等当前录音时长加 1 秒，并核实播放已结束。对话音量默认 70，沿用已有设置。播放时只降低正在播放的 `mus*` 音乐，语音结束由原生控制器自然恢复。只对新创建的白面鸮实例关闭 `sndDoesStepSound`。交谈、战术和离队不打断录音，不排队。离队后延迟释放正在使用的缓冲区，期间重新召唤可复用。非零音量调整原位生效，静音立即停止并释放。
 
@@ -35,7 +37,7 @@
 使用 D 盘正式版单人隔离副本及后台桌面。只传入复制源的路径，测试入口会复制到独立目录。不要让探针在日常目录运行。按照包哈希分别记录结果。不同项目同时做测试时，计时先等机器空闲。
 
 ~~~powershell
-$Package = 'Ptilopsis_Among_the_Clouds_1.0.3.zip'
+$Package = 'Ptilopsis_Among_the_Clouds_1.1.0.zip'
 Get-FileHash -LiteralPath $Package
 python3 -B -X utf8 tests/run.py workbench verification/local-check/workbench --package $Package --world $World --player $Player --installed
 python3 -B -X utf8 tests/run.py mix verification/local-check/mix --package $Package --world $World --player $Player --installed

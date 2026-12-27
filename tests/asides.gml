@@ -50,7 +50,7 @@ OnModUpdate(function(){
     if(_phase!=3)return;
     var _data=_hud.chat.data;
     if(array_length(_data)!=1){TA_Check(false,"expected one idle line "+string([_round,array_length(_data),_s.rest]));return;}
-    var _text=_data[0].text, _markers=["如何叫醒","接着说","三局棋","哪一行"],_found=-1;
+    var _text=_data[0].text, _markers=["如何叫醒","接着说","三局棋","天气很好"],_found=-1;
     for(var _i=0;_i<array_length(_markers);_i++)if(string_pos(_markers[_i],_text)>0)_found=_i;
     if(_round<50){
         if(_found>=0 || string_pos("检测到术思染经过",_text)==0){TA_Check(false,"non-stock chat at 59 "+_text);return;}

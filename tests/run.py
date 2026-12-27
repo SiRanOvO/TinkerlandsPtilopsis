@@ -35,9 +35,9 @@ def other_id(source, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('case', choices=('field', 'travel', 'workbench', 'locale', 'boundaries', 'art_probe',
+    parser.add_argument('case', choices=('field', 'travel', 'workbench', 'token', 'locale', 'boundaries', 'art_probe',
                                          'support', 'orders', 'recovery', 'identity', 'identity_other', 'speech', 'voice', 'range',
-                                         'bond', 'levels', 'tastes', 'skills', 'asides', 'jei', 'backup', 'mix', 'combat'))
+                                         'bond', 'levels', 'tastes', 'skills', 'asides', 'jei', 'materials', 'backup', 'mix', 'combat', 'company', 'bookmark'))
     parser.add_argument('output', type=Path)
     parser.add_argument('--package', type=Path, required=True)
     parser.add_argument('--world', type=Path, required=True)
@@ -63,8 +63,10 @@ def main():
                 os.environ['PTILOPSIS_ACCOUNT_CASE'] = 'owner'
             if args.case == 'bond':
                 os.environ['TC_FIVE_GIFTS'] = '1' if args.installed else '0'
+            if args.case == 'materials':
+                os.environ['TC_EXPECT_JEI'] = '1' if args.installed else '0'
             run(packages, args.output, PROJECT / 'tests' / (args.case + '.gml'),
-                args.world, args.player, restart=args.case in ('field', 'support', 'voice', 'bond', 'backup'))
+                args.world, args.player, restart=args.case in ('field', 'token', 'support', 'voice', 'bond', 'backup', 'bookmark'))
 
 
 if __name__ == '__main__':

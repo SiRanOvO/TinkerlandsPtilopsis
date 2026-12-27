@@ -78,25 +78,34 @@ function TrailCompanion_Offering(_s) {
     return _s.gifts[_s.mastery];
 }
 
-// Check the entire cost before moving anything. In particular, a favorite
-// in the last row must not cause earlier stacks to be removed and re-sorted.
-function TrailCompanion_CheckTraining(_cost) {
-    var _bag=variable_global_get("__INVENTORY");
-    var _contents=json_parse(Container.Export(_bag)).items;
-    for (var _i=0;_i<array_length(_cost);_i++) {
-        var _id=_cost[_i][0].id;
-        if (TrailCompanion_BagCount(_id)<_cost[_i][1]) return "giftMissing";
-        for (var _j=0;_j<array_length(_contents);_j++) {
-            var _slot=_contents[_j];
-            if (_slot[0]==_id && (_slot[4]!=0 || !is_undefined(_slot[5]) || _slot[6])) return "giftProtected";
-        }
+// SiRanLib protects the entire item type when any stack carries special data.
+// Use the same inventory snapshot for all rows in the preview or payment.
+function TrailCompanion_TrainingStock(_contents,_id) {
+    var _available=0, _protected=false;
+    for (var _j=0;_j<array_length(_contents);_j++) {
+        var _slot=_contents[_j];
+        if (_slot[0]!=_id) continue;
+        if (_slot[4]!=0 || !is_undefined(_slot[5]) || _slot[6]) _protected=true;
+        else _available+=_slot[3];
     }
-    return "ok";
+    return {count:_available,blocked:_protected};
+}
+
+function TrailCompanion_CheckTraining(_cost,_contents,_rows=undefined) {
+    var _status="ok";
+    for (var _i=0;_i<array_length(_cost);_i++) {
+        var _stock=TrailCompanion_TrainingStock(_contents,_cost[_i][0].id);
+        if (!is_undefined(_rows)) _rows[_i].stock=_stock;
+        if (_stock.blocked) _status="giftProtected";
+        else if (_stock.count<_cost[_i][1] && _status=="ok") _status="giftMissing";
+    }
+    return _status;
 }
 
 function TrailCompanion_GiveOffering(_s) {
     var _cost=TrailCompanion_Offering(_s);
-    var _status=TrailCompanion_CheckTraining(_cost);
+    var _bag=variable_global_get("__INVENTORY");
+    var _status=TrailCompanion_CheckTraining(_cost,json_parse(Container.Export(_bag)).items);
     if (_status!="ok") return _status;
     var _paid=[];
     for (var _i=0;_i<array_length(_cost);_i++) {
