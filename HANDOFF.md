@@ -1,6 +1,6 @@
 # 《白面鸮·抚云间》开发交接
 
-[白面鸮 1.1.0](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/tag/v1.1.0) 的安装文件为 `Ptilopsis_Among_the_Clouds_1.1.0.zip`。仅支持单人模式，一次只加载一份同伴包。早期的 `TrailCompanion` 和 `1.2.0` 试玩包仅用于存档升级验证。
+[白面鸮 1.2.0](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/tag/v1.2.0) 的安装文件为 `Ptilopsis_Among_the_Clouds_1.2.0.zip`。仅支持单人模式，一次只加载一份同伴包。本机验收见 `verification/companion-1.2.0/README.md`，发布记录见 `verification/1.2.0-release/`。
 
 参阅[中英文使用说明](README.md)、[更新说明](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases)、[素材署名](docs/CREDITS.md)和[构建说明](docs/BUILD.md)。
 
@@ -28,6 +28,7 @@
 - 急救和脑啡肽分别使用 `first-aid.png` 和 `enkephalin.png`。两张 128 × 128 原图在技能页绘制时四边各去掉 5 像素，保留中心 118 × 118。技能页、操作按钮和训练浮窗在新对话、语言、窗口或专精变化时重新排版。库存数量和冷却照常刷新。实际训练仍复核整组材料。
 - [中英文对白](src/dialogue.json)包含本地 `assets/voice-lines-1.png` 至 `voice-lines-3.png` 中的原句和模组原创对白。中英文同一条分成两列，按完整语义换行。[聊天栏](src/speech.gml)和对话共用原句和四条公共彩蛋。高好感时按 10% 抽取。首次报到、送礼、战斗、治疗和指令不抽取。切换战术的回应只在当面对话显示。
 - [书签](tests/bookmark.gml)使用角色的 `following` v1 可选字段 `bookmark`。缺失或 0 为未开始，1 为待续，2 为已完成。首次触发要求满好感且本次载入后普通闲聊至少两次，后半句可跨存档重载。治疗、训练和战术写入时保留进度。
+- [归来送礼](src/bond.gml)在随行满好感且从主岛洞穴回到地表或由外岛返航时触发。[送礼测试](tests/presents.gml)使用已随行的满好感专三旧角色。角色记录 `following` v1 的可选字段 `present` 保存待送物品键、下次可送时间和最近实际送达的五种物品。按背包实际增加数量确认交付。满包或受保护时保留原物品，完成书签后才把一摞书加入候选。
 - [账号与设置](src/settings.gml)使用原生 int64 的完整十进制字符串判定原有专属称呼，不打印原始编号。只对作者账号的特定原句换称呼。四条改编彩蛋对所有账号开放。QoL 主菜单提供音量、聊天栏对白和随行语音。旧配置缺少 `autoVoice` 时沿用原聊天开关。
 - [音频构建](assets/voice.py)只将玩家提供的 `assets/voice/*.wav` 七条日语录音拼为 ZIP 首个未压缩成员。每段记录偏移、字节数和采样率。没有配音的对白只显示文字，保留信物原生使用音。额外测试包应保留首成员、压缩方法及偏移。
 - [配音播放](src/voice.gml)按需读取片段，手动和自动触发都等当前录音时长加 1 秒，并核实播放已结束。对话音量默认 70，沿用已有设置。播放时只降低正在播放的 `mus*` 音乐，语音结束由原生控制器自然恢复。只对新创建的白面鸮实例关闭 `sndDoesStepSound`。交谈、战术和离队不打断录音，不排队。离队后延迟释放正在使用的缓冲区，期间重新召唤可复用。非零音量调整原位生效，静音立即停止并释放。
@@ -37,7 +38,7 @@
 使用 D 盘正式版单人隔离副本及后台桌面。只传入复制源的路径，测试入口会复制到独立目录。不要让探针在日常目录运行。按照包哈希分别记录结果。不同项目同时做测试时，计时先等机器空闲。
 
 ~~~powershell
-$Package = 'Ptilopsis_Among_the_Clouds_1.1.0.zip'
+$Package = 'Ptilopsis_Among_the_Clouds_1.2.0.zip'
 Get-FileHash -LiteralPath $Package
 python3 -B -X utf8 tests/run.py workbench verification/local-check/workbench --package $Package --world $World --player $Player --installed
 python3 -B -X utf8 tests/run.py mix verification/local-check/mix --package $Package --world $World --player $Player --installed
@@ -51,7 +52,10 @@ python3 -B -X utf8 tests/run.py jei verification/local-check/jei --package $Pack
 python3 -B -X utf8 tests/benchmark.py --interface --profile --package $Package --world $World --player $Player --output verification/local-check/ui
 python3 -B -X utf8 tests/benchmark.py --audio --cycles 24 --package $Package --world $World --player $Player --output verification/local-check/audio
 python3 -B -X utf8 tests/run.py tastes verification/local-check/tastes --package $Package --world $World --player $Player
-python3 -B -X utf8 tests/upgrade.py --old Ptilopsis_Among_the_Clouds_1.2.0.zip --new $Package --world $World --player $Player --output verification/local-check/upgrade
+python3 -B -X utf8 tests/run.py presents verification/local-check/presents --package $Package --world $World --player $FullAmityPlayer --installed
+python3 -B -X utf8 tests/upgrade.py --old $LegacyPackage --new $Package --world $World --player $Player --output verification/local-check/upgrade
 ~~~
+
+`$FullAmityPlayer` 指向满好感、专三、白面鸮已随行且尚未收过礼物的角色。`$LegacyPackage` 指向早期 `TrailCompanion` 试玩包或 2026-12-19 的 1.2.0 试玩包。后者与本次正式包同名，按旧包 SHA-256 `5345111e1dcb0c606784579a2007bdac483adc65577b2f39d22d6381c037a101` 核对。
 
 `$World` 为世界目录，`$Player` 为 40 生命、20 魔力的测试角色。`$AdvancedPlayer` 为 500 生命、300 魔力、快捷栏已有一本信物、好感不足 60、未召唤且使用并肩作战的角色。每次指定新的输出目录。`skills` 测试入口、语义排版、返回手势和下一次点击。`bond` 经过原生礼盒、图鉴、训练及重启。`levels` 实际计时五档效果。`identity`、`identity_other` 和 `asides` 区分两种身份、好感阈值与聊天彩蛋。不同账号用单独测试副本模拟。角色原图、专精图标和原始对白仅作本机开发素材。

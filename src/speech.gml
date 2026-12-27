@@ -105,6 +105,8 @@ function TrailCompanion_Say(_s,_cue,_interval,_ambient=false,_dx=0) {
 }
 
 function TrailCompanion_TravelLine(_s,_from) {
+    var _home=_s.returning || (_from==2 && _s.region==0 && !WORLD.isRandomIsland);
+    if (_home && TrailCompanion_PackPresent(_s)) return;
     var _cue="surface";
     if (_s.returning) _cue="home";
     else if (_s.region==1) _cue="ship";

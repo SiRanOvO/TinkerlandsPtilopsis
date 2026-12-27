@@ -124,6 +124,7 @@
       "Your logical deduction was\nabsolutely correct.\nWhat a perfect calculation.",
       "您的逻辑推论完全正确，\n完美的计算。"
     ],
+    "present": ["Doctor, this is for you.", "博士，这份给您。"],
     "giftLike": [
       "Detecting affection increase for the Doctor\nwithin Ptilopsis. Would you like to skip\nto the next dialogue choice?",
       "检测到白面鸮对博士的好感度上升，\n要跳到下一个事件选项吗？"
@@ -216,6 +217,7 @@
     "ship": ["sea"],
     "shore": ["shore"],
     "home": ["success"],
+    "present": ["present"],
     "surface": ["shore"],
     "idle": ["nap", "idle"],
     "ownerIdle": ["ownerHair"]

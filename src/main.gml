@@ -271,6 +271,7 @@ OnModUpdate(function() {
     if (_s.triage<=0) {
         TrailCompanion_Care(_s,_n,_p);
         TrailCompanion_TimeGreeting(_s,_p);
+        if (_s.present.item!="") TrailCompanion_DeliverPresent(_s,_p,_n);
     }
     if (!_s.quiet && _s.chime<=0 && _s.pulses==0) {
         _s.attack-=_dt;

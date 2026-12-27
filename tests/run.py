@@ -37,7 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('case', choices=('field', 'travel', 'workbench', 'token', 'locale', 'boundaries', 'art_probe',
                                          'support', 'orders', 'recovery', 'identity', 'identity_other', 'speech', 'voice', 'range',
-                                         'bond', 'levels', 'tastes', 'skills', 'asides', 'jei', 'materials', 'backup', 'mix', 'combat', 'company', 'bookmark'))
+                                         'bond', 'levels', 'tastes', 'skills', 'asides', 'jei', 'materials', 'backup', 'mix', 'combat', 'company', 'bookmark', 'presents'))
     parser.add_argument('output', type=Path)
     parser.add_argument('--package', type=Path, required=True)
     parser.add_argument('--world', type=Path, required=True)
@@ -66,7 +66,7 @@ def main():
             if args.case == 'materials':
                 os.environ['TC_EXPECT_JEI'] = '1' if args.installed else '0'
             run(packages, args.output, PROJECT / 'tests' / (args.case + '.gml'),
-                args.world, args.player, restart=args.case in ('field', 'token', 'support', 'voice', 'bond', 'backup', 'bookmark'))
+                args.world, args.player, restart=args.case in ('field', 'token', 'support', 'voice', 'bond', 'backup', 'bookmark', 'presents'))
 
 
 if __name__ == '__main__':

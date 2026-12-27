@@ -46,6 +46,9 @@ function TrailCompanion_LoadOrders(_s) {
     _s.quiet=variable_struct_get(_data,"quiet") ?? false;
     _s.mastery=variable_struct_get(_data,"mastery") ?? 0;
     _s.bookmark=variable_struct_get(_data,"bookmark") ?? 0;
+    _s.present=variable_struct_get(_data,"present") ?? {item:"",nextAt:0};
+    _s.present.recent=variable_struct_get(_s.present,"recent") ?? [];
+    _s.presentCheck=get_timer()/1000000+1.5;
     TrailCompanion_RefreshBond(_s);
     _s.readyAt=variable_struct_get(_data,"readyAt") ?? 0;
     // The save uses the old calendar deadline. Track sub-second precision in this process.
@@ -57,7 +60,7 @@ function TrailCompanion_LoadOrders(_s) {
 
 function TrailCompanion_SaveOrders(_s,_active,_quiet,_readyAt,_introduced=false,_mastery=undefined,_bookmark=undefined) {
     var _orders={active:_active,quiet:_quiet,readyAt:_readyAt,met:_s.met || _introduced,
-        mastery:_mastery ?? _s.mastery,bookmark:_bookmark ?? _s.bookmark};
+        mastery:_mastery ?? _s.mastery,bookmark:_bookmark ?? _s.bookmark,present:_s.present};
     var _status=TrailCompanion_WriteRecord("player","following",1,_orders);
     if (_status!="ok") {
         show_debug_message("TrailCompanion: unable to save orders "+_status);

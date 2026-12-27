@@ -6,7 +6,7 @@ This mod is inspired by Ptilopsis’s *Among the Clouds* outfit in *Arknights*.
 
 Ptilopsis travels with you through caves, aboard ships and across islands. She can attack nearby enemies with her zither. When you drop to half health, she stops attacking to heal you.
 
-**Version 1.1.0 · Single-player only.** Tested on the Steam public release of Tinkerlands 0.4.2.1. You cannot summon Ptilopsis in multiplayer. The mod runs on its own. Optional integrations let you look up training materials with [JEI](https://github.com/SiRanOvO/TinkerlandsJustEnoughItems/releases/latest) and adjust chat and voice settings with [SiRan’s QoL](https://github.com/SiRanOvO/TinkerlandsQualityOfLife/releases/latest).
+**Version 1.2.0 · Single-player only.** Tested on the Steam public release of Tinkerlands 0.4.2.1. You cannot summon Ptilopsis in multiplayer. The mod runs on its own. Optional integrations let you look up training materials with [JEI](https://github.com/SiRanOvO/TinkerlandsJustEnoughItems/releases/latest) and adjust chat and voice settings with [SiRan’s QoL](https://github.com/SiRanOvO/TinkerlandsQualityOfLife/releases/latest).
 
 <p align="center">
   <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/summon-token.gif" width="720" alt="Using Ptilopsis's Token opens the book and summons Ptilopsis in a ring of blue light">
@@ -14,7 +14,7 @@ Ptilopsis travels with you through caves, aboard ships and across islands. She c
 
 ## Installation and first summon
 
-1. Close Tinkerlands, download [`Ptilopsis_Among_the_Clouds_1.1.0.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.1.0/Ptilopsis_Among_the_Clouds_1.1.0.zip) and put it in the game's `mods` folder. Keep the ZIP intact. Repacking can break voice playback.
+1. Close Tinkerlands, download [`Ptilopsis_Among_the_Clouds_1.2.0.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.2.0/Ptilopsis_Among_the_Clouds_1.2.0.zip) and put it in the game's `mods` folder. Keep the ZIP intact. Repacking can break voice playback.
 2. Craft **Ptilopsis's Token** at a **Working Table**. With JEI installed, search for `Ptilopsis` to view the recipe.
 3. Put the book on your hotbar, select it and use it once. Ptilopsis follows you even when you switch to a weapon. She needs no housing. Use the same book again to dismiss her. The token stays in your inventory.
 
@@ -91,6 +91,18 @@ With **JEI** installed, move the pointer onto a material in either preview and c
 
 The preview counts usable items only. A favorite stack or one with extra item data marks the whole row **Protected**. Put that stack in storage first. If any material is missing or protected, you keep all your materials.
 
+## Gifts from Ptilopsis
+
+At **100% amity**, Ptilopsis brings you a gift when you return together from the caves on your home island or sail home from another island. It goes straight into your inventory, even with chat off. If your inventory is full or a matching stack is protected, she holds on to the gift until you can take it.
+
+She picks at random from 40 items, including matcha, carrot cake, potions, seeds, pearls and a penguin plushie. Finish the bookmark conversation to add a Stack of Books to the pool. She skips the last five items she gave you.
+
+After each gift, Ptilopsis waits **15 to 30 minutes** before she can offer another. The wait varies and includes time offline. She’ll bring the next gift when you return together after that.
+
+<p align="center">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.2.0/screenshot-present-en.png" width="840" alt="Ptilopsis gives you an Energy Drink aboard the ship on your return home">
+</p>
+
 ## Dialogue and sound
 
 Ptilopsis introduces herself in chat when you first summon her. If chat messages are disabled, she introduces herself the first time you speak in person.
@@ -109,7 +121,7 @@ With SiRan’s QoL, open **Main menu → Mod Settings → Ptilopsis**. Preferenc
 
 ## Saves and recovery
 
-Your character saves whether Ptilopsis is following you, her tactics, introduction, mastery rank, healing cooldown and progress in the bookmark conversation. The game manages amity and daily gifts.
+Your character saves whether Ptilopsis is following you, her tactics, introduction, mastery rank, healing cooldown and progress in the bookmark conversation. Your save also keeps any gift she’s holding for you, the next gift time and the last five gifts you received. The game manages amity and daily gifts.
 
 If the latest companion record is missing or damaged, the mod automatically recovers the previous valid record of the same format when loading the character. Progress returns to that point. The next normal game save writes the restored state to disk. If both records are unreadable or the format is incompatible, the token displays a warning and leaves the records untouched. Keep a copy of your character file before checking your backups or switching to a compatible mod version. The internal backup lives in the same character file and cannot recover the entire file if it is lost.
 

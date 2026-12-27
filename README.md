@@ -6,7 +6,7 @@
 
 白面鸮会陪你下洞穴、乘船和探岛。平时她会抚琴协战，当你的生命降到一半时，她会停下攻击，为你恢复生命和魔力。
 
-**1.1.0 · 仅支持单人模式。** 适用于 Tinkerlands 的 Steam 正式版，在 0.4.2.1 上验证。联机时不能通过信物召唤白面鸮。模组可独立使用。选装 [JEI](https://github.com/SiRanOvO/TinkerlandsJustEnoughItems/releases/latest) 可查专精材料来源，选装 [SiRan’s QoL](https://github.com/SiRanOvO/TinkerlandsQualityOfLife/releases/latest) 可在主菜单调整对白和配音。
+**1.2.0 · 仅支持单人模式。** 适用于 Tinkerlands 的 Steam 正式版，在 0.4.2.1 上验证。联机时不能通过信物召唤白面鸮。模组可独立使用。选装 [JEI](https://github.com/SiRanOvO/TinkerlandsJustEnoughItems/releases/latest) 可查专精材料来源，选装 [SiRan’s QoL](https://github.com/SiRanOvO/TinkerlandsQualityOfLife/releases/latest) 可在主菜单调整对白和配音。
 
 <p align="center">
   <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.0.1/summon-token.gif" width="720" alt="使用白面鸮的信物，书页展开，白面鸮从蓝色光阵中现身">
@@ -14,7 +14,7 @@
 
 ## 安装与第一次召唤
 
-1. 退出游戏，下载 [`Ptilopsis_Among_the_Clouds_1.1.0.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.1.0/Ptilopsis_Among_the_Clouds_1.1.0.zip)，原样放入游戏安装目录下的 `mods` 文件夹。解压后重新压缩会影响配音读取。
+1. 退出游戏，下载 [`Ptilopsis_Among_the_Clouds_1.2.0.zip`](https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.2.0/Ptilopsis_Among_the_Clouds_1.2.0.zip)，原样放入游戏安装目录下的 `mods` 文件夹。解压后重新压缩会影响配音读取。
 2. 在**普通工作台**制作「白面鸮的信物」。安装了 JEI 时，在普通模式搜索「白面鸮」即可查看配方。
 3. 把信物放进快捷栏，选中并使用一次。白面鸮不占居民住房，换回武器后仍会跟随。再次使用同一本信物让她离队，信物不会消耗。
 
@@ -91,6 +91,18 @@
 
 个人汉化中，三种宝石分别显示为「烈火宝石」「冰霜宝石」「闪电宝石」。预览只统计可用数量。如果同类材料中有已收藏或带附加数据的物品，该行会标出「受保护」。先把受保护的那一份存进箱子再训练。材料不足或受保护时不会扣除其他材料。
 
+## 白面鸮送你的礼物
+
+**好感度达到 100% 后**，带白面鸮从主岛洞穴回到地表，或从外岛返回主岛，她会送你一件小礼物。礼物直接放进背包，关闭聊天栏对白也能收到。如果背包已满或同类物品受保护，她会先替你保管，等背包能收下时再送。
+
+礼物从 40 种物品中随机抽取，包括抹茶、胡萝卜蛋糕、药水、种子、珍珠和毛绒企鹅。聊完「书签」后，还可能收到一摞书。她会避开最近送过的 5 种物品。
+
+两次送礼之间要等 **15～30 分钟**，时长随机，离线时间也算。等候结束后，下次一起回来就有新礼物。
+
+<p align="center">
+  <img src="https://github.com/SiRanOvO/TinkerlandsPtilopsis/releases/download/v1.2.0/screenshot-present-zh.png" width="840" alt="从洞穴回来，白面鸮送了一份油炸酥饼，物品直接进入快捷栏">
+</p>
+
 ## 对话和声音
 
 第一次召唤时，白面鸮会在聊天栏报到。关闭聊天栏对白后，报到改在首次当面交谈时显示。
@@ -109,7 +121,7 @@
 
 ## 存档与恢复
 
-跟随状态、战术、首次见面、专精、治疗冷却和「书签」对话进度随角色保存。好感和普通送礼使用游戏原有的 NPC 记录。
+跟随状态、战术、首次见面、专精、治疗冷却和「书签」对话进度随角色保存。白面鸮替你保管的礼物、下次送礼时间和最近 5 次送礼记录也会随角色保存。好感和普通送礼使用游戏原有的 NPC 记录。
 
 如果最新的同伴记录缺失或损坏，模组会在读档时自动恢复上一份可用的同版本记录，进度以该记录为准。恢复结果随下次正常游戏存档写入。如果两份记录都无法读取，或版本不兼容，信物会提示原因并保留原记录。此时请先保留角色文件，再检查角色备份或使用与记录版本相符的模组。模组内备份与当前记录在同一个角色文件中，不能恢复整个丢失的角色文件。
 

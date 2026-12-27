@@ -50,6 +50,69 @@ function TrailCompanion_RefreshBond(_s) {
     _s.skill=_s.treatments[_s.level];
 }
 
+function TrailCompanion_SavePresent(_s,_next) {
+    var _previous=_s.present;
+    _s.present=_next;
+    if (TrailCompanion_SaveOrders(_s,_s.active,_s.quiet,_s.readyAt)) return true;
+    _s.present=_previous;
+    return false;
+}
+
+// Draw from ordinary, stackable items. Only the bookmark story unlocks the books.
+function TrailCompanion_PickPresent(_s) {
+    var _pool=[
+        "cake","carrot_cake","jam_toast","fried_pastry","chocolate_bar",
+        "omelette","nigiri","paella","sticky_rice","garlic_shrimp",
+        "matcha_tea","orange_juice","hot_drink","energy_drink","honey",
+        "potion_hp_50","potion_mp_50","potion_speed","potion_glowing","potion_teleport",
+        "stone_skin_potion","poison_resistance_potion","potion_diving","fisherman_luck_potion","potion_musical",
+        "seeds_strawberry","seeds_bright_tea","seeds_sunflower","seeds_purple_flower","seeds_cinnamon",
+        "shell","starfish","coral","pearl","aquamarine",
+        "top_fishbowl_01","top_snowglobe","top_penguin_plushie","top_wall_plant01","flowerpot_blue"
+    ];
+    if (_s.bookmark==2) array_push(_pool,"top_book02");
+    var _recent=_s.present.recent;
+    for (var _i=0;_i<array_length(_recent);_i++) {
+        var _index=array_get_index(_pool,_recent[_i]);
+        if (_index>=0) array_delete(_pool,_index,1);
+    }
+    return _pool[irandom(array_length(_pool)-1)];
+}
+
+// Pick once on the way home. A full bag keeps the same parcel across saves.
+function TrailCompanion_PackPresent(_s) {
+    if (_s.present.item!="") return true;
+    if (date_current_datetime()<_s.present.nextAt) return false;
+    TrailCompanion_RefreshBond(_s);
+    if (!_s.full) return false;
+    var _item=TrailCompanion_PickPresent(_s);
+    _s.presentCheck=get_timer()/1000000+1.5;
+    return TrailCompanion_SavePresent(_s,{item:_item,nextAt:_s.present.nextAt,recent:_s.present.recent});
+}
+
+function TrailCompanion_DeliverPresent(_s,_p,_n) {
+    var _now=get_timer()/1000000;
+    if (_now<_s.presentCheck || WORLD.isRandomIsland || _p.netRegion==2) return;
+    _s.presentCheck=_now+2;
+    if (instance_exists(_s.npcUI) || _s.pulses>0 || _p.hp*2<=_p.hpMax || _now<_s.nextAmbient ||
+        _now-_s.lastBolt<6 || point_distance(_p.x,_p.y,_n.x,_n.y)>64) return;
+    TrailCompanion_RefreshBond(_s);
+    if (!_s.full) return;
+    var _item=_s.present.item;
+    var _change=TrailCompanion_BagChange(_item,1);
+    if (_change.moved!=1) return;
+    var _nextAt=date_current_datetime()+(15+irandom(15))/1440;
+    var _recent=array_concat([_item],_s.present.recent);
+    if (array_length(_recent)>5) array_resize(_recent,5);
+    if (!TrailCompanion_SavePresent(_s,{item:"",nextAt:_nextAt,recent:_recent})) {
+        var _undo=TrailCompanion_BagChange(_item,-1);
+        if (_undo.moved!=-1) show_debug_message("TrailCompanion: present rollback failed "+_undo.status);
+        return;
+    }
+    TrailCompanion_Native("fx_item_get")(_n.x,_n.y,TrailCompanion_Item(_item).id,1);
+    TrailCompanion_Say(_s,"present",0);
+}
+
 // The controller keeps the text it was given even after a language switch.
 // Keep the original action until it gives way to the mastery offering.
 function TrailCompanion_GiftAction(_s,_d) {
